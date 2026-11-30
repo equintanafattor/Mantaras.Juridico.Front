@@ -31,7 +31,6 @@ const modulos = [
   {
     href: "/clientes",
     titulo: "Clientes",
-    descripcion: "Personas activas",
     icon: UsersRound,
     obtenerCantidad: (data: PanelResumenResponse) =>
       data.metricas.clientesActivos,
@@ -39,14 +38,12 @@ const modulos = [
   {
     href: "/casos",
     titulo: "Expedientes administrativos",
-    descripcion: "Asuntos activos",
     icon: BriefcaseBusiness,
     obtenerCantidad: (data: PanelResumenResponse) => data.metricas.casosActivos,
   },
   {
     href: "/expedientes",
     titulo: "Expedientes judiciales",
-    descripcion: "Expedientes judiciales activos",
     icon: Files,
     obtenerCantidad: (data: PanelResumenResponse) =>
       data.metricas.expedientesActivos,
@@ -87,7 +84,7 @@ function PanelSkeleton() {
         ))}
       </section>
 
-      <section className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,2fr)]">
         <div className="rounded-lg border bg-card">
           <div className="border-b p-5">
             <Skeleton className="h-5 w-40" />
@@ -137,10 +134,6 @@ function ModulosResumen({ data }: { data: PanelResumenResponse }) {
 
               <div className="min-w-0 flex-1">
                 <h2 className="text-sm font-semibold">{modulo.titulo}</h2>
-
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {modulo.descripcion}
-                </p>
               </div>
 
               <div className="flex items-center gap-3">
@@ -307,12 +300,12 @@ export default function PanelScreen() {
         >
           <ModulosResumen data={panelQuery.data} />
 
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
+          <div className="grid items-start grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(18rem,2fr)]">
+            <AgendaResumenPanel agenda={panelQuery.data.agenda} onSelect={setDetalle} />
+
             <ActividadReciente
               actividades={panelQuery.data.actividadReciente}
             />
-
-            <AgendaResumenPanel agenda={panelQuery.data.agenda} onSelect={setDetalle} />
           </div>
         </div>
       ) : null}

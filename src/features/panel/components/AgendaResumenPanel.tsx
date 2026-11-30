@@ -25,17 +25,17 @@ export default function AgendaResumenPanel({ agenda, onSelect }: { agenda: Panel
     { label: "Hoy", value: agenda.hoy, alerta: false },
     { label: "Próximas", value: agenda.proximos, alerta: false },
   ];
-  return <section className={cn("@container overflow-hidden rounded-lg border bg-card", TACTIL)} aria-labelledby="panel-agenda">
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b p-5 sm:px-6">
-      <h2 id="panel-agenda" className="flex items-center gap-2 font-semibold"><CalendarDays className="size-5" aria-hidden="true" />Agenda pendiente</h2>
-      <Link href="/agenda" className="inline-flex items-center rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-10">Ver pendientes</Link>
+  return <section className={cn("@container overflow-hidden rounded-lg border border-primary/25 bg-card shadow-sm", TACTIL)} aria-labelledby="panel-agenda">
+    <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary/40 p-5 sm:px-6">
+      <h2 id="panel-agenda" className="flex items-center gap-2 text-lg font-semibold"><CalendarDays className="size-5 text-primary" aria-hidden="true" />Agenda pendiente</h2>
+      <Link href="/agenda" className="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-10">Ver pendientes</Link>
     </header>
     <div className="space-y-4 p-5 sm:px-6">
       <dl className="grid grid-cols-2 gap-2 @lg:grid-cols-4">{metricas.map(item => {
         const destacado = item.alerta && item.value > 0;
         return <div key={item.label} className={cn("rounded-md border p-3", destacado ? "border-destructive/40 bg-destructive/5" : "bg-muted/20")}>
           <dt className={cn("flex items-center gap-1 text-xs", destacado ? "text-destructive" : "text-muted-foreground")}>{destacado ? <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" /> : null}{item.label}</dt>
-          <dd className={cn("mt-1 text-2xl font-semibold", destacado && "text-destructive")}>{item.value}</dd>
+          <dd className={cn("mt-1 text-3xl font-semibold", destacado && "text-destructive")}>{item.value}</dd>
         </div>;
       })}</dl>
       <AvisosPendientesDeVer onDetail={onSelect} limite={5} className="p-3" />
