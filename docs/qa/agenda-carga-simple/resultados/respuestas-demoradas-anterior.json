@@ -1,0 +1,172 @@
+{
+  "fecha": "2026-11-30",
+  "total": 33,
+  "ok": 33,
+  "resultados": [
+    {
+      "nombre": "Categorías, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Categorías, primera carga: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Categorías, primera carga: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Categorías, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Categorías, búsqueda nueva: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Categorías, búsqueda nueva: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, primera carga: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, primera carga: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Calendario, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Calendario, primera carga: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Calendario, primera carga: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Todas, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Todas, primera carga: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Todas, primera carga: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, búsqueda nueva: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, búsqueda nueva: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Panel, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Panel: no queda en blanco al reemplazar la consulta",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Panel, primera carga: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Panel, primera carga: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, primera carga: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, primera carga: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › búsqueda nueva: mientras carga, sigue a la vista la lista anterior",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › ficha del judicial, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › ficha del judicial, primera carga: la pantalla muestra lo guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › ficha del judicial, primera carga: volvió a consultar después de guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "sin errores de JavaScript ni guardados fallidos",
+      "ok": true,
+      "detalle": ""
+    }
+  ]
+}

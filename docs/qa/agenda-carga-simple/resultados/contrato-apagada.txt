@@ -1,0 +1,69 @@
+
+== contrato
+OK   la API corresponde al modo
+OK   no ofrece «Sin fecha»
+OK   la tarea rápida se guarda para hoy
+OK   guarda el tipo Tarea
+OK   se vuelve a abrir como Tarea
+
+== reintento: corte de conexión
+OK   corte de conexión: ya se había guardado y conserva lo escrito
+OK   corte de conexión: reintentar no duplica
+OK   corte de conexión: los dos envíos son idénticos, con la misma clave
+
+== reintento: error 500 después de guardar
+OK   error 500 después de guardar: ya se había guardado y conserva lo escrito
+OK   error 500 después de guardar: reintentar no duplica
+OK   error 500 después de guardar: los dos envíos son idénticos, con la misma clave
+
+== reintento: respuesta 201 cortada
+OK   respuesta 201 cortada: ya se había guardado y conserva lo escrito
+OK   respuesta 201 cortada: reintentar no duplica
+OK   respuesta 201 cortada: los dos envíos son idénticos, con la misma clave
+
+== reintento de una serie y de un vencimiento
+OK   serie: quedan 3 entradas, no 6, todas con su tipo
+OK   con un alta incierta no se ofrece Calcular plazo
+OK   vencimiento: no se duplica y guarda su tipo
+
+== reintento con un aviso agregado
+OK   queda una entrada con un aviso automático y el agregado
+
+== reintento con la categoría dada de baja
+OK   el formulario ya sabe que la categoría está inactiva
+OK   recupera la entrada ya creada, sin duplicar
+
+== cambiar los datos después de un envío que sí se guardó
+OK   al cerrar avisa que puede haberse guardado
+OK   409: lo explica, conserva la clave y no crea otra
+OK   al cerrar aclara que la original ya está en la Agenda
+OK   con los datos originales, el reintento la recupera
+
+== la clave es propia de cada alta y no viaja en las ediciones
+OK   dos altas usan claves distintas
+OK   la edición no envía clave y siempre envía fechaInicio
+
+== tipo guardado
+OK   tarea con categoría propia y fecha límite: se guarda como Tarea
+OK   y se vuelve a abrir como Tarea (antes, como Vencimiento)
+OK   al editar, cambiar sólo el tipo cuenta como cambio
+OK   el cambio de tipo se guarda y no toca categoría ni fechas
+OK   y se abre como Cita
+
+== entrada anterior, sin tipo
+OK   lo deduce de la categoría
+OK   cambiar el título no guarda el tipo deducido
+
+== tipo de las categorías
+OK   se define desde Configuración
+OK   una vez definido no se puede quitar
+OK   editar otro dato lo conserva
+OK   si se renombra la categoría de tareas, se sigue sugiriendo
+
+== entrada sin fecha que ya existía, con la opción apagada
+OK   se abre, explica que hace falta una fecha y no ofrece «Sin fecha»
+OK   no guarda ni le inventa una fecha
+OK   con una fecha elegida, se guarda
+OK   sin errores de JavaScript en ninguna pantalla
+
+RESULTADO (apagada): 41/41 OK

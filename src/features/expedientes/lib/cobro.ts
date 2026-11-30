@@ -33,9 +33,19 @@ export function seguimientoCerrado(envio: EnvioCobroResponse) {
   );
 }
 
+/** Falta el vencimiento: fechaSeguimiento es sólo una referencia de Agenda y no se puede presentar como plazo. */
+export function faltaVencimientoSeguimiento(envio: EnvioCobroResponse) {
+  return envio.fechaVencimiento === null;
+}
+
+/** Vencido según un vencimiento confirmado. La API ya devuelve false si el seguimiento está cerrado. */
+export function seguimientoVencidoConfirmado(envio: EnvioCobroResponse) {
+  return envio.seguimientoVencido && !faltaVencimientoSeguimiento(envio);
+}
+
 // Los días los calcula backend (días corridos hasta la fecha de seguimiento); acá solo se redactan.
 export function describirPlazoSeguimiento(envio: EnvioCobroResponse) {
-  if (seguimientoCerrado(envio)) {
+  if (seguimientoCerrado(envio) || faltaVencimientoSeguimiento(envio)) {
     return null;
   }
 

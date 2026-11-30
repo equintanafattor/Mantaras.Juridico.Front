@@ -1,0 +1,55 @@
+
+== Categorías, primera carga
+OK   Categorías, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Categorías, primera carga: la pantalla muestra lo guardado — fila: ausente (nueva) (consultas: 1)
+FAIL Categorías, primera carga: volvió a consultar después de guardar — consultas: 1
+
+== Categorías, búsqueda nueva
+OK   Categorías, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Categorías, búsqueda nueva: la pantalla muestra lo guardado — fila: QA 3E86EW BÚSQUEDA Activo Se usa para: Sin definir · Color: Sin color Editar Desactivar (8) (consultas: 1)
+FAIL Categorías, búsqueda nueva: volvió a consultar después de guardar — consultas: 1
+
+== Agenda › Pendientes, primera carga
+OK   Agenda › Pendientes, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Agenda › Pendientes, primera carga: la pantalla muestra lo guardado — «QA 3E86EW alta Pendientes» no aparece (consultas: 1)
+FAIL Agenda › Pendientes, primera carga: volvió a consultar después de guardar — consultas: 1
+
+== Agenda › Calendario, primera carga
+OK   Agenda › Calendario, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Agenda › Calendario, primera carga: la pantalla muestra lo guardado — «QA 3E86EW alta Calendario» no aparece (consultas: 1)
+FAIL Agenda › Calendario, primera carga: volvió a consultar después de guardar — consultas: 1
+
+== Agenda › Todas, primera carga
+OK   Agenda › Todas, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Agenda › Todas, primera carga: la pantalla muestra lo guardado — «QA 3E86EW alta Todas» no aparece (consultas: 1)
+FAIL Agenda › Todas, primera carga: volvió a consultar después de guardar — consultas: 1
+
+== Agenda › Pendientes, búsqueda nueva
+OK   Agenda › Pendientes, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Agenda › Pendientes, búsqueda nueva: la pantalla muestra lo guardado — «QA 3E86EW buscada nueva» no aparece (consultas: 1)
+FAIL Agenda › Pendientes, búsqueda nueva: volvió a consultar después de guardar — consultas: 1
+
+== Panel, primera carga
+OK   Panel, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Panel: no queda en blanco al reemplazar la consulta
+FAIL Panel, primera carga: la pantalla muestra lo guardado — Hoy: antes 5, API 4, pantalla 5 (consultas: 1)
+FAIL Panel, primera carga: volvió a consultar después de guardar — consultas: 1
+
+== Expedientes › listado de cobro, primera carga
+OK   Expedientes › listado de cobro, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Expedientes › listado de cobro, primera carga: la pantalla muestra lo guardado — API Completada; pantalla: cobro/2025 Cédula 03/02/2026 21/07/2026 Pendiente Vencido Venció hace 132 días Ver seguim (consultas: 1)
+FAIL Expedientes › listado de cobro, primera carga: volvió a consultar después de guardar — consultas: 1
+
+== Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista)
+OK   Expedientes › búsqueda nueva: mientras carga, sigue a la vista la lista anterior
+OK   Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): la pantalla muestra lo guardado — API Completada; pantalla: queda/2025 Cédula 03/02/2026 21/07/2026 Pendiente Vencido Venció hace 132 días Ver seguim (consultas: 1)
+FAIL Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): volvió a consultar después de guardar — consultas: 1
+
+== Expedientes › ficha del judicial, primera carga
+OK   Expedientes › ficha del judicial, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+FAIL Expedientes › ficha del judicial, primera carga: la pantalla muestra lo guardado — API Completada; pantalla: guimiento (120 días hábiles) 21/07/2026 Pendiente Vencido Venció hace 132 días El cálculo (consultas: 1)
+FAIL Expedientes › ficha del judicial, primera carga: volvió a consultar después de guardar — consultas: 1
+OK   sin errores de JavaScript ni guardados fallidos
+
+RESULTADO: 13/33 OK

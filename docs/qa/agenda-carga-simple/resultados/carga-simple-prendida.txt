@@ -1,0 +1,216 @@
+
+== [escritorio] tarea rápida
+OK   [escritorio] abre como Tarea y con los tres tipos a la vista
+OK   [escritorio] el foco inicial está en el título
+OK   [escritorio] «Más opciones» arranca plegado
+OK   [escritorio] ofrece «Sin fecha» sólo si la API lo permite
+OK   [escritorio] tarea: Guardar y Cancelar dentro de la pantalla
+OK   [escritorio] tarea: sin desplazamiento horizontal
+OK   [escritorio] sólo título y Guardar: tarea para hoy, sin hora ni fechas agregadas
+
+== [escritorio] tarea para mañana con hora
+OK   [escritorio] elegir hora no cambia el tipo
+OK   [escritorio] se guarda para mañana a las 15:30 como tarea
+OK   [escritorio] al volver a abrirla sigue siendo Tarea
+OK   [escritorio] al editar el foco también va al título
+
+== [escritorio] cita
+OK   [escritorio] fin anterior al inicio: error junto a «Hasta» y con foco
+OK   [escritorio] cita: anuncia el aviso automático con fecha y hora
+OK   [escritorio] cita: Guardar y Cancelar dentro de la pantalla
+OK   [escritorio] cita: sin desplazamiento horizontal
+OK   [escritorio] cita guardada de 10 a 11, con su cliente y categoría
+
+== [escritorio] vencimiento
+OK   [escritorio] sin fecha: lista los avisos sin inventar el día y sin decir «Sin aviso»
+OK   [escritorio] sin fecha no guarda: error junto a «¿Cuándo vence?»
+OK   [escritorio] el título escrito se conserva tras el error
+OK   [escritorio] vencimiento: Guardar y Cancelar dentro de la pantalla
+OK   [escritorio] vencimiento: sin desplazamiento horizontal
+OK   [escritorio] vencimiento guardado con fecha y hora límite
+OK   [escritorio] el resumen coincide con los avisos que creó la API
+
+== [escritorio] más opciones
+OK   [escritorio] más opciones: Guardar y Cancelar dentro de la pantalla
+OK   [escritorio] más opciones: sin desplazamiento horizontal
+
+== [escritorio] calendario
+OK   [escritorio] el alta toma el día del calendario
+OK   [escritorio] ese día se conserva al pasar a Vencimiento
+OK   [escritorio] se guarda en el día del calendario
+
+== [tablet] tarea rápida
+OK   [tablet] abre como Tarea y con los tres tipos a la vista
+OK   [tablet] el foco inicial está en el título
+OK   [tablet] «Más opciones» arranca plegado
+OK   [tablet] ofrece «Sin fecha» sólo si la API lo permite
+OK   [tablet] tarea: Guardar y Cancelar dentro de la pantalla
+OK   [tablet] tarea: sin desplazamiento horizontal
+OK   [tablet] sólo título y Guardar: tarea para hoy, sin hora ni fechas agregadas
+
+== [tablet] tarea para mañana con hora
+OK   [tablet] elegir hora no cambia el tipo
+OK   [tablet] se guarda para mañana a las 15:30 como tarea
+OK   [tablet] al volver a abrirla sigue siendo Tarea
+OK   [tablet] al editar el foco también va al título
+
+== [tablet] cita
+OK   [tablet] fin anterior al inicio: error junto a «Hasta» y con foco
+OK   [tablet] cita: anuncia el aviso automático con fecha y hora
+OK   [tablet] cita: Guardar y Cancelar dentro de la pantalla
+OK   [tablet] cita: sin desplazamiento horizontal
+OK   [tablet] cita guardada de 10 a 11, con su cliente y categoría
+
+== [tablet] vencimiento
+OK   [tablet] sin fecha: lista los avisos sin inventar el día y sin decir «Sin aviso»
+OK   [tablet] sin fecha no guarda: error junto a «¿Cuándo vence?»
+OK   [tablet] el título escrito se conserva tras el error
+OK   [tablet] vencimiento: Guardar y Cancelar dentro de la pantalla
+OK   [tablet] vencimiento: sin desplazamiento horizontal
+OK   [tablet] vencimiento guardado con fecha y hora límite
+OK   [tablet] el resumen coincide con los avisos que creó la API
+
+== [tablet] más opciones
+OK   [tablet] más opciones: Guardar y Cancelar dentro de la pantalla
+OK   [tablet] más opciones: sin desplazamiento horizontal
+
+== [tablet] calendario
+OK   [tablet] el alta toma el día del calendario
+OK   [tablet] ese día se conserva al pasar a Vencimiento
+OK   [tablet] se guarda en el día del calendario
+
+== [celular] tarea rápida
+OK   [celular] abre como Tarea y con los tres tipos a la vista
+OK   [celular] el foco inicial está en el título
+OK   [celular] «Más opciones» arranca plegado
+OK   [celular] ofrece «Sin fecha» sólo si la API lo permite
+OK   [celular] tarea: Guardar y Cancelar dentro de la pantalla
+OK   [celular] tarea: sin desplazamiento horizontal
+OK   [celular] sólo título y Guardar: tarea para hoy, sin hora ni fechas agregadas
+
+== [celular] tarea para mañana con hora
+OK   [celular] elegir hora no cambia el tipo
+OK   [celular] se guarda para mañana a las 15:30 como tarea
+OK   [celular] al volver a abrirla sigue siendo Tarea
+OK   [celular] al editar el foco también va al título
+
+== [celular] cita
+OK   [celular] fin anterior al inicio: error junto a «Hasta» y con foco
+OK   [celular] cita: anuncia el aviso automático con fecha y hora
+OK   [celular] cita: Guardar y Cancelar dentro de la pantalla
+OK   [celular] cita: sin desplazamiento horizontal
+OK   [celular] cita guardada de 10 a 11, con su cliente y categoría
+
+== [celular] vencimiento
+OK   [celular] sin fecha: lista los avisos sin inventar el día y sin decir «Sin aviso»
+OK   [celular] sin fecha no guarda: error junto a «¿Cuándo vence?»
+OK   [celular] el título escrito se conserva tras el error
+OK   [celular] vencimiento: Guardar y Cancelar dentro de la pantalla
+OK   [celular] vencimiento: sin desplazamiento horizontal
+OK   [celular] vencimiento guardado con fecha y hora límite
+OK   [celular] el resumen coincide con los avisos que creó la API
+
+== [celular] más opciones
+OK   [celular] más opciones: Guardar y Cancelar dentro de la pantalla
+OK   [celular] más opciones: sin desplazamiento horizontal
+
+== [celular] calendario
+OK   [celular] el alta toma el día del calendario
+OK   [celular] ese día se conserva al pasar a Vencimiento
+OK   [celular] se guarda en el día del calendario
+
+== calendario con filtro de cliente
+OK   calendario filtrado: precarga el cliente y el día
+
+== ficha de cliente
+OK   ficha de cliente: queda vinculada
+
+== ficha de expediente administrativo
+OK   ficha de expediente administrativo: queda vinculada
+
+== ficha de expediente judicial
+OK   ficha de expediente judicial: queda vinculada
+
+== hoy y mañana de Argentina cerca de la medianoche
+OK   23:30 en Argentina desde otra zona: «Hoy» es 2026-11-30
+OK   23:30 en Argentina desde otra zona: «Mañana» es 2026-12-01
+
+== avisos automáticos y personalizados
+OK   categoría sin avisos: lo dice y ofrece agregar
+OK   «Cambiar avisos» lleva a la configuración de avisos
+OK   aviso a medio agregar: error junto a los avisos, no guarda
+OK   el resumen distingue automático y agregado, aclara las 9:00 y el canal
+OK   la API creó el automático y el personalizado, a la hora anunciada
+
+== no se pueden consultar los avisos automáticos
+OK   si falla la consulta, no dice «Sin aviso»
+
+== cambiar de tipo conserva lo cargado
+OK   a Vencimiento: muestra las horas conservadas y avisa dónde están
+OK   tras tres cambios de tipo se guardó todo
+
+== edición de cita recurrente con todo cargado
+OK   cita: se abre con su tipo
+OK   cita: plegado, avisa qué hay cargado
+OK   cita: muestra los avisos reales
+OK   cita: la prueba usa varios responsables
+OK   cita que termina otro día: «Hasta» muestra esa fecha
+OK   cita: cambia el título y conserva todo lo demás, incluida la repetición
+OK   cita: sus avisos no cambiaron
+OK   cita: las otras ocurrencias no cambiaron
+
+== edición de tarea recurrente con todo cargado
+OK   tarea: se abre con su tipo
+OK   tarea: plegado, avisa qué hay cargado
+OK   tarea: muestra los avisos reales
+OK   tarea: la prueba usa varios responsables
+OK   tarea: cambia el título y conserva todo lo demás, incluida la repetición
+OK   tarea: sus avisos no cambiaron
+OK   tarea: las otras ocurrencias no cambiaron
+
+== edición de vencimiento recurrente con todo cargado
+OK   vencimiento: se abre con su tipo
+OK   vencimiento: plegado, avisa qué hay cargado
+OK   vencimiento: muestra los avisos reales
+OK   vencimiento: la prueba usa varios responsables
+OK   vencimiento: cambia el título y conserva todo lo demás, incluida la repetición
+OK   vencimiento: sus avisos no cambiaron
+OK   vencimiento: las otras ocurrencias no cambiaron
+
+== edición: cambio de fecha y de tipo
+OK   cambiar la fecha pide confirmar los avisos, junto a la casilla
+OK   cambiar el tipo no cambia la categoría sin avisar
+OK   guarda la fecha y la categoría elegidas y conserva el resto
+
+== error real de la API junto al campo
+OK   el rechazo de la API aparece en «Cliente o expediente» y conserva lo escrito
+OK   se corrige y se guarda una sola vez
+
+== sin conexión
+OK   conserva lo escrito y advierte sobre duplicados
+OK   al volver la conexión se guarda
+
+== doble clic y Enter repetido
+OK   mientras guarda, Guardar y Cancelar quedan deshabilitados
+OK   Escape no cierra mientras guarda
+OK   tres envíos seguidos: un solo POST y una sola entrada
+
+== hora a medio escribir
+OK   no se guarda en silencio sin la hora
+
+== descartar cambios
+OK   sin datos cargados cierra sin preguntar
+OK   «Seguir en el formulario» conserva lo escrito
+OK   descartar no guarda nada
+
+== calcular plazo
+OK   «Calcular plazo» sólo está en Vencimiento
+OK   cancelar el cálculo vuelve al formulario con todo lo cargado
+OK   anuncia los avisos de la regla y de la categoría sin inventar fechas
+OK   con el plazo creado se puede cerrar aunque la agenda siga actualizándose
+OK   crea el vencimiento calculado con cliente y expediente
+OK   tiene los tres avisos anunciados
+OK   al cerrar no vuelve al formulario ni duplica
+OK   sin errores de JavaScript en ninguna pantalla
+
+RESULTADO: 142/142 OK

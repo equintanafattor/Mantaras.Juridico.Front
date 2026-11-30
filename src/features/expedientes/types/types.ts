@@ -126,6 +126,11 @@ export type EnvioCobroResponse = {
   agendaGeneracionReglaId: number;
   reglaVencimientoId: number;
   entradaAgendaId: number;
+  // Vencimiento guardado en la entrada. null: falta, y el estudio tiene que definirlo.
+  // Ausente sólo en una API anterior, que nunca devuelve una fecha de respaldo.
+  fechaVencimiento?: string | null;
+  // Si fechaVencimiento es null, es una fecha de respaldo de Agenda, sin validar como vencimiento.
+  // diasParaSeguimiento, seguimientoVencido, el orden y los filtros también la usan.
   fechaSeguimiento: string;
   estadoSeguimiento: EstadoEntradaAgenda;
   diasParaSeguimiento: number;

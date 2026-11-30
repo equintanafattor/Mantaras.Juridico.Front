@@ -1,0 +1,172 @@
+{
+  "fecha": "2026-11-30",
+  "total": 33,
+  "ok": 13,
+  "resultados": [
+    {
+      "nombre": "Categorías, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Categorías, primera carga: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "fila: ausente (nueva) (consultas: 1)"
+    },
+    {
+      "nombre": "Categorías, primera carga: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Categorías, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Categorías, búsqueda nueva: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "fila: QA 3E86EW BÚSQUEDA Activo Se usa para: Sin definir · Color: Sin color Editar Desactivar (8) (consultas: 1)"
+    },
+    {
+      "nombre": "Categorías, búsqueda nueva: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Agenda › Pendientes, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, primera carga: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "«QA 3E86EW alta Pendientes» no aparece (consultas: 1)"
+    },
+    {
+      "nombre": "Agenda › Pendientes, primera carga: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Agenda › Calendario, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Calendario, primera carga: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "«QA 3E86EW alta Calendario» no aparece (consultas: 1)"
+    },
+    {
+      "nombre": "Agenda › Calendario, primera carga: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Agenda › Todas, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Todas, primera carga: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "«QA 3E86EW alta Todas» no aparece (consultas: 1)"
+    },
+    {
+      "nombre": "Agenda › Todas, primera carga: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Agenda › Pendientes, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Agenda › Pendientes, búsqueda nueva: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "«QA 3E86EW buscada nueva» no aparece (consultas: 1)"
+    },
+    {
+      "nombre": "Agenda › Pendientes, búsqueda nueva: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Panel, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Panel: no queda en blanco al reemplazar la consulta",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Panel, primera carga: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "Hoy: antes 5, API 4, pantalla 5 (consultas: 1)"
+    },
+    {
+      "nombre": "Panel, primera carga: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, primera carga: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "API Completada; pantalla: cobro/2025 Cédula 03/02/2026 21/07/2026 Pendiente Vencido Venció hace 132 días Ver seguim (consultas: 1)"
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, primera carga: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Expedientes › búsqueda nueva: mientras carga, sigue a la vista la lista anterior",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "API Completada; pantalla: queda/2025 Cédula 03/02/2026 21/07/2026 Pendiente Vencido Venció hace 132 días Ver seguim (consultas: 1)"
+    },
+    {
+      "nombre": "Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "Expedientes › ficha del judicial, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Expedientes › ficha del judicial, primera carga: la pantalla muestra lo guardado",
+      "ok": false,
+      "detalle": "API Completada; pantalla: guimiento (120 días hábiles) 21/07/2026 Pendiente Vencido Venció hace 132 días El cálculo (consultas: 1)"
+    },
+    {
+      "nombre": "Expedientes › ficha del judicial, primera carga: volvió a consultar después de guardar",
+      "ok": false,
+      "detalle": "consultas: 1"
+    },
+    {
+      "nombre": "sin errores de JavaScript ni guardados fallidos",
+      "ok": true,
+      "detalle": ""
+    }
+  ]
+}

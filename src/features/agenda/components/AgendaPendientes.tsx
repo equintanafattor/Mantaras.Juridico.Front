@@ -29,7 +29,7 @@ export default function AgendaPendientes({ filtros, onDetail, onAgregar }: { fil
     {grupos.length === 0 ? <div className="rounded-lg border border-dashed bg-card px-6 py-12 text-center">
       <CalendarCheck className="mx-auto size-8 text-muted-foreground" aria-hidden="true" />
       <h2 className="mt-4 font-semibold">No hay pendientes</h2>
-      <p className="mt-2 text-sm text-muted-foreground">No hay nada vencido ni previsto para los próximos 30 días.</p>
+      <p className="mt-2 text-sm text-muted-foreground">No hay nada vencido, previsto para los próximos 30 días ni sin fecha.</p>
       <Button className="mt-4" onClick={onAgregar}>Agregar</Button>
     </div> : grupos.map(grupo => <section key={grupo.id} aria-labelledby={`pendientes-${grupo.id}`} className="space-y-2">
       <h2 id={`pendientes-${grupo.id}`} className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{grupo.titulo} <span className="font-normal">({grupo.entradas.length})</span></h2>

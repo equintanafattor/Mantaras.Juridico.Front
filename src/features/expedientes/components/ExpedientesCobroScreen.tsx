@@ -28,6 +28,7 @@ import { ApiError } from "@/lib/api/apiClient";
 
 import { useExpedientesCobro } from "../hooks/useExpedientesCobro";
 import {
+  faltaVencimientoSeguimiento,
   formatearFechaCobro,
   resumenAlertaCobro,
   TIPO_DOCUMENTO_COBRO_LABELS,
@@ -411,6 +412,16 @@ export default function ExpedientesCobroScreen() {
               isFetching ? "opacity-60 transition-opacity" : "transition-opacity"
             }
           >
+            {data.items.some((item) => faltaVencimientoSeguimiento(item.envioCobro)) && (
+              <p
+                role="note"
+                className="mb-3 rounded-md border border-amber-600/40 bg-amber-50/50 px-3 py-2 text-sm dark:bg-amber-950/10"
+              >
+                Hay seguimientos con el vencimiento sin definir. Para no ocultarlos, se
+                ordenan y filtran según su fecha en Agenda, que no confirma cuándo vencen.
+              </p>
+            )}
+
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
               {data.items.map((expediente) => {
                 const destino = destinoClienteCobro(expediente);

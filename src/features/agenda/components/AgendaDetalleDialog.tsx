@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, Pencil, Repeat, RotateCcw } from "lucide-react";
+import { CalendarX2, Check, ChevronDown, Pencil, Repeat, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DIALOG_PANEL, DIALOG_PANEL_ENCABEZADO, DIALOG_PIE, Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { useCambiarEstadoAgenda, useEntradaAgenda } from "../hooks/useAgenda";
 import { fechaHoyAgenda } from "../lib/agendaForm";
 import { accionesEstadoAgenda, mostrarFechaAuditoriaAgenda, NOMBRES_ESTADO_AGENDA, relacionesDetalleAgenda } from "../lib/estadosAgenda";
-import { estaAbierta, fechaHoraLarga, situacionAgenda } from "../lib/situacionAgenda";
+import { estaAbierta, fechaHoraLarga, SIN_FECHA, situacionAgenda } from "../lib/situacionAgenda";
 import { useOpcionesAgenda } from "../hooks/useOpcionesAgenda";
 import type { ResumenEntradaAgenda, EstadoEntradaAgenda, RelacionAgendaResponse } from "../types/types";
 import AgendaRecordatorios from "./AgendaRecordatorios";
@@ -28,7 +28,9 @@ function Relaciones({ grupos, disabled }: { grupos: { titulo: string; ruta: stri
   </div>)}</dl>;
 }
 
-export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateChanged }: { onStateChanged?: () => void; entrada: ResumenEntradaAgenda; onClose: () => void; onEdit: (entrada: ResumenEntradaAgenda) => void }) {
+export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateChanged, requiereVencimiento = false }: {
+  // La entrada siempre tiene que tener vencimiento (seguimiento de cobro): si falta, su fecha en Agenda no se presenta como plazo.
+  requiereVencimiento?: boolean; onStateChanged?: () => void; entrada: ResumenEntradaAgenda; onClose: () => void; onEdit: (entrada: ResumenEntradaAgenda) => void }) {
   const detalle = useEntradaAgenda(entrada.entradaAgendaId);
   const opciones = useOpcionesAgenda();
   const cambiarEstado = useCambiarEstadoAgenda();
@@ -59,6 +61,7 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
   const principal = acciones.find(item => item.estado === "Completada") ?? acciones.find(item => item.estado === "Pendiente");
   const otras = acciones.filter(item => item !== principal);
   const situacion = data ? situacionAgenda(data, hoy) : null;
+  const faltaVencimiento = requiereVencimiento && data !== undefined && !data.fechaVencimiento;
   const nombreResponsable = (id: number) => data?.responsables?.find(item => item.id === id)?.nombre ?? opciones.data?.responsables.find(item => item.id === id)?.nombre ?? entrada.responsables.find(item => item.id === id)?.nombre ?? "Usuario no disponible";
 
   return <Dialog open onOpenChange={open => { if (!open && !ocupado) onClose(); }}>
@@ -73,7 +76,8 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
       <DialogBody className="pb-4">
       {detalle.isPending ? <Skeleton className="h-60 w-full" aria-label="Cargando detalle" /> : detalle.isError ? <div role="alert" className="space-y-3"><p>No pudimos abrir el detalle. {detalle.error.message}</p><Button variant="outline" disabled={detalle.isFetching || ocupado} onClick={() => void detalle.refetch()}>Reintentar</Button></div> : data && situacion ? <div className="space-y-5" aria-busy={bloqueado}>
         <div className="flex flex-wrap items-center gap-1.5">
-          {situacion.condicion ? <SituacionEtiqueta situacion={situacion} /> : null}
+          {faltaVencimiento ? <span className="inline-flex items-center gap-1 rounded-md border border-amber-600/40 bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-950/30 dark:text-amber-200"><CalendarX2 className="size-3.5 shrink-0" aria-hidden="true" />Vencimiento sin definir</span>
+            : situacion.condicion ? <SituacionEtiqueta situacion={situacion} /> : null}
           <EstadoEtiqueta estado={data.estado} mostrarPendiente />
           <PrioridadEtiqueta prioridad={data.prioridad} />
         </div>
@@ -92,9 +96,10 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
         {mensaje ? <p role="status" className="rounded-md border border-emerald-600/30 bg-emerald-50/60 px-3 py-2 text-sm dark:bg-emerald-950/20">{mensaje}</p> : null}
         {error ? <div role="alert" className="space-y-2 rounded-md border border-destructive/40 px-3 py-2 text-sm text-destructive"><p className="whitespace-pre-wrap">{error}</p><Button variant="outline" size="sm" disabled={bloqueado} onClick={() => void detalle.refetch()}>Actualizar detalle</Button></div> : null}
 
+        {faltaVencimiento ? <p className="rounded-md border border-amber-600/40 bg-amber-50/50 px-3 py-2 text-sm dark:bg-amber-950/10">La fecha en Agenda es solo una referencia: no confirma cuándo vence.{estaAbierta(data.estado) ? " Cuando el estudio defina el vencimiento, cargalo en Editar › Más opciones › Fecha límite." : ""}</p> : null}
         <dl className="grid gap-3 text-sm @lg:grid-cols-3">
           {data.fechaVencimiento ? <div><dt className="text-xs text-muted-foreground">Fecha límite</dt><dd className="font-medium"><time dateTime={data.fechaVencimiento}>{fechaHoraLarga(data.fechaVencimiento, data.horaVencimiento)}</time>{data.horaVencimiento ? null : <span className="font-normal text-muted-foreground"> · sin hora</span>}</dd></div> : null}
-          <div><dt className="text-xs text-muted-foreground">{data.fechaVencimiento ? "Inicio" : "Fecha del evento"}</dt><dd><time dateTime={data.fechaInicio}>{fechaHoraLarga(data.fechaInicio, data.horaInicio)}</time>{data.horaInicio ? null : <span className="text-muted-foreground"> · sin hora</span>}</dd></div>
+          <div><dt className="text-xs text-muted-foreground">{!data.fechaInicio ? "Fecha" : faltaVencimiento ? "Fecha en Agenda (referencia)" : data.fechaVencimiento ? "Inicio" : "Fecha del evento"}</dt><dd>{!data.fechaInicio ? SIN_FECHA : <><time dateTime={data.fechaInicio}>{fechaHoraLarga(data.fechaInicio, data.horaInicio)}</time>{data.horaInicio ? null : <span className="text-muted-foreground"> · sin hora</span>}</>}</dd></div>
           {data.fechaFin || data.horaFin ? <div><dt className="text-xs text-muted-foreground">Termina</dt><dd>{data.fechaFin && data.fechaFin !== data.fechaInicio ? fechaHoraLarga(data.fechaFin, data.horaFin) : data.horaFin ? data.horaFin.slice(0, 5) : "—"}</dd></div> : null}
         </dl>
 

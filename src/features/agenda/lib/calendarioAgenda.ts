@@ -37,6 +37,7 @@ export function agruparEntradasCalendario(dias: DiaCalendario[], entradas: Entra
     const elementos = entradas.filter((entrada) => {
       if (!dia.valido) return false;
       if (entrada.fechaVencimiento) return entrada.fechaVencimiento === dia.fecha;
+      if (!entrada.fechaInicio) return false;
       return entrada.fechaInicio <= dia.fecha && (entrada.fechaFin ?? entrada.fechaInicio) >= dia.fecha;
     }).map((entrada) => ({ entrada, esVencimiento: entrada.fechaVencimiento === dia.fecha }));
     elementos.sort((a, b) => {

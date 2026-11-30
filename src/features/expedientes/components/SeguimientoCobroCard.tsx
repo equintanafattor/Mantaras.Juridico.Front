@@ -10,6 +10,7 @@ import { TACTIL } from "@/lib/tactil";
 import { cn } from "@/lib/utils";
 
 import {
+  faltaVencimientoSeguimiento,
   formatearFechaCobro,
   resumenAlertaCobro,
   TIPO_DOCUMENTO_COBRO_LABELS,
@@ -88,7 +89,9 @@ export default function SeguimientoCobroCard({
 
             <div>
               <dt className="text-xs font-medium text-muted-foreground">
-                Seguimiento (120 días hábiles)
+                {faltaVencimientoSeguimiento(envio)
+                  ? "Seguimiento"
+                  : "Seguimiento (120 días hábiles)"}
               </dt>
               <dd className="mt-1">
                 <SeguimientoCobroEstado envio={envio} />
@@ -96,7 +99,10 @@ export default function SeguimientoCobroCard({
             </div>
           </dl>
 
-          <AdvertenciasCalculo advertencias={envio.advertencias} />
+          {/* Hablan de la fecha calculada: si falta el vencimiento, no corresponden. */}
+          {faltaVencimientoSeguimiento(envio) ? null : (
+            <AdvertenciasCalculo advertencias={envio.advertencias} />
+          )}
 
           <div className="flex flex-col gap-3 border-t pt-4 @md:flex-row @md:items-center @md:justify-between">
             <p className="text-xs text-muted-foreground">

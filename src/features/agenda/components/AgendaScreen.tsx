@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 import { TACTIL } from "@/lib/tactil";
 import { useAgenda } from "../hooks/useAgenda";
 import { fechaHoyAgenda } from "../lib/agendaForm";
-import { desplazarMes, mesActualArgentina, mostrarFechaAgenda, nombreMes } from "../lib/periodoAgenda";
+import { mensajeAplicacionAgenda } from "../lib/aplicarReglaAgenda";
+import { desplazarMes, mesActualArgentina, nombreMes } from "../lib/periodoAgenda";
 import { FILTROS_AGENDA_INICIALES, parametrosFiltrosAgenda, rangoListadoAgenda, type FiltrosAgenda } from "../lib/filtrosAgenda";
 import type { ResumenEntradaAgenda } from "../types/types";
-import AplicarReglaAgendaDialog from "./AplicarReglaAgendaDialog";
 import AgendaCalendario from "./AgendaCalendario";
 import AgendaFiltros from "./AgendaFiltros";
 import AgendaDetalleDialog from "./AgendaDetalleDialog";
@@ -67,7 +67,6 @@ export default function AgendaScreen() {
   const [page, setPage] = useState(1);
   const [editor, setEditor] = useState<EditorAgenda>();
   const [detalle, setDetalle] = useState<ResumenEntradaAgenda>();
-  const [aplicarRegla, setAplicarRegla] = useState(false);
   const [mensaje, setMensaje] = useState<Mensaje>();
   const [filtros, setFiltros] = useState<FiltrosAgenda>(FILTROS_AGENDA_INICIALES);
 
@@ -77,6 +76,12 @@ export default function AgendaScreen() {
     setPage(1);
   }
   function agregar() { setMensaje(undefined); setEditor({ modo: "entrada" }); }
+  // Desde el calendario se respetan el día elegido y el cliente o expediente por el que se está filtrando.
+  function agregarDesdeCalendario(fecha?: string) {
+    const lista = (item: FiltrosAgenda["cliente"]) => item ? [item] : [];
+    setMensaje(undefined);
+    setEditor({ modo: "entrada", fecha, relaciones: { clientes: lista(filtros.cliente), casos: lista(filtros.caso), expedientes: lista(filtros.expediente) } });
+  }
   const conMes = vista !== "pendientes";
 
   return (
@@ -85,15 +90,14 @@ export default function AgendaScreen() {
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Agenda</h1>
         <div className="flex flex-wrap items-center gap-2">
           <Link href="/agenda/configuracion" className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:h-10"><Settings className="size-4" aria-hidden="true" />Configuración</Link>
-          <Button size="lg" onClick={agregar}><Plus />Agregar</Button>
+          <Button size="lg" onClick={() => vista === "calendario" ? agregarDesdeCalendario() : agregar()}><Plus />Agregar</Button>
         </div>
       </header>
 
       {mensaje ? <MensajeGuardado mensaje={mensaje} onVer={(entrada) => { setMensaje(undefined); setDetalle(entrada); }} onClose={() => setMensaje(undefined)} /> : null}
       {editor ? <AgendaFormDialog editor={editor} onClose={() => setEditor(undefined)}
-        onUsarRegla={editor.modo !== "editar" ? () => { setEditor(undefined); setAplicarRegla(true); } : undefined}
+        onReglaAplicada={({ aplicacion, resumen }) => { setEditor(undefined); setPage(1); setMensaje({ texto: mensajeAplicacionAgenda(aplicacion), entrada: resumen }); }}
         onSaved={(resultado) => { setEditor(undefined); setPage(1); setMensaje(resultado ? { texto: resultado.texto, entrada: resultado.entrada } : { texto: "Cambios guardados." }); }} /> : null}
-      {aplicarRegla ? <AplicarReglaAgendaDialog onClose={() => setAplicarRegla(false)} onSaved={({ aplicacion, resumen }) => { setAplicarRegla(false); setPage(1); setMensaje({ texto: `Vencimiento calculado: «${aplicacion.entrada.titulo}» vence el ${mostrarFechaAgenda(aplicacion.fechaCalculada)}.`, entrada: resumen }); }} /> : null}
       {detalle ? <AgendaDetalleDialog key={detalle.entradaAgendaId} entrada={detalle} onClose={() => setDetalle(undefined)} onEdit={(entrada) => { setDetalle(undefined); setEditor({ modo: "editar", entrada }); }} /> : null}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -114,7 +118,7 @@ export default function AgendaScreen() {
       {conMes ? <h2 className="text-lg font-semibold first-letter:uppercase">{vista === "todas" && (filtros.desde || filtros.hasta) ? "Rango de fechas elegido" : nombreMes(mes)}</h2> : null}
 
       {vista === "pendientes" ? <AgendaPendientes filtros={{ ...filtros, estado: "", desde: "", hasta: "" }} onDetail={setDetalle} onAgregar={agregar} />
-        : vista === "calendario" ? <AgendaCalendario key={`${mes}-${JSON.stringify(filtros)}`} mes={mes} filtros={{ ...filtros, desde: "", hasta: "" }} onDetail={setDetalle} />
+        : vista === "calendario" ? <AgendaCalendario key={`${mes}-${JSON.stringify(filtros)}`} mes={mes} filtros={{ ...filtros, desde: "", hasta: "" }} onDetail={setDetalle} onAgregar={agregarDesdeCalendario} />
           : <ListadoMes mes={mes} filtros={filtros} page={page} setPage={setPage} onDetail={setDetalle} />}
     </div>
   );

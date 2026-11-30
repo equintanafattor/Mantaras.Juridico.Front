@@ -1,0 +1,663 @@
+{
+  "fecha": "2026-11-30",
+  "modo": "prendida",
+  "total": 131,
+  "ok": 131,
+  "resultados": [
+    {
+      "nombre": "la API corresponde al modo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: se abre como Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: la API rechaza quitar sólo el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: el error está junto a «Fecha límite», con el foco en el campo y a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: conserva lo escrito y el formulario sigue abierto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: no se guardó nada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: al escribir otra fecha, el error desaparece",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: permite cambiarlo por otra fecha y guarda el resto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: se abre como Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: la API rechaza quitar sólo el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: el error está junto a «Fecha límite», con el foco en el campo y a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: conserva lo escrito y el formulario sigue abierto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: no se guardó nada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: al escribir otra fecha, el error desaparece",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: permite cambiarlo por otra fecha y guarda el resto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: el listado muestra la fecha nueva, sin aviso de vencimiento faltante",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] vencimiento manual: permite cambiar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] vencimiento manual: permite quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] tarea con fecha límite: permite cambiar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] tarea con fecha límite: permite quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] abierto: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] futuro: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] completado: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] sano: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] pasado: «Vencimiento sin definir» y la fecha sólo como referencia",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] futuro: «Vencimiento sin definir» y la fecha sólo como referencia",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] completado: «Vencimiento sin definir» y la fecha sólo como referencia",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] completado: no pide definirlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] uno con vencimiento y vencido se muestra como siempre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] explica cómo se ordenan y filtran",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] filtro «Plazo vencido»: incluye el de fecha pasada, pero sin presentarlo como vencido",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] filtro «Sin vencer o cerrados»: incluye el futuro y el completado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] detalle, pasado: no presenta la fecha como plazo ni como atraso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] detalle: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] detalle, futuro: no presenta la fecha como plazo ni como atraso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] detalle, completado: no presenta la fecha como plazo ni como atraso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] detalle con vencimiento: se muestra como siempre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] el listado general carga con todos los casos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] ficha, pasado: no presenta la fecha como plazo ni como cálculo de 120 días",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] ficha, futuro: no presenta la fecha como plazo ni como cálculo de 120 días",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] ficha, completado: no presenta la fecha como plazo ni como cálculo de 120 días",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] ficha con vencimiento: se muestra como siempre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] ficha: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] editar la carátula responde 200, la guarda y no toca el seguimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] completado sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] envío con la respuesta perdida: conserva la fecha escrita",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] al reintentar desde la pantalla hay un solo envío y un solo seguimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla sin vencimiento: el reintento devuelve la misma entrada, con fechaVencimiento null",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla con la respuesta perdida: Reintentar usa la misma clave, no duplica y muestra el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla sin vencimiento: el resultado lo aclara y no muestra la fecha de respaldo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] y el mensaje de Agenda tampoco la muestra",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: la fecha de respaldo no se copia a «Fecha límite»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: se puede editar sin cargar un vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: se puede cargar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: una vez cargado, el reintento devuelve ese vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] regla: después de cargarlo, ya no se puede quitar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: la fecha de respaldo no se copia a «Fecha límite»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: se puede editar sin cargar un vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: se puede cargar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: una vez cargado, se muestra como un vencimiento normal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cobro: después de cargarlo, ya no se puede quitar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: se abre como Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: la API rechaza quitar sólo el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: el error está junto a «Fecha límite», con el foco en el campo y a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: conserva lo escrito y el formulario sigue abierto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: no se guardó nada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: al escribir otra fecha, el error desaparece",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: permite cambiarlo por otra fecha y guarda el resto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: se abre como Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: la API rechaza quitar sólo el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: el error está junto a «Fecha límite», con el foco en el campo y a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: conserva lo escrito y el formulario sigue abierto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: no se guardó nada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: al escribir otra fecha, el error desaparece",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: permite cambiarlo por otra fecha y guarda el resto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: el listado muestra la fecha nueva, sin aviso de vencimiento faltante",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] vencimiento manual: permite cambiar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] vencimiento manual: permite quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] tarea con fecha límite: permite cambiar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] tarea con fecha límite: permite quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] abierto: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] futuro: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] completado: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] sano: detalle, cobro y listado responden 200 y distinguen el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] pasado: «Vencimiento sin definir» y la fecha sólo como referencia",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] futuro: «Vencimiento sin definir» y la fecha sólo como referencia",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] completado: «Vencimiento sin definir» y la fecha sólo como referencia",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] completado: no pide definirlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] uno con vencimiento y vencido se muestra como siempre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] explica cómo se ordenan y filtran",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] filtro «Plazo vencido»: incluye el de fecha pasada, pero sin presentarlo como vencido",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] filtro «Sin vencer o cerrados»: incluye el futuro y el completado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] detalle, pasado: no presenta la fecha como plazo ni como atraso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] detalle: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] detalle, futuro: no presenta la fecha como plazo ni como atraso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] detalle, completado: no presenta la fecha como plazo ni como atraso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] detalle con vencimiento: se muestra como siempre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] el listado general carga con todos los casos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] ficha, pasado: no presenta la fecha como plazo ni como cálculo de 120 días",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] ficha, futuro: no presenta la fecha como plazo ni como cálculo de 120 días",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] ficha, completado: no presenta la fecha como plazo ni como cálculo de 120 días",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] ficha con vencimiento: se muestra como siempre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] ficha: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] editar la carátula responde 200, la guarda y no toca el seguimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] completado sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] envío con la respuesta perdida: conserva la fecha escrita",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] al reintentar desde la pantalla hay un solo envío y un solo seguimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla sin vencimiento: el reintento devuelve la misma entrada, con fechaVencimiento null",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla con la respuesta perdida: Reintentar usa la misma clave, no duplica y muestra el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla sin vencimiento: el resultado lo aclara y no muestra la fecha de respaldo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] y el mensaje de Agenda tampoco la muestra",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: la fecha de respaldo no se copia a «Fecha límite»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: se puede editar sin cargar un vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: se puede cargar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: una vez cargado, el reintento devuelve ese vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] regla: después de cargarlo, ya no se puede quitar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: la fecha de respaldo no se copia a «Fecha límite»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: se puede editar sin cargar un vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: se puede cargar el vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: una vez cargado, se muestra como un vencimiento normal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cobro: después de cargarlo, ya no se puede quitar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "ninguna pantalla recibió un error 500",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "sin errores de JavaScript",
+      "ok": true,
+      "detalle": ""
+    }
+  ]
+}

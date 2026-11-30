@@ -1,0 +1,393 @@
+{
+  "fecha": "2026-11-30",
+  "modo": "prendida",
+  "total": 77,
+  "ok": 77,
+  "resultados": [
+    {
+      "nombre": "la API corresponde al modo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "ofrece «Sin fecha»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "la tarea rápida se guarda para hoy",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "guarda el tipo Tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "se vuelve a abrir como Tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "corte de conexión: ya se había guardado y conserva lo escrito",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "corte de conexión: reintentar no duplica",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "corte de conexión: los dos envíos son idénticos, con la misma clave",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "error 500 después de guardar: ya se había guardado y conserva lo escrito",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "error 500 después de guardar: reintentar no duplica",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "error 500 después de guardar: los dos envíos son idénticos, con la misma clave",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "respuesta 201 cortada: ya se había guardado y conserva lo escrito",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "respuesta 201 cortada: reintentar no duplica",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "respuesta 201 cortada: los dos envíos son idénticos, con la misma clave",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "serie: quedan 3 entradas, no 6, todas con su tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "con un alta incierta no se ofrece Calcular plazo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: no se duplica y guarda su tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "queda una entrada con un aviso automático y el agregado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "el formulario ya sabe que la categoría está inactiva",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "recupera la entrada ya creada, sin duplicar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al cerrar avisa que puede haberse guardado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "409: lo explica, conserva la clave y no crea otra",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al cerrar aclara que la original ya está en la Agenda",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "con los datos originales, el reintento la recupera",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "dos altas usan claves distintas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "la edición no envía clave y siempre envía fechaInicio",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea con categoría propia y fecha límite: se guarda como Tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "y se vuelve a abrir como Tarea (antes, como Vencimiento)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al editar, cambiar sólo el tipo cuenta como cambio",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "el cambio de tipo se guarda y no toca categoría ni fechas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "y se abre como Cita",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "lo deduce de la categoría",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cambiar el título no guarda el tipo deducido",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "se define desde Configuración",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "una vez definido no se puede quitar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "editar otro dato lo conserva",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "si se renombra la categoría de tareas, se sigue sugiriendo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] explica los avisos y oculta la hora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] sin desplazamiento horizontal y con Guardar a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] se guarda con fechaInicio null, como Tarea y sin avisos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] el mensaje dice «sin fecha»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] aparece en el último grupo de Pendientes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] explica los avisos y oculta la hora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] sin desplazamiento horizontal y con Guardar a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] se guarda con fechaInicio null, como Tarea y sin avisos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] el mensaje dice «sin fecha»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] aparece en el último grupo de Pendientes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] explica los avisos y oculta la hora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] sin desplazamiento horizontal y con Guardar a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] se guarda con fechaInicio null, como Tarea y sin avisos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] el mensaje dice «sin fecha»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] aparece en el último grupo de Pendientes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Sin fecha → Elegir fecha sin completar: no guarda",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "fecha borrada: no guarda",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "marca la hora y la repetición, y las conserva",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al elegir una fecha, los errores desaparecen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "un aviso agregado pide una fecha o quitarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "una cita no ofrece «Sin fecha» y pide elegirla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al volver a Tarea se conserva la elección",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "el detalle dice «Sin fecha»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "y no ofrece agregar avisos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "se abre con «Sin fecha» elegido",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cambiar el título no le inventa una fecha",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al asignar la fecha anuncia los avisos y no pide confirmar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "se crean los automáticos, a la hora anunciada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "la lista los presenta como avisos que se van a quitar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "quitar la fecha avisa qué se pierde y exige confirmarlo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "confirmado: queda sin fecha y sin avisos por ver",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al volver a asignarla se crean sólo los automáticos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "una entrada de una serie no ofrece «Sin fecha»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "generada por una regla: abre como Vencimiento y el rechazo de la API queda en la fecha",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "el calendario no las muestra ni falla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Todas muestra también la completada sin fecha",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "con un rango elegido a mano no aparecen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "la ficha la muestra como «Sin fecha»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "el panel carga y no la incluye",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "sin errores de JavaScript en ninguna pantalla",
+      "ok": true,
+      "detalle": ""
+    }
+  ]
+}

@@ -50,9 +50,10 @@ export function mostrarHora(hora: string | null | undefined) {
   return hora ? hora.slice(0, 5) : null;
 }
 
-// Fecha que ordena la entrada: el vencimiento si lo tiene; si no, su fecha.
+// Fecha que ordena la entrada: el vencimiento si lo tiene; si no, su fecha. null = sin fecha.
 export function fechaReferencia(entrada: EntradaFechas, hoy: string) {
   if (entrada.fechaVencimiento) return { fecha: entrada.fechaVencimiento, hora: entrada.horaVencimiento, esVencimiento: true };
+  if (!entrada.fechaInicio) return null;
   const enCurso = entrada.fechaFin && entrada.fechaInicio < hoy && entrada.fechaFin >= hoy;
   return enCurso ? { fecha: hoy, hora: null, esVencimiento: false } : { fecha: entrada.fechaFin ?? entrada.fechaInicio, hora: entrada.fechaFin ? entrada.horaFin : entrada.horaInicio, esVencimiento: false };
 }
@@ -65,10 +66,13 @@ function haceDias(dias: number) {
   return dias === 1 ? "ayer" : `hace ${dias} días`;
 }
 
-export type SituacionAgenda = { condicion: CondicionAgenda | null; texto: string; dias: number };
+export const SIN_FECHA = "Sin fecha";
+export type SituacionAgenda = { condicion: CondicionAgenda | null; texto: string; dias: number | null };
 
 export function situacionAgenda(entrada: EntradaFechas, hoy: string): SituacionAgenda {
   const ref = fechaReferencia(entrada, hoy);
+  // Sin fecha nunca está vencida, atrasada ni próxima.
+  if (!ref) return { condicion: null, texto: SIN_FECHA, dias: null };
   const dias = ref.esVencimiento && entrada.diasParaVencimiento !== null ? entrada.diasParaVencimiento : diasEntre(hoy, ref.fecha);
   const abierta = estaAbierta(entrada.estado);
   const fecha = mostrarFechaCorta(ref.fecha, hoy);
@@ -81,7 +85,7 @@ export function situacionAgenda(entrada: EntradaFechas, hoy: string): SituacionA
   }
   if (!abierta) return { condicion: null, texto: fecha, dias };
   if (entrada.estaAtrasada) return { condicion: "atrasada", texto: `Atrasada: era para el ${fecha}`, dias };
-  if (dias <= 0) return { condicion: "hoy", texto: entrada.fechaInicio < hoy ? `Hoy (sigue hasta el ${mostrarFechaCorta(entrada.fechaFin ?? hoy, hoy)})` : "Hoy", dias };
+  if (dias <= 0) return { condicion: "hoy", texto: entrada.fechaInicio && entrada.fechaInicio < hoy ? `Hoy (sigue hasta el ${mostrarFechaCorta(entrada.fechaFin ?? hoy, hoy)})` : "Hoy", dias };
   if (dias <= DIAS_PROXIMOS) return { condicion: "pronto", texto: dias === 1 ? "Mañana" : `En ${dias} días`, dias };
   return { condicion: "futura", texto: fecha, dias };
 }
@@ -89,6 +93,7 @@ export function situacionAgenda(entrada: EntradaFechas, hoy: string): SituacionA
 // "jue 12 nov · 10:00 a 11:30" o "Vence jue 12 nov · 13:00".
 export function cuandoAgenda(entrada: EntradaFechas, hoy: string) {
   const ref = fechaReferencia(entrada, hoy);
+  if (!ref || !entrada.fechaInicio) return SIN_FECHA;
   if (ref.esVencimiento) {
     const hora = mostrarHora(entrada.horaVencimiento);
     return `Vence ${mostrarFechaCorta(ref.fecha, hoy)}${hora ? ` · ${hora}` : ""}`;
@@ -106,7 +111,7 @@ export function fechaHoraLarga(fecha: string | null, hora: string | null) {
 
 export const NOMBRES_PRIORIDAD: Record<PrioridadAgenda, string> = { Baja: "Baja", Normal: "Normal", Alta: "Alta", Urgente: "Urgente" };
 
-export type GrupoPendientes = { id: "atrasadas" | "hoy" | "proximos" | "despues"; titulo: string; entradas: EntradaAgendaListadoResponse[] };
+export type GrupoPendientes = { id: "atrasadas" | "hoy" | "proximos" | "despues" | "sin-fecha"; titulo: string; entradas: EntradaAgendaListadoResponse[] };
 
 // Respeta el orden recibido (orden=Referencia en la API).
 export function agruparPendientes(entradas: EntradaAgendaListadoResponse[], hoy: string): GrupoPendientes[] {
@@ -115,11 +120,12 @@ export function agruparPendientes(entradas: EntradaAgendaListadoResponse[], hoy:
     { id: "hoy", titulo: "Hoy", entradas: [] },
     { id: "proximos", titulo: `Próximos ${DIAS_PROXIMOS} días`, entradas: [] },
     { id: "despues", titulo: "Más adelante", entradas: [] },
+    { id: "sin-fecha", titulo: SIN_FECHA, entradas: [] },
   ];
   const ordenadas = entradas.filter(entrada => entrada.activo && estaAbierta(entrada.estado));
   for (const entrada of ordenadas) {
-    const { condicion } = situacionAgenda(entrada, hoy);
-    const grupo = condicion === "vencida" || condicion === "atrasada" ? 0 : condicion === "hoy" ? 1 : condicion === "pronto" ? 2 : 3;
+    const { condicion, dias } = situacionAgenda(entrada, hoy);
+    const grupo = dias === null ? 4 : condicion === "vencida" || condicion === "atrasada" ? 0 : condicion === "hoy" ? 1 : condicion === "pronto" ? 2 : 3;
     grupos[grupo].entradas.push(entrada);
   }
   return grupos.filter(grupo => grupo.entradas.length > 0);

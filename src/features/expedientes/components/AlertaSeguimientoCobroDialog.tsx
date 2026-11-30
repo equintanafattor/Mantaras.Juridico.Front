@@ -41,6 +41,7 @@ export default function AlertaSeguimientoCobroDialog({
     <AgendaDetalleDialog
       key={entrada.entradaAgendaId}
       entrada={entrada}
+      requiereVencimiento
       onClose={onClose}
       onStateChanged={refrescarExpedientes}
       onEdit={(actual) => setEditor({ modo: "editar", entrada: actual })}

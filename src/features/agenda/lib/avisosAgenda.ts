@@ -62,7 +62,7 @@ export function instanteArgentina(fecha: string, hora: string | null): Date {
 }
 
 type FechasEntrada = {
-  fechaInicio: string;
+  fechaInicio: string | null;
   horaInicio: string | null;
   fechaVencimiento: string | null;
   horaVencimiento: string | null;
@@ -96,11 +96,15 @@ export function describirOrigenAviso(aviso: { origen?: string | null; origenNomb
 
 export type AvisoResumen = { clave: string; descripcion: string; fecha: Date | null; automatico: boolean; motivoSinFecha?: string };
 
-/** Resumen del formulario: qué avisos se crearán al guardar y cuándo aparecerán. */
+/**
+ * Resumen del formulario: qué avisos se crearán al guardar y cuándo aparecerán.
+ * `fechaPendiente`: todavía no se eligió la fecha principal, así que no se sabe cuándo será cada aviso.
+ */
 export function resumenAvisosFormulario(
   entrada: FechasEntrada,
   predeterminados: RecordatorioPredeterminadoResponse[],
   adicionales: CrearRecordatorioAgendaRequest[],
+  fechaPendiente = false,
 ): AvisoResumen[] {
   const vistos = new Set<number>();
   const items: AvisoResumen[] = [];
@@ -114,7 +118,7 @@ export function resumenAvisosFormulario(
       descripcion: describirAnticipacion(aviso.minutosAnticipacion, aviso.baseCalculo),
       fecha,
       automatico,
-      motivoSinFecha: fecha ? undefined : "No se crea: la entrada no tiene fecha límite.",
+      motivoSinFecha: fecha ? undefined : fechaPendiente ? "Vas a ver el día y la hora cuando elijas la fecha." : "No se crea: la entrada no tiene fecha límite.",
     });
   };
   predeterminados.filter(item => item.activo).forEach(item => agregar(item, true));

@@ -9,10 +9,9 @@ import { TACTIL } from "@/lib/tactil";
 import { cn } from "@/lib/utils";
 import { useAgendaPendientes } from "../hooks/useAgendaPendientes";
 import { filtrosAgendaContexto, type ContextoAgenda } from "../lib/agendaContexto";
-import { mostrarFechaAgenda } from "../lib/periodoAgenda";
+import { mensajeAplicacionAgenda } from "../lib/aplicarReglaAgenda";
 import { agruparPendientes } from "../lib/situacionAgenda";
 import type { ResumenEntradaAgenda } from "../types/types";
-import AplicarReglaAgendaDialog from "./AplicarReglaAgendaDialog";
 import AgendaDetalleDialog from "./AgendaDetalleDialog";
 import AgendaEntradaItem, { useCompletarAgenda } from "./AgendaEntradaItem";
 import AgendaFormDialog, { type EditorAgenda } from "./AgendaFormDialog";
@@ -25,7 +24,6 @@ export default function AgendaContexto({ contexto, activo }: { contexto: Context
   const consulta = useAgendaPendientes(filtrosAgendaContexto(contexto), { diasAdelante: null });
   const { completar, pendienteId, aviso } = useCompletarAgenda();
   const [detalle, setDetalle] = useState<ResumenEntradaAgenda>();
-  const [aplicarRegla, setAplicarRegla] = useState(false);
   const [editor, setEditor] = useState<EditorAgenda>();
   const [mensaje, setMensaje] = useState<{ texto: string; entrada?: ResumenEntradaAgenda }>();
   const hoy = consulta.data?.hoy ?? "";
@@ -47,10 +45,9 @@ export default function AgendaContexto({ contexto, activo }: { contexto: Context
           : <div className="divide-y overflow-hidden rounded-md border">{ordenadas.slice(0, MAXIMO).map(entrada => <AgendaEntradaItem key={entrada.entradaAgendaId} entrada={entrada} hoy={hoy} onDetail={() => setDetalle(entrada)} onCompletar={() => void completar(entrada)} completando={pendienteId === entrada.entradaAgendaId} />)}</div>}
       {ordenadas.length > MAXIMO ? <p className="text-sm text-muted-foreground">Se muestran {MAXIMO} de {ordenadas.length}. El resto está en Agenda (filtrá por esta ficha).</p> : null}
     </div>
-    {aplicarRegla ? <AplicarReglaAgendaDialog contexto={contexto} onClose={() => setAplicarRegla(false)} onSaved={({ aplicacion, resumen }) => { setAplicarRegla(false); setMensaje({ texto: `Vencimiento calculado: vence el ${mostrarFechaAgenda(aplicacion.fechaCalculada)}.`, entrada: resumen }); }} /> : null}
     {detalle ? <AgendaDetalleDialog key={detalle.entradaAgendaId} entrada={detalle} onClose={() => setDetalle(undefined)} onEdit={entrada => { setDetalle(undefined); setEditor({ modo: "editar", entrada }); }} /> : null}
     {editor ? <AgendaFormDialog key={editor.modo === "editar" ? `editar-${editor.entrada.entradaAgendaId}` : editor.modo} editor={editor} onClose={() => setEditor(undefined)}
-      onUsarRegla={editor.modo !== "editar" ? () => { setEditor(undefined); setAplicarRegla(true); } : undefined}
+      onReglaAplicada={({ aplicacion, resumen }) => { setEditor(undefined); setMensaje({ texto: mensajeAplicacionAgenda(aplicacion), entrada: resumen }); }}
       onSaved={resultado => { setEditor(undefined); setMensaje(resultado ?? { texto: "Cambios guardados." }); }} /> : null}
   </section>;
 }

@@ -1,0 +1,13 @@
+
+== contrato
+OK   la API corresponde al modo
+OK   no ofrece «Sin fecha»
+OK   la tarea rápida se guarda para hoy
+OK   la API anterior ignora el tipo sin fallar
+OK   se vuelve a abrir como Tarea
+
+== reintento con la API anterior
+OK   no promete evitar duplicados
+OK   sin errores de JavaScript en ninguna pantalla
+
+RESULTADO (anterior): 7/7 OK

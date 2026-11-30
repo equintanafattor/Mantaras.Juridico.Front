@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { obtenerTipoEntradaAgenda } from "../api/tiposEntradaAgendaApi";
 import { tiposEntradaAgendaKeys, useGuardarTipoEntradaAgenda, useCambiarActivoTipoEntradaAgenda } from "../hooks/useTiposEntradaAgenda";
-import { COLORES_TIPO_AGENDA, colorTipoAgenda, requestTipoEntradaAgenda, tipoEntradaAgendaInicial, type TipoEntradaAgendaForm } from "../lib/tiposEntradaAgenda";
+import { COLORES_TIPO_AGENDA, colorTipoAgenda, NOMBRES_CLASE_AGENDA, requestTipoEntradaAgenda, tipoEntradaAgendaInicial, type TipoEntradaAgendaForm } from "../lib/tiposEntradaAgenda";
 import type { TipoEntradaAgendaResponse } from "../types/tiposEntrada";
 import AgendaConfiguracionDialog, { useEventosConfiguracionAgenda } from "./AgendaConfiguracionDialog";
 
@@ -37,6 +37,11 @@ function Formulario({ tipo, onSaved }: { tipo?: TipoEntradaAgendaResponse; onSav
     <fieldset disabled={guardar.isPending} className="min-w-0 space-y-4">
       <div className="space-y-2"><Label htmlFor="tipo-agenda-nombre">Nombre *</Label><Input id="tipo-agenda-nombre" required maxLength={150} value={form.nombre} onChange={e => cambiar("nombre", e.target.value)} /></div>
       <div className="space-y-2"><Label htmlFor="tipo-agenda-descripcion">Descripción</Label><Textarea id="tipo-agenda-descripcion" maxLength={500} value={form.descripcion} onChange={e => cambiar("descripcion", e.target.value)} /></div>
+      <div className="space-y-2"><Label htmlFor="tipo-agenda-clase">Se usa para</Label><select id="tipo-agenda-clase" className="h-9 w-full rounded-md border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring" value={form.clasePredeterminada} onChange={e => cambiar("clasePredeterminada", e.target.value)}>
+        {/* La API no permite volver a dejarla sin definir. */}
+        {inicial.clasePredeterminada ? null : <option value="">Sin definir</option>}
+        {Object.entries(NOMBRES_CLASE_AGENDA).map(([valor, nombre]) => <option key={valor} value={valor}>{nombre}</option>)}
+      </select><p className="text-xs text-muted-foreground">Al cargar algo de ese tipo en la Agenda, se sugiere una categoría definida para él. No cambia lo que ya está agendado. Una vez definido, se puede cambiar pero no quitar.</p></div>
       <div className="space-y-2"><Label htmlFor="tipo-agenda-color">Color</Label><div className="flex items-center gap-3"><Input id="tipo-agenda-color" maxLength={30} value={form.color} placeholder="#2563EB o blue" onChange={e => cambiar("color", e.target.value)} />{color ? <span aria-label={`Color ${form.color}`} className="size-7 shrink-0 rounded border" style={{ backgroundColor: color }} /> : null}</div><p className="text-xs text-muted-foreground">Opcional: hexadecimal de seis dígitos o blue, red, purple, yellow, green, orange, pink, gray.</p><div className="flex flex-wrap gap-2">{Object.entries(COLORES_TIPO_AGENDA).map(([nombre, valor]) => <Button key={nombre} type="button" size="sm" variant="outline" aria-label={`Usar color ${nombre}`} onClick={() => cambiar("color", nombre)}><span aria-hidden="true" className="size-3 rounded-full border" style={{ backgroundColor: valor }} />{nombre}</Button>)}<Button type="button" size="sm" variant="outline" onClick={() => cambiar("color", "")}>Sin color</Button></div></div>
       <p className="text-xs text-muted-foreground">Los nombres se guardan en mayúsculas. Un nombre usado por un tipo inactivo queda reservado. Los cambios se reflejan también en las entradas vinculadas.</p>
     </fieldset>

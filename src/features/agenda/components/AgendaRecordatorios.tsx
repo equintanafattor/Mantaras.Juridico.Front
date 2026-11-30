@@ -85,7 +85,7 @@ export default function AgendaRecordatorios({ entrada, disabled, nombresUsuarios
       })}</ul>}
       {consulta.data.totalPages > 1 ? <nav aria-label="Paginación de avisos" className="flex flex-wrap items-center justify-between gap-2 text-xs"><span>Página {consulta.data.page} de {consulta.data.totalPages}</span><div className="flex gap-2"><Button type="button" variant="outline" size="sm" disabled={bloqueado || consulta.isFetching || !consulta.data.hasPreviousPage} onClick={() => setPage(page - 1)}>Anterior</Button><Button type="button" variant="outline" size="sm" disabled={bloqueado || consulta.isFetching || !consulta.data.hasNextPage} onClick={() => setPage(page + 1)}>Siguiente</Button></div></nav> : null}
     </div>}
-    <form className="space-y-3 rounded-md border p-3" onSubmit={async e => {
+    {!entrada.fechaInicio && !entrada.fechaVencimiento ? <p className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">Esta entrada no tiene fecha, así que no puede tener avisos nuevos. Cuando le asignes una desde Editar, se crean los automáticos que tenga su categoría y vas a poder agregar otros.</p> : <form className="space-y-3 rounded-md border p-3" onSubmit={async e => {
       e.preventDefault(); if (bloqueado || lock.current) return; setError(undefined); setMensaje(undefined);
       try {
         const request = requestDesdeRecordatorioForm(base, cantidad, unidad, entrada.fechaVencimiento !== null);
@@ -104,7 +104,7 @@ export default function AgendaRecordatorios({ entrada, disabled, nombresUsuarios
       {previa ? <p className="text-sm" role="status">{previa}</p> : null}
       <p className="text-xs text-muted-foreground">Con 0 avisa en el momento. Si la fecha no tiene hora, el aviso se calcula desde las 9:00. Hasta 365 días antes.</p>
       <Button type="submit" disabled={bloqueado || !entrada.activo}>{crear.isPending ? "Guardando…" : "Agregar aviso"}</Button>
-    </form>
+    </form>}
     <p className="text-xs text-muted-foreground">Si cambiás las fechas de la entrada, los avisos no se mueven solos: usá Reprogramar. Los vistos quedan como historial.</p>
     {accion ? <RecordatorioAgendaAccionDialog key={`${accion.modo}-${accion.recordatorio.recordatorioAgendaId}`} accion={accion} entrada={entrada} onClose={() => { setAccion(undefined); onPending(false); }} onSaved={() => { setAccion(undefined); setPage(1); setEstado(""); setMensaje(accion.modo === "quitar" ? "Aviso quitado." : "Aviso reprogramado."); onPending(false); }} /> : null}
     {mensaje ? <p role="status" className="text-sm">{mensaje}</p> : null}{error ? <p role="alert" className="whitespace-pre-wrap text-sm text-destructive">{error}</p> : null}

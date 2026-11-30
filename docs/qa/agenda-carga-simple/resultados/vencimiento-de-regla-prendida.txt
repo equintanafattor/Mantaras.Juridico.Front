@@ -1,0 +1,177 @@
+OK   la API corresponde al modo
+
+== [escritorio] entrada generada por una regla
+OK   [escritorio] regla: se abre como Vencimiento
+OK   [escritorio] regla: la API rechaza quitar sólo el vencimiento
+OK   [escritorio] regla: el error está junto a «Fecha límite», con el foco en el campo y a la vista
+OK   [escritorio] regla: conserva lo escrito y el formulario sigue abierto
+OK   [escritorio] regla: no se guardó nada
+OK   [escritorio] regla: sin desplazamiento horizontal
+OK   [escritorio] regla: al escribir otra fecha, el error desaparece
+OK   [escritorio] regla: permite cambiarlo por otra fecha y guarda el resto
+
+== [escritorio] seguimiento de cobro
+OK   [escritorio] cobro: se abre como Vencimiento
+OK   [escritorio] cobro: la API rechaza quitar sólo el vencimiento
+OK   [escritorio] cobro: el error está junto a «Fecha límite», con el foco en el campo y a la vista
+OK   [escritorio] cobro: conserva lo escrito y el formulario sigue abierto
+OK   [escritorio] cobro: no se guardó nada
+OK   [escritorio] cobro: sin desplazamiento horizontal
+OK   [escritorio] cobro: al escribir otra fecha, el error desaparece
+OK   [escritorio] cobro: permite cambiarlo por otra fecha y guarda el resto
+OK   [escritorio] cobro: el listado muestra la fecha nueva, sin aviso de vencimiento faltante
+
+== [escritorio] entradas manuales
+OK   [escritorio] vencimiento manual: permite cambiar el vencimiento
+OK   [escritorio] vencimiento manual: permite quitarlo
+OK   [escritorio] tarea con fecha límite: permite cambiar el vencimiento
+OK   [escritorio] tarea con fecha límite: permite quitarlo
+
+== [escritorio] contrato con el vencimiento faltante
+OK   [escritorio] abierto: detalle, cobro y listado responden 200 y distinguen el vencimiento
+OK   [escritorio] futuro: detalle, cobro y listado responden 200 y distinguen el vencimiento
+OK   [escritorio] completado: detalle, cobro y listado responden 200 y distinguen el vencimiento
+OK   [escritorio] sano: detalle, cobro y listado responden 200 y distinguen el vencimiento
+
+== [escritorio] listado de cobro y filtros
+OK   [escritorio] pasado: «Vencimiento sin definir» y la fecha sólo como referencia
+OK   [escritorio] futuro: «Vencimiento sin definir» y la fecha sólo como referencia
+OK   [escritorio] completado: «Vencimiento sin definir» y la fecha sólo como referencia
+OK   [escritorio] completado: no pide definirlo
+OK   [escritorio] uno con vencimiento y vencido se muestra como siempre
+OK   [escritorio] explica cómo se ordenan y filtran
+OK   [escritorio] cobro: sin desplazamiento horizontal
+OK   [escritorio] filtro «Plazo vencido»: incluye el de fecha pasada, pero sin presentarlo como vencido
+OK   [escritorio] filtro «Sin vencer o cerrados»: incluye el futuro y el completado
+
+== [escritorio] detalle del seguimiento abierto desde cobro
+OK   [escritorio] detalle, pasado: no presenta la fecha como plazo ni como atraso
+OK   [escritorio] detalle: sin desplazamiento horizontal
+OK   [escritorio] detalle, futuro: no presenta la fecha como plazo ni como atraso
+OK   [escritorio] detalle, completado: no presenta la fecha como plazo ni como atraso
+OK   [escritorio] detalle con vencimiento: se muestra como siempre
+
+== [escritorio] listado general, ficha y edición del judicial
+OK   [escritorio] el listado general carga con todos los casos
+OK   [escritorio] ficha, pasado: no presenta la fecha como plazo ni como cálculo de 120 días
+OK   [escritorio] ficha, futuro: no presenta la fecha como plazo ni como cálculo de 120 días
+OK   [escritorio] ficha, completado: no presenta la fecha como plazo ni como cálculo de 120 días
+OK   [escritorio] ficha con vencimiento: se muestra como siempre
+OK   [escritorio] ficha: sin desplazamiento horizontal
+OK   [escritorio] editar la carátula responde 200, la guarda y no toca el seguimiento
+
+== [escritorio] repetir el envío de cobro
+OK   [escritorio] sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento
+OK   [escritorio] completado sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento
+OK   [escritorio] envío con la respuesta perdida: conserva la fecha escrita
+OK   [escritorio] al reintentar desde la pantalla hay un solo envío y un solo seguimiento
+
+== [escritorio] reintentar la aplicación de una regla
+OK   [escritorio] regla sin vencimiento: el reintento devuelve la misma entrada, con fechaVencimiento null
+OK   [escritorio] regla con la respuesta perdida: Reintentar usa la misma clave, no duplica y muestra el vencimiento
+OK   [escritorio] regla sin vencimiento: el resultado lo aclara y no muestra la fecha de respaldo
+OK   [escritorio] y el mensaje de Agenda tampoco la muestra
+
+== [escritorio] regla sin vencimiento: editar, cargarlo y no poder quitarlo
+OK   [escritorio] regla: la fecha de respaldo no se copia a «Fecha límite»
+OK   [escritorio] regla: se puede editar sin cargar un vencimiento
+OK   [escritorio] regla: se puede cargar el vencimiento
+OK   [escritorio] regla: una vez cargado, el reintento devuelve ese vencimiento
+OK   [escritorio] regla: después de cargarlo, ya no se puede quitar
+
+== [escritorio] cobro sin vencimiento: editar, cargarlo y no poder quitarlo
+OK   [escritorio] cobro: la fecha de respaldo no se copia a «Fecha límite»
+OK   [escritorio] cobro: se puede editar sin cargar un vencimiento
+OK   [escritorio] cobro: se puede cargar el vencimiento
+OK   [escritorio] cobro: una vez cargado, se muestra como un vencimiento normal
+OK   [escritorio] cobro: después de cargarlo, ya no se puede quitar
+
+== [celular] entrada generada por una regla
+OK   [celular] regla: se abre como Vencimiento
+OK   [celular] regla: la API rechaza quitar sólo el vencimiento
+OK   [celular] regla: el error está junto a «Fecha límite», con el foco en el campo y a la vista
+OK   [celular] regla: conserva lo escrito y el formulario sigue abierto
+OK   [celular] regla: no se guardó nada
+OK   [celular] regla: sin desplazamiento horizontal
+OK   [celular] regla: al escribir otra fecha, el error desaparece
+OK   [celular] regla: permite cambiarlo por otra fecha y guarda el resto
+
+== [celular] seguimiento de cobro
+OK   [celular] cobro: se abre como Vencimiento
+OK   [celular] cobro: la API rechaza quitar sólo el vencimiento
+OK   [celular] cobro: el error está junto a «Fecha límite», con el foco en el campo y a la vista
+OK   [celular] cobro: conserva lo escrito y el formulario sigue abierto
+OK   [celular] cobro: no se guardó nada
+OK   [celular] cobro: sin desplazamiento horizontal
+OK   [celular] cobro: al escribir otra fecha, el error desaparece
+OK   [celular] cobro: permite cambiarlo por otra fecha y guarda el resto
+OK   [celular] cobro: el listado muestra la fecha nueva, sin aviso de vencimiento faltante
+
+== [celular] entradas manuales
+OK   [celular] vencimiento manual: permite cambiar el vencimiento
+OK   [celular] vencimiento manual: permite quitarlo
+OK   [celular] tarea con fecha límite: permite cambiar el vencimiento
+OK   [celular] tarea con fecha límite: permite quitarlo
+
+== [celular] contrato con el vencimiento faltante
+OK   [celular] abierto: detalle, cobro y listado responden 200 y distinguen el vencimiento
+OK   [celular] futuro: detalle, cobro y listado responden 200 y distinguen el vencimiento
+OK   [celular] completado: detalle, cobro y listado responden 200 y distinguen el vencimiento
+OK   [celular] sano: detalle, cobro y listado responden 200 y distinguen el vencimiento
+
+== [celular] listado de cobro y filtros
+OK   [celular] pasado: «Vencimiento sin definir» y la fecha sólo como referencia
+OK   [celular] futuro: «Vencimiento sin definir» y la fecha sólo como referencia
+OK   [celular] completado: «Vencimiento sin definir» y la fecha sólo como referencia
+OK   [celular] completado: no pide definirlo
+OK   [celular] uno con vencimiento y vencido se muestra como siempre
+OK   [celular] explica cómo se ordenan y filtran
+OK   [celular] cobro: sin desplazamiento horizontal
+OK   [celular] filtro «Plazo vencido»: incluye el de fecha pasada, pero sin presentarlo como vencido
+OK   [celular] filtro «Sin vencer o cerrados»: incluye el futuro y el completado
+
+== [celular] detalle del seguimiento abierto desde cobro
+OK   [celular] detalle, pasado: no presenta la fecha como plazo ni como atraso
+OK   [celular] detalle: sin desplazamiento horizontal
+OK   [celular] detalle, futuro: no presenta la fecha como plazo ni como atraso
+OK   [celular] detalle, completado: no presenta la fecha como plazo ni como atraso
+OK   [celular] detalle con vencimiento: se muestra como siempre
+
+== [celular] listado general, ficha y edición del judicial
+OK   [celular] el listado general carga con todos los casos
+OK   [celular] ficha, pasado: no presenta la fecha como plazo ni como cálculo de 120 días
+OK   [celular] ficha, futuro: no presenta la fecha como plazo ni como cálculo de 120 días
+OK   [celular] ficha, completado: no presenta la fecha como plazo ni como cálculo de 120 días
+OK   [celular] ficha con vencimiento: se muestra como siempre
+OK   [celular] ficha: sin desplazamiento horizontal
+OK   [celular] editar la carátula responde 200, la guarda y no toca el seguimiento
+
+== [celular] repetir el envío de cobro
+OK   [celular] sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento
+OK   [celular] completado sin vencimiento: repetir el envío responde 200, sin duplicar ni inventar el vencimiento
+OK   [celular] envío con la respuesta perdida: conserva la fecha escrita
+OK   [celular] al reintentar desde la pantalla hay un solo envío y un solo seguimiento
+
+== [celular] reintentar la aplicación de una regla
+OK   [celular] regla sin vencimiento: el reintento devuelve la misma entrada, con fechaVencimiento null
+OK   [celular] regla con la respuesta perdida: Reintentar usa la misma clave, no duplica y muestra el vencimiento
+OK   [celular] regla sin vencimiento: el resultado lo aclara y no muestra la fecha de respaldo
+OK   [celular] y el mensaje de Agenda tampoco la muestra
+
+== [celular] regla sin vencimiento: editar, cargarlo y no poder quitarlo
+OK   [celular] regla: la fecha de respaldo no se copia a «Fecha límite»
+OK   [celular] regla: se puede editar sin cargar un vencimiento
+OK   [celular] regla: se puede cargar el vencimiento
+OK   [celular] regla: una vez cargado, el reintento devuelve ese vencimiento
+OK   [celular] regla: después de cargarlo, ya no se puede quitar
+
+== [celular] cobro sin vencimiento: editar, cargarlo y no poder quitarlo
+OK   [celular] cobro: la fecha de respaldo no se copia a «Fecha límite»
+OK   [celular] cobro: se puede editar sin cargar un vencimiento
+OK   [celular] cobro: se puede cargar el vencimiento
+OK   [celular] cobro: una vez cargado, se muestra como un vencimiento normal
+OK   [celular] cobro: después de cargarlo, ya no se puede quitar
+OK   ninguna pantalla recibió un error 500
+OK   sin errores de JavaScript
+
+RESULTADO (prendida): 131/131 OK

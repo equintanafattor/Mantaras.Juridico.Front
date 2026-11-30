@@ -10,7 +10,7 @@ import { sumarDias } from "../lib/situacionAgenda";
 export const DIAS_PENDIENTES = 30;
 
 // Lo abierto (Pendiente, En curso, Pospuesta) ordenado por fecha de referencia.
-// Sin "desde" para incluir lo vencido y atrasado. diasAdelante null: sin límite.
+// Al final, lo que no tiene fecha. Sin "desde" para incluir lo vencido y atrasado. diasAdelante null: sin límite.
 export function useAgendaPendientes(filtros: FiltrosAgenda, { enabled = true, diasAdelante = DIAS_PENDIENTES }: { enabled?: boolean; diasAdelante?: number | null } = {}) {
   const hoy = fechaHoyAgenda();
   const hasta = diasAdelante === null ? undefined : sumarDias(hoy, diasAdelante);
@@ -21,7 +21,7 @@ export function useAgendaPendientes(filtros: FiltrosAgenda, { enabled = true, di
     queryFn: async ({ signal }) => ({
       hoy,
       entradas: await cargarPaginasAgenda(page => buscarAgenda({
-        ...params, hasta, page, pageSize: 100, soloActivos: true, soloAbiertas: true, orden: "Referencia", incluirVencimientos: true,
+        ...params, hasta, page, pageSize: 100, soloActivos: true, soloAbiertas: true, incluirSinFecha: true, orden: "Referencia", incluirVencimientos: true,
       }, signal)),
     }),
     refetchInterval: 60_000,

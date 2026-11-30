@@ -1,0 +1,717 @@
+{
+  "fecha": "2026-11-30",
+  "total": 142,
+  "ok": 142,
+  "resultados": [
+    {
+      "nombre": "[escritorio] abre como Tarea y con los tres tipos a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] el foco inicial está en el título",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] «Más opciones» arranca plegado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] ofrece «Sin fecha» sólo si la API lo permite",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] tarea: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] tarea: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] sólo título y Guardar: tarea para hoy, sin hora ni fechas agregadas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] elegir hora no cambia el tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] se guarda para mañana a las 15:30 como tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] al volver a abrirla sigue siendo Tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] al editar el foco también va al título",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] fin anterior al inicio: error junto a «Hasta» y con foco",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cita: anuncia el aviso automático con fecha y hora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cita: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cita: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] cita guardada de 10 a 11, con su cliente y categoría",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] sin fecha: lista los avisos sin inventar el día y sin decir «Sin aviso»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] sin fecha no guarda: error junto a «¿Cuándo vence?»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] el título escrito se conserva tras el error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] vencimiento: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] vencimiento: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] vencimiento guardado con fecha y hora límite",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] el resumen coincide con los avisos que creó la API",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] más opciones: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] más opciones: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] el alta toma el día del calendario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] ese día se conserva al pasar a Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] se guarda en el día del calendario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] abre como Tarea y con los tres tipos a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] el foco inicial está en el título",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] «Más opciones» arranca plegado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] ofrece «Sin fecha» sólo si la API lo permite",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] tarea: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] tarea: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] sólo título y Guardar: tarea para hoy, sin hora ni fechas agregadas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] elegir hora no cambia el tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] se guarda para mañana a las 15:30 como tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] al volver a abrirla sigue siendo Tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] al editar el foco también va al título",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] fin anterior al inicio: error junto a «Hasta» y con foco",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] cita: anuncia el aviso automático con fecha y hora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] cita: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] cita: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] cita guardada de 10 a 11, con su cliente y categoría",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] sin fecha: lista los avisos sin inventar el día y sin decir «Sin aviso»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] sin fecha no guarda: error junto a «¿Cuándo vence?»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] el título escrito se conserva tras el error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] vencimiento: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] vencimiento: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] vencimiento guardado con fecha y hora límite",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] el resumen coincide con los avisos que creó la API",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] más opciones: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] más opciones: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] el alta toma el día del calendario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] ese día se conserva al pasar a Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[tablet] se guarda en el día del calendario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] abre como Tarea y con los tres tipos a la vista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] el foco inicial está en el título",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] «Más opciones» arranca plegado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] ofrece «Sin fecha» sólo si la API lo permite",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] tarea: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] tarea: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] sólo título y Guardar: tarea para hoy, sin hora ni fechas agregadas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] elegir hora no cambia el tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] se guarda para mañana a las 15:30 como tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] al volver a abrirla sigue siendo Tarea",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] al editar el foco también va al título",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] fin anterior al inicio: error junto a «Hasta» y con foco",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cita: anuncia el aviso automático con fecha y hora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cita: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cita: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] cita guardada de 10 a 11, con su cliente y categoría",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] sin fecha: lista los avisos sin inventar el día y sin decir «Sin aviso»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] sin fecha no guarda: error junto a «¿Cuándo vence?»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] el título escrito se conserva tras el error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] vencimiento: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] vencimiento: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] vencimiento guardado con fecha y hora límite",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] el resumen coincide con los avisos que creó la API",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] más opciones: Guardar y Cancelar dentro de la pantalla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] más opciones: sin desplazamiento horizontal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] el alta toma el día del calendario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] ese día se conserva al pasar a Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] se guarda en el día del calendario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "calendario filtrado: precarga el cliente y el día",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "ficha de cliente: queda vinculada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "ficha de expediente administrativo: queda vinculada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "ficha de expediente judicial: queda vinculada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "23:30 en Argentina desde otra zona: «Hoy» es 2026-11-30",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "23:30 en Argentina desde otra zona: «Mañana» es 2026-12-01",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "categoría sin avisos: lo dice y ofrece agregar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "«Cambiar avisos» lleva a la configuración de avisos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "aviso a medio agregar: error junto a los avisos, no guarda",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "el resumen distingue automático y agregado, aclara las 9:00 y el canal",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "la API creó el automático y el personalizado, a la hora anunciada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "si falla la consulta, no dice «Sin aviso»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "a Vencimiento: muestra las horas conservadas y avisa dónde están",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tras tres cambios de tipo se guardó todo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita: se abre con su tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita: plegado, avisa qué hay cargado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita: muestra los avisos reales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita: la prueba usa varios responsables",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita que termina otro día: «Hasta» muestra esa fecha",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita: cambia el título y conserva todo lo demás, incluida la repetición",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita: sus avisos no cambiaron",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cita: las otras ocurrencias no cambiaron",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea: se abre con su tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea: plegado, avisa qué hay cargado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea: muestra los avisos reales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea: la prueba usa varios responsables",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea: cambia el título y conserva todo lo demás, incluida la repetición",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea: sus avisos no cambiaron",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tarea: las otras ocurrencias no cambiaron",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: se abre con su tipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: plegado, avisa qué hay cargado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: muestra los avisos reales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: la prueba usa varios responsables",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: cambia el título y conserva todo lo demás, incluida la repetición",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: sus avisos no cambiaron",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "vencimiento: las otras ocurrencias no cambiaron",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cambiar la fecha pide confirmar los avisos, junto a la casilla",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cambiar el tipo no cambia la categoría sin avisar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "guarda la fecha y la categoría elegidas y conserva el resto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "el rechazo de la API aparece en «Cliente o expediente» y conserva lo escrito",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "se corrige y se guarda una sola vez",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "conserva lo escrito y advierte sobre duplicados",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al volver la conexión se guarda",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "mientras guarda, Guardar y Cancelar quedan deshabilitados",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "Escape no cierra mientras guarda",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tres envíos seguidos: un solo POST y una sola entrada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "no se guarda en silencio sin la hora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "sin datos cargados cierra sin preguntar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "«Seguir en el formulario» conserva lo escrito",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "descartar no guarda nada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "«Calcular plazo» sólo está en Vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "cancelar el cálculo vuelve al formulario con todo lo cargado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "anuncia los avisos de la regla y de la categoría sin inventar fechas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "con el plazo creado se puede cerrar aunque la agenda siga actualizándose",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "crea el vencimiento calculado con cliente y expediente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "tiene los tres avisos anunciados",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "al cerrar no vuelve al formulario ni duplica",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "sin errores de JavaScript en ninguna pantalla",
+      "ok": true,
+      "detalle": ""
+    }
+  ]
+}

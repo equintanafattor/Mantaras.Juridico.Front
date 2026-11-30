@@ -10,7 +10,7 @@ import { aplicarReglaVencimiento } from "../api/reglasVencimientoApi";
 import { useReglasVencimiento } from "../hooks/useReglasVencimiento";
 import { useOpcionesAgenda } from "../hooks/useOpcionesAgenda";
 import { useInvalidarAgenda } from "../hooks/useInvalidarAgenda";
-import { aplicarReglaAgendaInicial, prepararAplicacionAgenda, resumenAplicacionAgenda, type AplicarReglaAgendaForm, type IntentoAplicarReglaAgenda } from "../lib/aplicarReglaAgenda";
+import { aplicarReglaAgendaInicial, mensajeAplicacionAgenda, prepararAplicacionAgenda, resumenAplicacionAgenda, vencimientoAplicacionAgenda, type AplicarReglaAgendaForm, type DatosPreviosRegla, type IntentoAplicarReglaAgenda } from "../lib/aplicarReglaAgenda";
 import { mostrarFechaAgenda } from "../lib/periodoAgenda";
 import type { ContextoAgenda } from "../lib/agendaContexto";
 import type { SeleccionAgenda } from "../lib/filtrosAgenda";
@@ -18,6 +18,7 @@ import type { AplicacionReglaVencimientoResponse, ResumenEntradaAgenda } from ".
 import AdvertenciasCalculo from "./AdvertenciasCalculo";
 import AgendaConfiguracionDialog, { useEventosConfiguracionAgenda } from "./AgendaConfiguracionDialog";
 import AgendaRelacionFiltro from "./AgendaRelacionFiltro";
+import { AvisosReglaFormulario } from "./ResumenAvisosFormulario";
 
 export type ResultadoAplicarReglaAgenda = { aplicacion: AplicacionReglaVencimientoResponse; resumen: ResumenEntradaAgenda };
 const RELACIONES = [{ campo: "clientes", tipo: "cliente", label: "Clientes" }, { campo: "casos", tipo: "caso", label: "Expedientes administrativos" }, { campo: "expedientes", tipo: "expediente", label: "Expedientes judiciales" }] as const;
@@ -30,9 +31,9 @@ function Asociaciones({ form, contexto, onChange }: { form: AplicarReglaAgendaFo
   </section>)}</div>;
 }
 
-function Formulario({ contexto, onSaved, onUncertain }: { contexto?: ContextoAgenda; onSaved: (resultado: ResultadoAplicarReglaAgenda) => void; onUncertain: (value: boolean) => void }) {
+function Formulario({ contexto, previos, onAplicada, onSaved, onUncertain }: { contexto?: ContextoAgenda; previos?: DatosPreviosRegla; onAplicada: (resultado: ResultadoAplicarReglaAgenda) => void; onSaved: (resultado: ResultadoAplicarReglaAgenda) => void; onUncertain: (value: boolean) => void }) {
   const { onClose, onDirty, onPending } = useEventosConfiguracionAgenda();
-  const [inicial] = useState(() => aplicarReglaAgendaInicial(contexto));
+  const [inicial] = useState(() => aplicarReglaAgendaInicial(contexto, previos));
   const [form, setForm] = useState(inicial);
   const [intento, setIntento] = useState<IntentoAplicarReglaAgenda>();
   const [incierto, setIncierto] = useState(false), [pending, setPending] = useState(false), [error, setError] = useState<string>();
@@ -69,17 +70,21 @@ function Formulario({ contexto, onSaved, onUncertain }: { contexto?: ContextoAge
         throw err;
       }
       const next = { aplicacion, resumen: resumenAplicacionAgenda(aplicacion.entrada, form) };
-      setResultado(next); setIncierto(false); onUncertain(false); onDirty(false);
+      onAplicada(next); setResultado(next); setIncierto(false); onUncertain(false); onDirty(false);
+      // Ya está confirmado: se puede cerrar aunque la agenda todavía se esté actualizando.
+      onPending(false);
       await actualizarConsultas();
     } catch (err) { setError(err instanceof Error ? err.message : "No pudimos aplicar la regla."); }
     finally { lock.current = false; setPending(false); onPending(false); }
   }
-  if (resultado) return <div className="flex flex-1 flex-col gap-4"><p role="status" className="rounded-md border p-4 text-sm">Agendado: <strong>{resultado.aplicacion.entrada.titulo}</strong>, vence el <strong>{mostrarFechaAgenda(resultado.aplicacion.fechaCalculada)}</strong>.</p><AdvertenciasCalculo advertencias={resultado.aplicacion.advertencias} /><p className="text-sm text-muted-foreground">Se agregaron los avisos automáticos que correspondan.</p><div className={DIALOG_ACCIONES}><Button variant="outline" onClick={onClose}>Cerrar</Button><Button onClick={() => onSaved(resultado)}>Ver detalle</Button></div></div>;
+  const vencimiento = resultado ? vencimientoAplicacionAgenda(resultado.aplicacion) : null;
+  if (resultado) return <div className="flex flex-1 flex-col gap-4">{vencimiento ? <p role="status" className="rounded-md border p-4 text-sm">Agendado: <strong>{resultado.aplicacion.entrada.titulo}</strong>, vence el <strong>{mostrarFechaAgenda(vencimiento)}</strong>.</p> : <p role="status" className="rounded-md border border-amber-600/40 bg-amber-50/50 p-4 text-sm dark:bg-amber-950/10">{mensajeAplicacionAgenda(resultado.aplicacion)}</p>}{vencimiento ? <AdvertenciasCalculo advertencias={resultado.aplicacion.advertencias} /> : null}{vencimiento ? <p className="text-sm text-muted-foreground">Se agregaron los avisos automáticos que correspondan.</p> : null}<div className={DIALOG_ACCIONES}><Button variant="outline" onClick={onClose}>Cerrar</Button><Button onClick={() => onSaved(resultado)}>Listo</Button></div></div>;
   return <form className="flex flex-1 flex-col gap-4" onSubmit={generar}>
     <fieldset disabled={pending || incierto} className="min-w-0 space-y-4">
       <div className="space-y-2"><Label htmlFor="aplicar-regla">Regla *</Label><select id="aplicar-regla" required className="h-9 w-full rounded-md border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring" disabled={!reglasManuales} value={form.reglaId ?? ""} onChange={e => cambiar("reglaId", e.target.value ? Number(e.target.value) : null)}><option value="">Elegir regla</option>{reglasManuales?.map(item => <option key={item.reglaVencimientoId} value={item.reglaVencimientoId}>{item.nombre} · {item.tipoEntradaNombre}</option>)}{form.reglaId && reglas.data && !regla ? <option value={form.reglaId} disabled>Regla no disponible</option> : null}</select></div>
       {reglas.isPending ? <p role="status" className="text-sm">Cargando reglas…</p> : reglas.isError ? <div role="alert"><p>{reglas.error.message}</p><Button type="button" variant="outline" onClick={() => void reglas.refetch()}>Reintentar</Button></div> : reglasManuales?.length === 0 ? <p className="text-sm text-muted-foreground">No hay reglas activas. Se crean en Agenda › Configuración.</p> : null}
       {regla ? <p className="rounded-md border p-3 text-sm">{regla.cantidadDias} días {regla.tipoComputo === "DiasHabiles" ? "hábiles" : "corridos"} {regla.sentidoCalculo === "Antes" ? "antes" : "después"} de la fecha base. Prioridad: {regla.prioridadGenerada}. {regla.horaSugerida ? `Hora: ${regla.horaSugerida}.` : "Sin hora sugerida."}</p> : null}
+      {regla ? <AvisosReglaFormulario regla={regla} /> : null}
       <div className="space-y-2"><Label htmlFor="aplicar-fecha-base">Fecha base *</Label><Input id="aplicar-fecha-base" type="date" min="0001-01-02" max="9999-12-31" required value={form.fechaBase} onChange={e => cambiar("fechaBase", e.target.value)} /><p className="text-xs text-muted-foreground">Por ejemplo, la fecha de notificación. El sistema calcula cuándo vence.</p></div>
       {contexto ? <p className="break-words text-sm">Ficha de origen: {contexto.nombre}. Su vinculación se conservará en el vencimiento.</p> : null}
       <div className="space-y-2"><h3 className="text-sm font-medium">Responsables</h3>{opciones.isPending ? <p role="status">Cargando responsables…</p> : opciones.isError ? <div role="alert"><p>{opciones.error.message}</p><Button type="button" variant="outline" onClick={() => void opciones.refetch()}>Reintentar</Button></div> : <div className="grid gap-2 sm:grid-cols-2">{opciones.data.responsables.filter(item => item.activo || form.responsableIds.includes(item.id)).map(item => <label key={item.id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.responsableIds.includes(item.id)} disabled={!item.activo && !form.responsableIds.includes(item.id)} onChange={e => cambiar("responsableIds", e.target.checked ? [...form.responsableIds, item.id] : form.responsableIds.filter(id => id !== item.id))} />{item.nombre}{item.activo ? "" : " (inactivo: quitar)"}</label>)}</div>}</div>
@@ -92,7 +97,10 @@ function Formulario({ contexto, onSaved, onUncertain }: { contexto?: ContextoAge
     <div className={DIALOG_ACCIONES}><Button type="button" variant="outline" disabled={pending} onClick={onClose}>Cancelar</Button><Button type="submit" disabled={pending || !incierto && (!regla || !opciones.data)}>{pending ? "Calculando…" : incierto ? "Reintentar" : "Calcular y agendar"}</Button></div>
   </form>;
 }
-export default function AplicarReglaAgendaDialog({ contexto, onClose, onSaved }: { contexto?: ContextoAgenda; onClose: () => void; onSaved: (resultado: ResultadoAplicarReglaAgenda) => void }) {
+/** onClose: se cerró sin crear nada. onSaved: el vencimiento se creó, sin importar cómo se cierre después. */
+export default function AplicarReglaAgendaDialog({ contexto, previos, onClose, onSaved }: { contexto?: ContextoAgenda; previos?: DatosPreviosRegla; onClose: () => void; onSaved: (resultado: ResultadoAplicarReglaAgenda) => void }) {
   const [incierto, setIncierto] = useState(false);
-  return <AgendaConfiguracionDialog titulo="Calcular vencimiento con una regla" descripcion="Elegí la regla y la fecha desde la que se cuenta el plazo." avisoCierre={incierto ? "La solicitud pudo haberse guardado. Reintentá antes de cerrar para recuperar su resultado. Al cerrar se pierde este intento y una nueva solicitud podría generar otro vencimiento." : undefined} onClose={onClose}><Formulario contexto={contexto} onSaved={onSaved} onUncertain={setIncierto} /></AgendaConfiguracionDialog>;
+  const aplicada = useRef<ResultadoAplicarReglaAgenda>(undefined);
+  function cerrar() { if (aplicada.current) onSaved(aplicada.current); else onClose(); }
+  return <AgendaConfiguracionDialog titulo="Calcular vencimiento con una regla" descripcion="Elegí la regla y la fecha desde la que se cuenta el plazo." avisoCierre={incierto ? "La solicitud pudo haberse guardado. Reintentá antes de cerrar para recuperar su resultado. Al cerrar se pierde este intento y una nueva solicitud podría generar otro vencimiento." : undefined} onClose={cerrar}><Formulario contexto={contexto} previos={previos} onAplicada={resultado => { aplicada.current = resultado; }} onSaved={onSaved} onUncertain={setIncierto} /></AgendaConfiguracionDialog>;
 }

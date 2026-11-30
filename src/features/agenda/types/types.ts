@@ -3,6 +3,9 @@ import type { AdvertenciaCalculo } from "./diasInhabiles";
 
 export type EstadoEntradaAgenda = "Pendiente" | "EnCurso" | "Pospuesta" | "Completada" | "Cancelada";
 
+// Tipo de entrada guardado por la API. null = sin informar (entradas anteriores): el front lo deduce.
+export type ClaseEntradaAgenda = "Tarea" | "Cita" | "Vencimiento";
+
 export type PrioridadAgenda = "Baja" | "Normal" | "Alta" | "Urgente";
 
 export type OrigenFechaBaseAgenda = "Manual" | "EntradaAgenda" | "ExpedienteAdministrativo" | "ExpedienteJudicial" | "Movimiento";
@@ -50,6 +53,8 @@ export type BuscarAgendaRequest = {
   soloActivos?: boolean;
   // Sólo Pendiente, EnCurso y Pospuesta.
   soloAbiertas?: boolean;
+  // Con desde o hasta, suma las entradas sin fecha. Sin filtro de fechas ya vienen incluidas.
+  incluirSinFecha?: boolean;
   // Referencia: FechaVencimiento ?? FechaFin ?? FechaInicio, hora y prioridad.
   orden?: OrdenAgenda;
 };
@@ -75,12 +80,17 @@ export type CrearRecordatorioAgendaRequest = {
 };
 
 export type GuardarEntradaAgendaRequest = {
+  // Sólo en altas: la misma clave en cada reintento devuelve la entrada ya creada.
+  claveIdempotencia?: string;
+  // null conserva la guardada al editar.
+  clase: ClaseEntradaAgenda | null;
   recurrencia?: { frecuencia: "Diaria" | "Semanal" | "Mensual" | "Anual"; intervalo: number; cantidadOcurrencias: number } | null;
   tipoEntradaAgendaId: number;
   titulo: string;
   descripcion: string | null;
   prioridad: PrioridadAgenda;
-  fechaInicio: string;
+  // null = sin fecha. Hay que enviarla siempre: omitirla en una edición le quita la fecha a la entrada.
+  fechaInicio: string | null;
   horaInicio: string | null;
   fechaFin: string | null;
   horaFin: string | null;
@@ -118,6 +128,7 @@ export type AplicacionReglaVencimientoResponse = {
   reglaVencimientoId: number;
   reglaNombre: string;
   fechaBase: string;
+  // Si a la entrada le falta el vencimiento, es una fecha de respaldo: mostrar entrada.fechaVencimiento.
   fechaCalculada: string;
   origenFechaBase: OrigenFechaBaseAgenda;
   entradaAgendaOrigenId: number | null;
@@ -139,7 +150,10 @@ export type EntradaAgendaListadoResponse = {
   descripcion: string | null;
   estado: EstadoEntradaAgenda;
   prioridad: PrioridadAgenda;
-  fechaInicio: string;
+  // Opcional para tolerar una API anterior al contrato.
+  clase?: ClaseEntradaAgenda | null;
+  // null = sin fecha.
+  fechaInicio: string | null;
   horaInicio: string | null;
   fechaFin: string | null;
   horaFin: string | null;
@@ -174,7 +188,10 @@ export type EntradaAgendaResponse = {
   descripcion: string | null;
   estado: EstadoEntradaAgenda;
   prioridad: PrioridadAgenda;
-  fechaInicio: string;
+  // Opcional para tolerar una API anterior al contrato.
+  clase?: ClaseEntradaAgenda | null;
+  // null = sin fecha.
+  fechaInicio: string | null;
   horaInicio: string | null;
   fechaFin: string | null;
   horaFin: string | null;
@@ -248,7 +265,13 @@ export type ReglaVencimientoResponse = {
 };
 
 export type OpcionAgendaResponse = { id: number; nombre: string; activo: boolean };
-export type OpcionesAgendaResponse = { tiposEntrada: OpcionAgendaResponse[]; responsables: OpcionAgendaResponse[] };
+export type OpcionTipoEntradaAgendaResponse = OpcionAgendaResponse & { clasePredeterminada?: ClaseEntradaAgenda | null };
+export type OpcionesAgendaResponse = {
+  // Ausente en una API anterior, que tampoco reconoce claveIdempotencia.
+  permiteSinFecha?: boolean;
+  tiposEntrada: OpcionTipoEntradaAgendaResponse[];
+  responsables: OpcionAgendaResponse[];
+};
 
 export type ResumenEntradaAgenda = Pick<EntradaAgendaListadoResponse,
   "entradaAgendaId" | "recurrenciaAgendaId" | "titulo" | "tipoEntradaNombre" | "clientes" | "casos" | "expedientes" | "responsables"

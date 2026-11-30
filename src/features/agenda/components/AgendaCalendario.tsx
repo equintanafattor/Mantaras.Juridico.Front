@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AlertCircle, AlertTriangle, CalendarClock, CalendarOff, CheckCircle2, RotateCcw } from "lucide-react";
+import { AlertCircle, AlertTriangle, CalendarClock, CalendarOff, CheckCircle2, Plus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DIALOG_PANEL, DIALOG_PANEL_ENCABEZADO, DIALOG_PIE, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TACTIL } from "@/lib/tactil";
@@ -50,7 +50,11 @@ function LineaInhabil({ dia }: { dia: DiaInhabilResponse }) {
   </p>;
 }
 
-export default function AgendaCalendario({ mes, filtros, onDetail }: { mes: string; filtros: FiltrosAgenda; onDetail: (entrada: EntradaAgendaListadoResponse) => void }) {
+function BotonAgregar({ fecha, onAgregar }: { fecha: string; onAgregar: (fecha: string) => void }) {
+  return <Button type="button" variant="ghost" size="icon-xs" className="text-muted-foreground hover:text-primary pointer-coarse:size-11" title="Agregar en este día" aria-label={`Agregar el ${mostrarFechaAgenda(fecha)}`} onClick={() => onAgregar(fecha)}><Plus /></Button>;
+}
+
+export default function AgendaCalendario({ mes, filtros, onDetail, onAgregar }: { mes: string; filtros: FiltrosAgenda; onDetail: (entrada: EntradaAgendaListadoResponse) => void; onAgregar: (fecha: string) => void }) {
   const agenda = useAgendaCalendario(mes, filtros);
   // Independientes de los filtros de agenda: se muestran en todo el período visible.
   const inhabiles = useDiasInhabilesCalendario(rangoCalendario(mes));
@@ -91,7 +95,7 @@ export default function AgendaCalendario({ mes, filtros, onDetail }: { mes: stri
       {/* Si el espacio es angosto (celular o columna estrecha): lista de los días que tienen algo. */}
       <ol className="space-y-3 @3xl:hidden" aria-label="Días del mes con actividad">
         {dias.filter(dia => dia.enMes && ((porDia.get(dia.fecha)?.length ?? 0) > 0 || inhabiles.porFecha.has(dia.fecha))).map(dia => <li key={dia.fecha} className="rounded-lg border bg-card p-3">
-          <h3 className={cn("mb-2 text-sm font-semibold capitalize", dia.fecha === hoy && "text-primary")}><time dateTime={dia.fecha}>{mostrarFechaCorta(dia.fecha, hoy)}</time>{dia.fecha === hoy ? " · Hoy" : ""}</h3>
+          <div className="mb-2 flex items-center justify-between gap-2"><h3 className={cn("text-sm font-semibold capitalize", dia.fecha === hoy && "text-primary")}><time dateTime={dia.fecha}>{mostrarFechaCorta(dia.fecha, hoy)}</time>{dia.fecha === hoy ? " · Hoy" : ""}</h3><BotonAgregar fecha={dia.fecha} onAgregar={onAgregar} /></div>
           <div className="space-y-1.5">{inhabiles.porFecha.has(dia.fecha) ? <LineaInhabil dia={inhabiles.porFecha.get(dia.fecha)!} /> : null}{(porDia.get(dia.fecha) ?? []).map(elemento => <Elemento key={`${elemento.entrada.entradaAgendaId}-${elemento.esVencimiento}`} elemento={elemento} envolver onSelect={() => seleccionarEntrada(elemento.entrada)} />)}</div>
         </li>)}
       </ol>
@@ -103,7 +107,7 @@ export default function AgendaCalendario({ mes, filtros, onDetail }: { mes: stri
               const elementos = porDia.get(dia.fecha) ?? [], inhabil = inhabiles.porFecha.get(dia.fecha);
               return (
                 <div key={dia.fecha} className={cn("min-h-36 min-w-0 border-b border-r p-2", inhabil ? CELDA_INHABIL : !dia.enMes && "bg-muted/30")}>
-                  <time dateTime={dia.valido ? dia.fecha : undefined} aria-current={dia.fecha === hoy ? "date" : undefined} className={cn("mb-2 inline-flex size-6 items-center justify-center rounded-full text-sm font-medium", !dia.enMes && "text-muted-foreground", dia.fecha === hoy && "bg-primary text-primary-foreground")}>{dia.numero}</time>
+                  <div className="mb-2 flex items-center justify-between gap-1"><time dateTime={dia.valido ? dia.fecha : undefined} aria-current={dia.fecha === hoy ? "date" : undefined} className={cn("inline-flex size-6 items-center justify-center rounded-full text-sm font-medium", !dia.enMes && "text-muted-foreground", dia.fecha === hoy && "bg-primary text-primary-foreground")}>{dia.numero}</time>{dia.valido ? <BotonAgregar fecha={dia.fecha} onAgregar={onAgregar} /> : null}</div>
                   {inhabil ? <EtiquetaInhabil dia={inhabil} onVer={(boton) => {
                     botonInhabil.current = boton;
                     setFechaInhabilSeleccionada(inhabil.fecha);
@@ -120,7 +124,7 @@ export default function AgendaCalendario({ mes, filtros, onDetail }: { mes: stri
         <DialogContent className={cn(DIALOG_PANEL, TACTIL, "sm:max-w-xl")}>
           <DialogHeader className={DIALOG_PANEL_ENCABEZADO}><DialogTitle className="leading-snug first-letter:uppercase">{diaSeleccionado ? mostrarFechaAgenda(diaSeleccionado) : "Del día"}</DialogTitle><DialogDescription>Elegí uno para ver el detalle.</DialogDescription></DialogHeader>
           <DialogBody className="pb-4"><div className="space-y-2">{diaSeleccionado && inhabiles.porFecha.has(diaSeleccionado) ? <LineaInhabil dia={inhabiles.porFecha.get(diaSeleccionado)!} /> : null}{(porDia.get(diaSeleccionado ?? "") ?? []).map((elemento) => <Elemento key={`${elemento.entrada.entradaAgendaId}-${elemento.esVencimiento}`} elemento={elemento} envolver onSelect={() => seleccionarEntrada(elemento.entrada)} />)}</div></DialogBody>
-          <div className={DIALOG_PIE}><DialogClose render={<Button variant="outline" />}>Cerrar</DialogClose></div>
+          <div className={DIALOG_PIE}><DialogClose render={<Button variant="outline" />}>Cerrar</DialogClose><Button onClick={() => { if (!diaSeleccionado) return; setDiaSeleccionado(undefined); onAgregar(diaSeleccionado); }}><Plus />Agregar en este día</Button></div>
         </DialogContent>
       </Dialog>
       <Dialog open={inhabilSeleccionado !== undefined} onOpenChange={(open) => { if (!open) setFechaInhabilSeleccionada(undefined); }}>

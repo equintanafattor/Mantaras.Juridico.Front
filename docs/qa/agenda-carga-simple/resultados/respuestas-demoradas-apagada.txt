@@ -1,0 +1,55 @@
+
+== Categorías, primera carga
+OK   Categorías, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Categorías, primera carga: la pantalla muestra lo guardado
+OK   Categorías, primera carga: volvió a consultar después de guardar
+
+== Categorías, búsqueda nueva
+OK   Categorías, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Categorías, búsqueda nueva: la pantalla muestra lo guardado
+OK   Categorías, búsqueda nueva: volvió a consultar después de guardar
+
+== Agenda › Pendientes, primera carga
+OK   Agenda › Pendientes, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Agenda › Pendientes, primera carga: la pantalla muestra lo guardado
+OK   Agenda › Pendientes, primera carga: volvió a consultar después de guardar
+
+== Agenda › Calendario, primera carga
+OK   Agenda › Calendario, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Agenda › Calendario, primera carga: la pantalla muestra lo guardado
+OK   Agenda › Calendario, primera carga: volvió a consultar después de guardar
+
+== Agenda › Todas, primera carga
+OK   Agenda › Todas, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Agenda › Todas, primera carga: la pantalla muestra lo guardado
+OK   Agenda › Todas, primera carga: volvió a consultar después de guardar
+
+== Agenda › Pendientes, búsqueda nueva
+OK   Agenda › Pendientes, búsqueda nueva: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Agenda › Pendientes, búsqueda nueva: la pantalla muestra lo guardado
+OK   Agenda › Pendientes, búsqueda nueva: volvió a consultar después de guardar
+
+== Panel, primera carga
+OK   Panel, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Panel: no queda en blanco al reemplazar la consulta
+OK   Panel, primera carga: la pantalla muestra lo guardado
+OK   Panel, primera carga: volvió a consultar después de guardar
+
+== Expedientes › listado de cobro, primera carga
+OK   Expedientes › listado de cobro, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Expedientes › listado de cobro, primera carga: la pantalla muestra lo guardado
+OK   Expedientes › listado de cobro, primera carga: volvió a consultar después de guardar
+
+== Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista)
+OK   Expedientes › búsqueda nueva: mientras carga, sigue a la vista la lista anterior
+OK   Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): la pantalla muestra lo guardado
+OK   Expedientes › listado de cobro, búsqueda nueva (con la lista anterior a la vista): volvió a consultar después de guardar
+
+== Expedientes › ficha del judicial, primera carga
+OK   Expedientes › ficha del judicial, primera carga: el cruce ocurrió (leída antes, entregada después de guardar)
+OK   Expedientes › ficha del judicial, primera carga: la pantalla muestra lo guardado
+OK   Expedientes › ficha del judicial, primera carga: volvió a consultar después de guardar
+OK   sin errores de JavaScript ni guardados fallidos
+
+RESULTADO: 33/33 OK

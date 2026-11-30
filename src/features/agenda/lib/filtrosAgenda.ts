@@ -31,7 +31,8 @@ export function parametrosFiltrosAgenda(filtros: FiltrosAgenda): BuscarAgendaReq
 }
 export function rangoListadoAgenda(mes: string, filtros: FiltrosAgenda) {
   if (filtros.desde || filtros.hasta) return { desde: filtros.desde || undefined, hasta: filtros.hasta || undefined };
-  return rangoMes(mes);
+  // Al ver un mes, lo que no tiene fecha va al final: si no, una tarea sin fecha ya completada no se vería en ninguna vista.
+  return { ...rangoMes(mes), incluirSinFecha: true };
 }
 export function rangoCalendarioFiltrado(mes: string, filtros: FiltrosAgenda) {
   const visible = rangoCalendario(mes);

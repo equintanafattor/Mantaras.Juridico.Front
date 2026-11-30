@@ -1,0 +1,2 @@
+API 93a77df con los casos dañados: {"detalle":500,"listado":500,"cobro":500,"regla":500}
+RESULTADO (preparar): 16 entradas sin vencimiento; los errores 500 originales se reproducen
