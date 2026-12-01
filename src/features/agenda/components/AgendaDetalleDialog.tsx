@@ -46,7 +46,7 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
   const hoy = fechaHoyAgenda();
 
   async function cambiar(estado: EstadoEntradaAgenda) {
-    if (bloqueado || !data || !data.transicionesPermitidas.includes(estado)) return;
+    if (bloqueado || !data?.transicionesPermitidas.includes(estado)) return;
     setMensaje(undefined); setError(undefined); setObjetivo(estado);
     try {
       await cambiarEstado.mutateAsync({ id: entrada.entradaAgendaId, request: { estado } });

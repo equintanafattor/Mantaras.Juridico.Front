@@ -137,6 +137,9 @@ export type EnvioCobroResponse = {
   seguimientoVencido: boolean;
   fechaRegistro: string;
   usuarioRegistro: string | null;
+  retirado?: boolean;
+  fechaRetiro?: string | null;
+  usuarioRetiro?: string | null;
   // Se calcula una vez al registrar y no se recalcula si después se importa el año.
   advertencias?: AdvertenciaCalculo[];
 };
@@ -175,4 +178,5 @@ export type BuscarExpedientesCobroParams = {
   busqueda?: string;
   soloActivos: boolean;
   seguimientoVencido?: boolean;
+  incluirRetirados: boolean;
 };

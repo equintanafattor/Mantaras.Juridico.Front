@@ -14,6 +14,7 @@ export function useExpedientesCobro(params: BuscarExpedientesCobroParams) {
       params.busqueda,
       params.soloActivos,
       params.seguimientoVencido,
+      params.incluirRetirados,
     ],
     queryFn: ({ signal }) => buscarExpedientesCobro(params, signal),
     placeholderData: (previousData) => previousData,

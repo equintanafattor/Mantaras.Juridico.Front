@@ -47,6 +47,7 @@ import type {
 } from "../types/types";
 
 import AlertaSeguimientoCobroDialog from "./AlertaSeguimientoCobroDialog";
+import QuitarDeCobroDialog from "./QuitarDeCobroDialog";
 import SeguimientoCobroEstado from "./SeguimientoCobroEstado";
 
 const PAGE_SIZE = 20;
@@ -195,22 +196,27 @@ function JudicialCobro({
   );
 }
 
-function BotonAlerta({ onClick }: { onClick: () => void }) {
+function AccionesCobro({
+  expediente,
+  verSeguimiento,
+  quitar,
+}: {
+  expediente: ExpedienteCobroResponse;
+  verSeguimiento: () => void;
+  quitar: () => void;
+}) {
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      onClick={(event) => {
-        // No abrir la ficha del cliente al hacer clic en el seguimiento.
-        event.stopPropagation();
-        onClick();
-      }}
-      onKeyDown={(event) => event.stopPropagation()}
-    >
-      <BellRing />
-      Ver seguimiento
-    </Button>
+    <div className="flex flex-wrap justify-end gap-2">
+      <Button type="button" variant="outline" size="sm" onClick={verSeguimiento}>
+        <BellRing />
+        Ver seguimiento
+      </Button>
+      {!expediente.envioCobro.retirado && (
+        <Button type="button" variant="outline" size="sm" onClick={quitar}>
+          Quitar de cobro
+        </Button>
+      )}
+    </div>
   );
 }
 
@@ -245,27 +251,35 @@ export default function ExpedientesCobroScreen() {
   const [filtroSeguimiento, setFiltroSeguimiento] =
     useState<FiltroSeguimiento>("todos");
   const [soloActivos, setSoloActivos] = useState(true);
+  const [incluirRetirados, setIncluirRetirados] = useState(false);
   const [page, setPage] = useState(1);
   const [alerta, setAlerta] = useState<ExpedienteCobroResponse | null>(null);
+  const [expedienteAQuitar, setExpedienteAQuitar] = useState<number | null>(null);
 
   const busquedaDebounced = useDebouncedValue(busqueda.trim(), 400);
 
-  const { data, isLoading, isFetching, isError, error, refetch } =
+  const { data, isLoading, isFetching, isPlaceholderData, isError, error, refetch } =
     useExpedientesCobro({
       page,
       pageSize: PAGE_SIZE,
       busqueda: busquedaDebounced || undefined,
       soloActivos,
+      incluirRetirados,
       seguimientoVencido: FILTROS_SEGUIMIENTO[filtroSeguimiento],
     });
 
+  if (data && !isPlaceholderData && page > Math.max(1, data.totalPages)) {
+    setPage(Math.max(1, data.totalPages));
+  }
+
   const hayFiltros =
-    busqueda.trim().length > 0 || filtroSeguimiento !== "todos" || !soloActivos;
+    busqueda.trim().length > 0 || filtroSeguimiento !== "todos" || !soloActivos || incluirRetirados;
 
   const limpiarFiltros = () => {
     setBusqueda("");
     setFiltroSeguimiento("todos");
     setSoloActivos(true);
+    setIncluirRetirados(false);
     setPage(1);
   };
 
@@ -335,6 +349,19 @@ export default function ExpedientesCobroScreen() {
               className="size-4 rounded border-input accent-primary"
             />
             Incluir inactivos
+          </label>
+
+          <label className="flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-md border border-input bg-background px-3 text-sm">
+            <input
+              type="checkbox"
+              checked={incluirRetirados}
+              onChange={(event) => {
+                setIncluirRetirados(event.target.checked);
+                setPage(1);
+              }}
+              className="size-4 rounded border-input accent-primary"
+            />
+            Incluir retirados
           </label>
 
           {hayFiltros && (
@@ -412,7 +439,7 @@ export default function ExpedientesCobroScreen() {
               isFetching ? "opacity-60 transition-opacity" : "transition-opacity"
             }
           >
-            {data.items.some((item) => faltaVencimientoSeguimiento(item.envioCobro)) && (
+            {data.items.some((item) => !item.envioCobro.retirado && faltaVencimientoSeguimiento(item.envioCobro)) && (
               <p
                 role="note"
                 className="mb-3 rounded-md border border-amber-600/40 bg-amber-50/50 px-3 py-2 text-sm dark:bg-amber-950/10"
@@ -472,7 +499,11 @@ export default function ExpedientesCobroScreen() {
                     </dl>
 
                     <div className="mt-4 flex justify-end border-t pt-3">
-                      <BotonAlerta onClick={() => setAlerta(expediente)} />
+                      <AccionesCobro
+                        expediente={expediente}
+                        verSeguimiento={() => setAlerta(expediente)}
+                        quitar={() => setExpedienteAQuitar(expediente.expedienteId)}
+                      />
                     </div>
                   </article>
                 );
@@ -531,7 +562,11 @@ export default function ExpedientesCobroScreen() {
                           </td>
 
                           <td className="px-5 py-4 text-right">
-                            <BotonAlerta onClick={() => setAlerta(expediente)} />
+                            <AccionesCobro
+                              expediente={expediente}
+                              verSeguimiento={() => setAlerta(expediente)}
+                              quitar={() => setExpedienteAQuitar(expediente.expedienteId)}
+                            />
                           </td>
                         </tr>
                       );
@@ -580,6 +615,12 @@ export default function ExpedientesCobroScreen() {
         <AlertaSeguimientoCobroDialog
           entrada={resumenAlertaCobro(alerta.envioCobro, alerta)}
           onClose={() => setAlerta(null)}
+        />
+      )}
+      {expedienteAQuitar !== null && (
+        <QuitarDeCobroDialog
+          expedienteId={expedienteAQuitar}
+          onClose={() => setExpedienteAQuitar(null)}
         />
       )}
     </div>

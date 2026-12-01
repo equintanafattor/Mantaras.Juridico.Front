@@ -18,6 +18,10 @@ export default function SeguimientoCobroEstado({
   envio: EnvioCobroResponse;
   compacto?: boolean;
 }) {
+  if (envio.retirado) {
+    return <Badge variant="outline" className="rounded-sm">Retirado de cobro</Badge>;
+  }
+
   const plazo = describirPlazoSeguimiento(envio);
   const vencido = seguimientoVencidoConfirmado(envio);
   const faltaVencimiento = faltaVencimientoSeguimiento(envio);

@@ -18,6 +18,7 @@ import {
 import type { ExpedienteDetalleResponse } from "../types/types";
 
 import AlertaSeguimientoCobroDialog from "./AlertaSeguimientoCobroDialog";
+import QuitarDeCobroDialog from "./QuitarDeCobroDialog";
 import RegistrarEnvioCobroDialog from "./RegistrarEnvioCobroDialog";
 import SeguimientoCobroEstado from "./SeguimientoCobroEstado";
 
@@ -44,6 +45,7 @@ export default function SeguimientoCobroCard({
 }) {
   const [registrarOpen, setRegistrarOpen] = useState(false);
   const [alertaOpen, setAlertaOpen] = useState(false);
+  const [quitarOpen, setQuitarOpen] = useState(false);
 
   const envio = expediente.envioCobro ?? null;
 
@@ -89,7 +91,7 @@ export default function SeguimientoCobroCard({
 
             <div>
               <dt className="text-xs font-medium text-muted-foreground">
-                {faltaVencimientoSeguimiento(envio)
+                {envio.retirado || faltaVencimientoSeguimiento(envio)
                   ? "Seguimiento"
                   : "Seguimiento (120 días hábiles)"}
               </dt>
@@ -100,8 +102,15 @@ export default function SeguimientoCobroCard({
           </dl>
 
           {/* Hablan de la fecha calculada: si falta el vencimiento, no corresponden. */}
-          {faltaVencimientoSeguimiento(envio) ? null : (
+          {envio.retirado || faltaVencimientoSeguimiento(envio) ? null : (
             <AdvertenciasCalculo advertencias={envio.advertencias} />
+          )}
+
+          {envio.retirado && envio.fechaRetiro && (
+            <p className="text-sm">
+              Retirado el {formatearFechaHora(envio.fechaRetiro)}
+              {envio.usuarioRetiro ? ` por ${envio.usuarioRetiro}` : ""}
+            </p>
           )}
 
           <div className="flex flex-col gap-3 border-t pt-4 @md:flex-row @md:items-center @md:justify-between">
@@ -110,15 +119,17 @@ export default function SeguimientoCobroCard({
               {envio.usuarioRegistro ? ` por ${envio.usuarioRegistro}` : ""}
             </p>
 
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setAlertaOpen(true)}
-            >
-              <BellRing />
-              Ver seguimiento
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="outline" size="sm" onClick={() => setAlertaOpen(true)}>
+                <BellRing />
+                Ver seguimiento
+              </Button>
+              {!envio.retirado && (
+                <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => setQuitarOpen(true)}>
+                  Quitar de cobro
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       ) : (
@@ -155,6 +166,12 @@ export default function SeguimientoCobroCard({
         <AlertaSeguimientoCobroDialog
           entrada={resumenAlertaCobro(envio, expediente)}
           onClose={() => setAlertaOpen(false)}
+        />
+      )}
+      {quitarOpen && (
+        <QuitarDeCobroDialog
+          expedienteId={expediente.expedienteId}
+          onClose={() => setQuitarOpen(false)}
         />
       )}
     </section>

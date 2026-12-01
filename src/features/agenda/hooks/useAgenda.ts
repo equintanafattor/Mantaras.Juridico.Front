@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery, useMutation, skipToken } from "@tanstack/react-query";
+import { ApiError } from "@/lib/api/apiClient";
 import * as api from "../api/agendaApi";
 import type { BuscarAgendaRequest, GuardarEntradaAgendaRequest, CambiarEstadoAgendaRequest } from "../types/types";
 import { agendaKeys } from "./agendaKeys";
@@ -25,6 +26,16 @@ export function useActualizarEntradaAgenda() {
   return useMutation({ mutationFn: ({ id, request }: { id: number; request: GuardarEntradaAgendaRequest }) => api.actualizarEntradaAgenda(id, request), onSuccess });
 }
 export function useCambiarEstadoAgenda() {
-  const onSuccess = useInvalidarAgenda();
-  return useMutation({ mutationFn: ({ id, request }: { id: number; request: CambiarEstadoAgendaRequest }) => api.cambiarEstadoAgenda(id, request), onSuccess });
+  const invalidar = useInvalidarAgenda();
+  return useMutation({
+    mutationFn: ({ id, request }: { id: number; request: CambiarEstadoAgendaRequest }) => api.cambiarEstadoAgenda(id, request),
+    onSuccess: invalidar,
+    onError: error => {
+      if (error instanceof ApiError && error.errors.some(({ code }) =>
+        code === "Agenda.SeguimientoRetiradoDeCobro" || code === "Agenda.TransicionEstadoInvalida",
+      )) {
+        return invalidar();
+      }
+    },
+  });
 }

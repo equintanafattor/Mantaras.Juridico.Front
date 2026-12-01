@@ -1,0 +1,85 @@
+{
+  "marca": "MX58ABSV",
+  "resultados": [
+    {
+      "nombre": "Escritorio · Agenda y panel muestran el aviso abierto antes del retiro",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · filtro desactivado y cambio desde página 2 reinicia en página 1",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · cancelar la confirmación no envía PATCH",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · error real 400 permanece visible y permite reintentar",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · retiro desde el listado bloquea repetición y corrige la última página",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · la API cancela el abierto y el reintento conserva autor y fecha",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · combinación de búsqueda, retirados, inactivos y estado",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · Agenda, avisos y panel se actualizan al volver por navegación interna",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · retiro desde la ficha de un completado conserva el estado y oculta Reabrir",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · Agenda muestra el error de reapertura simultánea y actualiza el detalle",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · Agenda y panel muestran el aviso abierto antes del retiro",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · filtro desactivado y cambio desde página 2 reinicia en página 1",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · cancelar la confirmación no envía PATCH",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · error real 400 permanece visible y permite reintentar",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · retiro desde el listado bloquea repetición y corrige la última página",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · la API cancela el abierto y el reintento conserva autor y fecha",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · combinación de búsqueda, retirados, inactivos y estado",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · Agenda, avisos y panel se actualizan al volver por navegación interna",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · retiro desde la ficha de un completado conserva el estado y oculta Reabrir",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · Agenda muestra el error de reapertura simultánea y actualiza el detalle",
+      "ok": true
+    }
+  ]
+}

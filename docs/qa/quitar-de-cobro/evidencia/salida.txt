@@ -1,0 +1,21 @@
+OK Escritorio · Agenda y panel muestran el aviso abierto antes del retiro
+OK Escritorio · filtro desactivado y cambio desde página 2 reinicia en página 1
+OK Escritorio · cancelar la confirmación no envía PATCH
+OK Escritorio · error real 400 permanece visible y permite reintentar
+OK Escritorio · retiro desde el listado bloquea repetición y corrige la última página
+OK Escritorio · la API cancela el abierto y el reintento conserva autor y fecha
+OK Escritorio · combinación de búsqueda, retirados, inactivos y estado
+OK Escritorio · Agenda, avisos y panel se actualizan al volver por navegación interna
+OK Escritorio · retiro desde la ficha de un completado conserva el estado y oculta Reabrir
+OK Escritorio · Agenda muestra el error de reapertura simultánea y actualiza el detalle
+OK Celular · Agenda y panel muestran el aviso abierto antes del retiro
+OK Celular · filtro desactivado y cambio desde página 2 reinicia en página 1
+OK Celular · cancelar la confirmación no envía PATCH
+OK Celular · error real 400 permanece visible y permite reintentar
+OK Celular · retiro desde el listado bloquea repetición y corrige la última página
+OK Celular · la API cancela el abierto y el reintento conserva autor y fecha
+OK Celular · combinación de búsqueda, retirados, inactivos y estado
+OK Celular · Agenda, avisos y panel se actualizan al volver por navegación interna
+OK Celular · retiro desde la ficha de un completado conserva el estado y oculta Reabrir
+OK Celular · Agenda muestra el error de reapertura simultánea y actualiza el detalle
+20/20 verificaciones agrupadas

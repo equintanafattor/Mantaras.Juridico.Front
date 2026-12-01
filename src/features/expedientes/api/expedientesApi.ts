@@ -5,6 +5,7 @@ import type {
   BuscarExpedientesCobroParams,
   BuscarExpedientesParams,
   CrearExpedienteRequest,
+  EnvioCobroResponse,
   ExpedienteCobroResponse,
   ExpedienteDetalleResponse,
   ExpedienteResponse,
@@ -60,6 +61,10 @@ export async function buscarExpedientesCobro(
     query.set("seguimientoVencido", params.seguimientoVencido.toString());
   }
 
+  if (params.incluirRetirados) {
+    query.set("incluirRetirados", "true");
+  }
+
   const busqueda = params.busqueda?.trim();
 
   if (busqueda) {
@@ -86,6 +91,12 @@ export async function obtenerExpedientePorId(
       signal,
     },
   );
+}
+
+export function quitarDeCobro(expedienteId: number): Promise<EnvioCobroResponse> {
+  return apiRequest<EnvioCobroResponse>(`/api/expedientes/${expedienteId}/quitar-de-cobro`, {
+    method: "PATCH",
+  });
 }
 
 export async function crearExpediente(
