@@ -1,0 +1,83 @@
+OK   [escritorio] detalle: muestra las tres opciones y ninguna viene elegida
+OK   [escritorio] detalle: un vencimiento toma la fecha límite, no el inicio
+OK   [escritorio] detalle: sin campo de hora, y la referencia y las explicaciones empiezan plegadas
+OK   [escritorio] detalle: sin elegir, muestra el error y no envía nada
+OK   [escritorio] detalle: al elegir una opción desaparece el error
+OK   [escritorio] detalle: la vista previa muestra la fecha que resulta
+OK   [escritorio] «1 día antes» se guarda
+OK   [escritorio] «1 día antes» envía 1440 minutos desde la fecha límite
+OK   [escritorio] «1 día antes» resulta el día anterior a las 15:30
+OK   [escritorio] después de agregar, el formulario se reinicia
+OK   [escritorio] aviso repetido: la API lo rechaza
+OK   [escritorio] aviso repetido: el error de la API queda visible y no se duplica
+OK   [escritorio] «El mismo día» (15:30), 3 horas (12:30) y 45 minutos (14:45) resultan en las fechas esperadas
+OK   [escritorio] cita sin hora: usa el inicio del evento y dice «sin hora»
+OK   [escritorio] cita sin hora: se mantiene el cálculo actual de la API (9:00)
+OK   [escritorio] al cambiar la referencia en Más opciones, el texto visible también cambia
+OK   [escritorio] la otra referencia calcula desde la fecha límite
+OK   [escritorio] si el horario ya pasó, lo advierte fuera de lo plegado
+OK   [escritorio] detalle: sin desplazamiento horizontal
+OK   [escritorio] reprogramar: se abre con su configuración equivalente (2 Dias) y sin cambios no se puede guardar
+OK   [escritorio] reprogramar: se abre con su configuración equivalente (1 día antes) y sin cambios no se puede guardar
+OK   [escritorio] reprogramar: se abre con su configuración equivalente (El mismo día) y sin cambios no se puede guardar
+OK   [escritorio] reprogramar: se abre con su configuración equivalente (90 Minutos) y sin cambios no se puede guardar
+OK   [escritorio] reprogramar: abrir y cancelar no envía nada y conserva todas las fechas
+OK   [escritorio] reprogramar a 5 días: cambia sólo ese aviso y conserva su origen automático
+OK   [escritorio] reprogramar sobre la fecha de otro aviso: el error de la API queda visible y no cambia nada
+OK   [escritorio] aviso sin equivalente: lo advierte y no elige nada
+OK   [escritorio] aviso sin equivalente: confirmar sin elegir no envía nada y conserva la fecha
+OK   [escritorio] reprogramar: sin desplazamiento horizontal
+OK   [escritorio] alta: cita según el inicio del evento, con su hora
+OK   [escritorio] alta: un aviso elegido y sin agregar no se pierde en silencio
+OK   [escritorio] alta: avisa si ya está en la lista
+OK   [escritorio] alta: una anticipación de más de 365 días muestra el error
+OK   [escritorio] alta: Descartar limpia la elección y se oculta
+OK   [escritorio] alta: sin desplazamiento horizontal
+OK   [escritorio] alta: guarda los dos avisos con las fechas esperadas
+OK   [escritorio] alta: los demás datos de la entrada no cambian
+OK   [escritorio] alta: un vencimiento sin fecha límite indica que falta
+OK   [escritorio] alta: sin fecha límite no agrega el aviso y muestra el error
+OK   [escritorio] configuración de automáticos: conserva el formulario y guarda como antes
+OK   [celular] detalle: muestra las tres opciones y ninguna viene elegida
+OK   [celular] detalle: un vencimiento toma la fecha límite, no el inicio
+OK   [celular] detalle: sin campo de hora, y la referencia y las explicaciones empiezan plegadas
+OK   [celular] detalle: sin elegir, muestra el error y no envía nada
+OK   [celular] detalle: al elegir una opción desaparece el error
+OK   [celular] detalle: la vista previa muestra la fecha que resulta
+OK   [celular] «1 día antes» se guarda
+OK   [celular] «1 día antes» envía 1440 minutos desde la fecha límite
+OK   [celular] «1 día antes» resulta el día anterior a las 15:30
+OK   [celular] después de agregar, el formulario se reinicia
+OK   [celular] aviso repetido: la API lo rechaza
+OK   [celular] aviso repetido: el error de la API queda visible y no se duplica
+OK   [celular] «El mismo día» (15:30), 3 horas (12:30) y 45 minutos (14:45) resultan en las fechas esperadas
+OK   [celular] cita sin hora: usa el inicio del evento y dice «sin hora»
+OK   [celular] cita sin hora: se mantiene el cálculo actual de la API (9:00)
+OK   [celular] al cambiar la referencia en Más opciones, el texto visible también cambia
+OK   [celular] la otra referencia calcula desde la fecha límite
+OK   [celular] si el horario ya pasó, lo advierte fuera de lo plegado
+OK   [celular] detalle: sin desplazamiento horizontal
+OK   [celular] botones y «Más opciones» tienen al menos 40 px de alto
+OK   [celular] reprogramar: se abre con su configuración equivalente (2 Dias) y sin cambios no se puede guardar
+OK   [celular] reprogramar: se abre con su configuración equivalente (1 día antes) y sin cambios no se puede guardar
+OK   [celular] reprogramar: se abre con su configuración equivalente (El mismo día) y sin cambios no se puede guardar
+OK   [celular] reprogramar: se abre con su configuración equivalente (90 Minutos) y sin cambios no se puede guardar
+OK   [celular] reprogramar: abrir y cancelar no envía nada y conserva todas las fechas
+OK   [celular] reprogramar a 5 días: cambia sólo ese aviso y conserva su origen automático
+OK   [celular] reprogramar sobre la fecha de otro aviso: el error de la API queda visible y no cambia nada
+OK   [celular] aviso sin equivalente: lo advierte y no elige nada
+OK   [celular] aviso sin equivalente: confirmar sin elegir no envía nada y conserva la fecha
+OK   [celular] reprogramar: sin desplazamiento horizontal
+OK   [celular] alta: cita según el inicio del evento, con su hora
+OK   [celular] alta: un aviso elegido y sin agregar no se pierde en silencio
+OK   [celular] alta: avisa si ya está en la lista
+OK   [celular] alta: una anticipación de más de 365 días muestra el error
+OK   [celular] alta: Descartar limpia la elección y se oculta
+OK   [celular] alta: sin desplazamiento horizontal
+OK   [celular] alta: guarda los dos avisos con las fechas esperadas
+OK   [celular] alta: los demás datos de la entrada no cambian
+OK   [celular] alta: un vencimiento sin fecha límite indica que falta
+OK   [celular] alta: sin fecha límite no agrega el aviso y muestra el error
+OK   [celular] configuración de automáticos: conserva el formulario y guarda como antes
+
+81 de 81

@@ -22,13 +22,14 @@ import type { DatosPreviosRegla } from "../lib/aplicarReglaAgenda";
 import { guardarAgendaConRecordatorios, type ProgresoGuardadoAgenda } from "../lib/guardarAgendaForm";
 import { cambianFechasRecordatoriosAgenda, firmaFechasRecordatoriosAgenda } from "../lib/fechasRecordatoriosAgenda";
 import { nuevaClaveIdempotencia } from "../lib/claveIdempotencia";
+import { fechasAvisoDesdeForm } from "../lib/borradorAviso";
 import { requestDesdeRecordatorioForm } from "../lib/recordatorioForm";
 import type { ContextoAgenda } from "../lib/agendaContexto";
 import type { CrearRecordatorioAgendaRequest, EntradaAgendaResponse, GuardarEntradaAgendaRequest, ResumenEntradaAgenda } from "../types/types";
 import { mostrarFechaAgenda } from "../lib/periodoAgenda";
 import AgendaFormFields, { atributosCampo, ErrorCampo, esCampoPrincipal } from "./AgendaFormFields";
-import AgendaRecordatoriosAlta from "./AgendaRecordatoriosAlta";
 import AplicarReglaAgendaDialog, { type ResultadoAplicarReglaAgenda } from "./AplicarReglaAgendaDialog";
+import AvisosAdicionalesAlta from "./AvisosAdicionalesAlta";
 import ResumenAvisosFormulario, { AvisosExistentesFormulario } from "./ResumenAvisosFormulario";
 
 // fecha y relaciones: lo que ya se eligió en el calendario (día y filtros).
@@ -118,7 +119,7 @@ function Formulario({ inicial, id, esRecurrente = false, tituloRef, onClose, onP
     if (categoriaId !== null && !categoria?.activo) next.tipoEntradaAgendaId = "Elegí una categoría activa.";
     if (form.responsableIds.some(responsable => !opciones.data?.responsables.some(x => x.id === responsable && x.activo))) next.responsableIds = "Quitá los responsables inactivos o no disponibles.";
     if (recordatorios.length > 0 && sinFecha) next.avisos = "Los avisos necesitan una fecha: elegí una o quitá los que agregaste.";
-    else if (draftDirty) next.avisos = "Quedó un aviso sin agregar: tocá «Agregar a la lista» o «Descartar».";
+    else if (draftDirty) next.avisos = "Quedó un aviso sin agregar: tocá «Agregar aviso» o «Descartar».";
     else if (recordatorios.some(item => item.baseCalculo === "Vencimiento") && !form.fechaVencimiento) next.avisos = "Hay un aviso agregado que depende de la fecha límite: indicala o quitá ese aviso.";
     if (cambianFechas && !asignaFecha && fechasConfirmadas !== firmaFechas) next.confirmacionAvisos = quitaFecha ? "Marcá esta casilla para confirmar que se van a quitar los avisos." : "Marcá esta casilla para confirmar que vas a revisar los avisos.";
     return next;
@@ -233,7 +234,7 @@ function Formulario({ inicial, id, esRecurrente = false, tituloRef, onClose, onP
       {form.recurrenciaFrecuencia ? <p className="text-xs text-muted-foreground">Se crean todas ahora y cada una se completa por separado. Los avisos que agregues abajo son sólo para la primera; los avisos automáticos de la categoría se crean en todas.</p> : null}
     </div>
     <div ref={avisosRef} tabIndex={-1} className="space-y-2 outline-none">
-      <AgendaRecordatoriosAlta items={recordatorios} tieneVencimiento={!!form.fechaVencimiento} onChange={(next, resetDraft) => { setRecordatorios(next); if (resetDraft) setDraftDirty(false); setError(undefined); quitarErrorAvisos(); informar(form, next, resetDraft ? false : draftDirty); }} onDraftChange={dirty => { setDraftDirty(dirty); quitarErrorAvisos(); informar(form, recordatorios, dirty); }} />
+      <AvisosAdicionalesAlta items={recordatorios} fechas={fechasAvisoDesdeForm(form).fechas} basePredeterminada={form.clase === "vencimiento" ? "Vencimiento" : "Inicio"} onChange={(next, resetDraft) => { setRecordatorios(next); if (resetDraft) setDraftDirty(false); setError(undefined); quitarErrorAvisos(); informar(form, next, resetDraft ? false : draftDirty); }} onDraftChange={dirty => { setDraftDirty(dirty); quitarErrorAvisos(); informar(form, recordatorios, dirty); }} />
       <ErrorCampo campo="avisos" errores={errores} />
     </div>
   </> : esRecurrente ? <p className="border-t pt-4 text-sm text-muted-foreground">Es parte de una repetición: los cambios se guardan sólo en esta entrada y la repetición se conserva.</p> : null;

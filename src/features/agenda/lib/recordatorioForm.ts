@@ -1,8 +1,8 @@
+import { MAX_MINUTOS_RECORDATORIO } from "./avisosAgenda";
 import type { BaseCalculoRecordatorioAgenda, CrearRecordatorioAgendaRequest } from "../types/types";
 export type UnidadAnticipacionAgenda = "Minutos" | "Horas" | "Dias";
 export const FACTORES_ANTICIPACION: Record<UnidadAnticipacionAgenda, number> = { Minutos: 1, Horas: 60, Dias: 1440 };
-export const MAX_MINUTOS_RECORDATORIO = 525600;
-export { describirAnticipacion } from "./avisosAgenda";
+export { describirAnticipacion, MAX_MINUTOS_RECORDATORIO } from "./avisosAgenda";
 export function requestDesdeRecordatorioForm(baseCalculo: BaseCalculoRecordatorioAgenda, cantidad: string, unidad: UnidadAnticipacionAgenda, tieneVencimiento: boolean): CrearRecordatorioAgendaRequest {
   if (baseCalculo !== "Inicio" && baseCalculo !== "Vencimiento") throw new Error("Seleccioná una base de cálculo válida.");
   if (baseCalculo === "Vencimiento" && !tieneVencimiento) throw new Error("La entrada necesita una fecha de vencimiento para usar esa base.");

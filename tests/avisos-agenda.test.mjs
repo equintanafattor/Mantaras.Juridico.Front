@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calcularFechaAviso, describirOrigenAviso, ESTADO_AVISO, fechaHoraAviso, instanteArgentina, resumenAvisosFormulario } from '../src/features/agenda/lib/avisosAgenda.ts';
+import { anticipacionesEquivalentes, calcularFechaAviso, describirOrigenAviso, ESTADO_AVISO, fechaHoraAviso, instanteArgentina, resumenAvisosFormulario } from '../src/features/agenda/lib/avisosAgenda.ts';
 
 const entrada = { fechaInicio: '2026-12-01', horaInicio: null, fechaVencimiento: '2026-12-10', horaVencimiento: '15:30:00', fechaCreacion: '2026-11-26T12:00:00.123456Z' };
 
@@ -43,4 +43,20 @@ test('el resumen del formulario ordena, deduplica como backend y explica los que
   const sinLimite = resumenAvisosFormulario({ ...entrada, fechaVencimiento: null }, predeterminados, []);
   assert.equal(sinLimite[0].fecha, null);
   assert.match(sinLimite[0].motivoSinFecha, /no tiene fecha límite/);
+});
+
+test('un aviso existente se expresa sólo con anticipaciones que dan exactamente su fecha', () => {
+  // 1 día antes de la fecha límite (10/12 a las 15:30); el inicio (1/12) es anterior y no puede darla.
+  assert.deepEqual(anticipacionesEquivalentes(entrada, '2026-12-09T18:30:00Z'), [{ baseCalculo: 'Vencimiento', minutosAnticipacion: 1440 }]);
+  // Si las dos referencias dan esa fecha, se devuelven las dos y cada una vuelve al mismo instante.
+  const ambas = anticipacionesEquivalentes(entrada, '2026-11-30T12:00:00Z');
+  assert.deepEqual(ambas.map(item => item.baseCalculo), ['Inicio', 'Vencimiento']);
+  for (const item of ambas) assert.equal(calcularFechaAviso(entrada, item).toISOString(), '2026-11-30T12:00:00.000Z');
+});
+
+test('un aviso que ninguna anticipación puede dar no se aproxima', () => {
+  assert.deepEqual(anticipacionesEquivalentes(entrada, '2026-12-11T12:00:00Z'), []); // posterior a las dos fechas
+  assert.deepEqual(anticipacionesEquivalentes(entrada, '2025-01-01T12:00:00Z'), []); // más de 365 días antes
+  assert.deepEqual(anticipacionesEquivalentes(entrada, '2026-11-30T12:00:30Z'), []); // no es un minuto entero
+  assert.deepEqual(anticipacionesEquivalentes({ ...entrada, fechaInicio: null, fechaVencimiento: null }, '2026-11-30T12:00:00Z'), []);
 });

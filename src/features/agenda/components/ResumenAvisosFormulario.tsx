@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { useRecordatoriosAgenda, useRecordatoriosPredeterminados } from "../hooks/useRecordatoriosAgenda";
 import { describirAnticipacion, describirOrigenAviso, ESTADO_AVISO, fechaHoraAviso, resumenAvisosFormulario } from "../lib/avisosAgenda";
 import { estaSinFecha, type AgendaForm } from "../lib/agendaForm";
+import { fechasAvisoDesdeForm } from "../lib/borradorAviso";
 import type { CrearRecordatorioAgendaRequest, ReglaVencimientoResponse } from "../types/types";
 
-const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 const SOLO_EN_SISTEMA = "Aparecen dentro del sistema (Agenda › Pendientes y panel de inicio), no por correo ni WhatsApp. Horarios de Argentina.";
 
 function Recuadro({ children, accion, titulo = "Cuándo aparecerán los avisos" }: { children: ReactNode; accion?: ReactNode; titulo?: string }) {
@@ -27,15 +27,7 @@ export default function ResumenAvisosFormulario({ form, adicionales, categoria, 
 }) {
   const [abiertoEn] = useState(() => Date.now());
   const predeterminados = useRecordatoriosPredeterminados("tipos-entrada", form.tipoEntradaAgendaId ?? undefined);
-  const tieneLimite = FECHA.test(form.fechaVencimiento);
-  // Sin la fecha principal no se calcula ninguna: el inicio automático depende de ella.
-  const fechaPendiente = form.clase === "vencimiento" ? !tieneLimite : !FECHA.test(form.fechaInicio);
-  const fechas = {
-    fechaInicio: !FECHA.test(form.fechaInicio) || fechaPendiente && form.inicioAutomatico ? "" : form.fechaInicio,
-    horaInicio: form.horaInicio || null,
-    fechaVencimiento: tieneLimite ? form.fechaVencimiento : null,
-    horaVencimiento: tieneLimite ? form.horaVencimiento || null : null,
-  };
+  const { fechas, fechaPendiente } = fechasAvisoDesdeForm(form);
   const items = resumenAvisosFormulario(fechas, predeterminados.data ?? [], adicionales, fechaPendiente);
   const sinHora = items.some(item => item.fecha) && (!fechas.horaInicio || (fechas.fechaVencimiento && !fechas.horaVencimiento));
   const nombre = categoria ? `la categoría «${categoria}»` : "la categoría";

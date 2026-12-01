@@ -1,0 +1,67 @@
+Tablas comparadas: 28
+OK   [escritorio] serie: el alta crea tres entradas semanales de la misma serie
+OK   [escritorio] serie: el automático se crea en las tres, 2 días antes de cada una
+OK   [escritorio] serie: «1 día antes» elegido en el alta se crea sólo en la primera
+OK   [escritorio] segunda repetición, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] segunda repetición, «1 día antes»: la API devuelve la fecha esperada y origen Manual
+OK   [escritorio] segunda repetición, «El mismo día»: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] segunda repetición, «El mismo día»: la API devuelve la fecha esperada y origen Manual
+OK   [escritorio] segunda repetición, 3 horas: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] segunda repetición, 3 horas: la API devuelve la fecha esperada y origen Manual
+OK   [escritorio] segunda repetición, automático de la categoría a 5 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar
+OK   [escritorio] segunda repetición, automático de la categoría a 5 días: abrirlo no cambia ninguna fila
+OK   [escritorio] segunda repetición, automático de la categoría a 5 días: cambia sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] segunda repetición, automático de la categoría a 5 días: en ese aviso cambian sólo la fecha y la auditoría
+OK   [escritorio] segunda repetición, automático de la categoría a 5 días: queda en la fecha esperada y conserva el origen Categoria
+OK   [escritorio] regla: genera el vencimiento 10 días después a las 14:00, con un aviso de la categoría y otro de la regla
+OK   [escritorio] regla: la referencia visible es la fecha límite a las 14:00
+OK   [escritorio] regla, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] regla, «1 día antes»: la API devuelve la fecha esperada y origen Manual
+OK   [escritorio] regla, 45 minutos: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] regla, 45 minutos: la API devuelve la fecha esperada y origen Manual
+OK   [escritorio] aviso de la regla a 4 horas: se abre con su anticipación equivalente (2 Horas) y sin cambios no se puede guardar
+OK   [escritorio] aviso de la regla a 4 horas: abrirlo no cambia ninguna fila
+OK   [escritorio] aviso de la regla a 4 horas: cambia sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] aviso de la regla a 4 horas: en ese aviso cambian sólo la fecha y la auditoría
+OK   [escritorio] aviso de la regla a 4 horas: queda en la fecha esperada y conserva el origen Regla
+OK   [escritorio] aviso de la categoría en la entrada de regla a 3 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar
+OK   [escritorio] aviso de la categoría en la entrada de regla a 3 días: abrirlo no cambia ninguna fila
+OK   [escritorio] aviso de la categoría en la entrada de regla a 3 días: cambia sólo ese aviso; ninguna otra fila cambia
+OK   [escritorio] aviso de la categoría en la entrada de regla a 3 días: en ese aviso cambian sólo la fecha y la auditoría
+OK   [escritorio] aviso de la categoría en la entrada de regla a 3 días: queda en la fecha esperada y conserva el origen Categoria
+OK   [escritorio] regla: los avisos de otra entrada de la misma regla siguen iguales
+OK   [escritorio] al terminar, la serie y sus tres entradas siguen registradas
+OK   [celular] serie: el alta crea tres entradas semanales de la misma serie
+OK   [celular] serie: el automático se crea en las tres, 2 días antes de cada una
+OK   [celular] serie: «1 día antes» elegido en el alta se crea sólo en la primera
+OK   [celular] segunda repetición, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [celular] segunda repetición, «1 día antes»: la API devuelve la fecha esperada y origen Manual
+OK   [celular] segunda repetición, «El mismo día»: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [celular] segunda repetición, «El mismo día»: la API devuelve la fecha esperada y origen Manual
+OK   [celular] segunda repetición, 3 horas: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [celular] segunda repetición, 3 horas: la API devuelve la fecha esperada y origen Manual
+OK   [celular] segunda repetición, automático de la categoría a 5 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar
+OK   [celular] segunda repetición, automático de la categoría a 5 días: abrirlo no cambia ninguna fila
+OK   [celular] segunda repetición, automático de la categoría a 5 días: cambia sólo ese aviso; ninguna otra fila cambia
+OK   [celular] segunda repetición, automático de la categoría a 5 días: en ese aviso cambian sólo la fecha y la auditoría
+OK   [celular] segunda repetición, automático de la categoría a 5 días: queda en la fecha esperada y conserva el origen Categoria
+OK   [celular] regla: genera el vencimiento 10 días después a las 14:00, con un aviso de la categoría y otro de la regla
+OK   [celular] regla: la referencia visible es la fecha límite a las 14:00
+OK   [celular] regla, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [celular] regla, «1 día antes»: la API devuelve la fecha esperada y origen Manual
+OK   [celular] regla, 45 minutos: se crea sólo ese aviso; ninguna otra fila cambia
+OK   [celular] regla, 45 minutos: la API devuelve la fecha esperada y origen Manual
+OK   [celular] aviso de la regla a 4 horas: se abre con su anticipación equivalente (2 Horas) y sin cambios no se puede guardar
+OK   [celular] aviso de la regla a 4 horas: abrirlo no cambia ninguna fila
+OK   [celular] aviso de la regla a 4 horas: cambia sólo ese aviso; ninguna otra fila cambia
+OK   [celular] aviso de la regla a 4 horas: en ese aviso cambian sólo la fecha y la auditoría
+OK   [celular] aviso de la regla a 4 horas: queda en la fecha esperada y conserva el origen Regla
+OK   [celular] aviso de la categoría en la entrada de regla a 3 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar
+OK   [celular] aviso de la categoría en la entrada de regla a 3 días: abrirlo no cambia ninguna fila
+OK   [celular] aviso de la categoría en la entrada de regla a 3 días: cambia sólo ese aviso; ninguna otra fila cambia
+OK   [celular] aviso de la categoría en la entrada de regla a 3 días: en ese aviso cambian sólo la fecha y la auditoría
+OK   [celular] aviso de la categoría en la entrada de regla a 3 días: queda en la fecha esperada y conserva el origen Categoria
+OK   [celular] regla: los avisos de otra entrada de la misma regla siguen iguales
+OK   [celular] al terminar, la serie y sus tres entradas siguen registradas
+
+64 de 64

@@ -1,0 +1,358 @@
+{
+  "fecha": "2026-12-01",
+  "completa": true,
+  "tablasComparadas": [
+    "AgendaGeneracionesReglas",
+    "CalendariosFeriadosImportados",
+    "Casos",
+    "CasosClientes",
+    "CasosExpedientes",
+    "Clientes",
+    "DiasInhabiles",
+    "EntradasAgenda",
+    "EntradasAgendaCasos",
+    "EntradasAgendaClientes",
+    "EntradasAgendaExpedientes",
+    "EntradasAgendaResponsables",
+    "EnviosCobroExpedientes",
+    "Expedientes",
+    "HojasResumenCasos",
+    "Juzgados",
+    "Observaciones",
+    "OpcionesCatalogo",
+    "RecordatoriosAgenda",
+    "RecordatoriosPredeterminadosReglasVencimiento",
+    "RecordatoriosPredeterminadosTiposAgenda",
+    "RecurrenciasAgenda",
+    "ReglasVencimiento",
+    "RelacionesFamiliares",
+    "TiposBeneficio",
+    "TiposEntradaAgenda",
+    "TiposExpedienteAdministrativo",
+    "__EFMigrationsHistory"
+  ],
+  "pasaron": 64,
+  "total": 64,
+  "resultados": [
+    {
+      "nombre": "[escritorio] serie: el alta crea tres entradas semanales de la misma serie",
+      "ok": true,
+      "detalle": "[[\"2026-12-11\",1],[\"2026-12-18\",1],[\"2026-12-25\",1]]"
+    },
+    {
+      "nombre": "[escritorio] serie: el automático se crea en las tres, 2 días antes de cada una",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] serie: «1 día antes» elegido en el alta se crea sólo en la primera",
+      "ok": true,
+      "detalle": "2,1,1"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, «1 día antes»: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":5,\"entradaAgendaId\":1,\"entradaTitulo\":\"QA EMX5A3BII SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-17T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:38:44.219393Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, «El mismo día»: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, «El mismo día»: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":6,\"entradaAgendaId\":1,\"entradaTitulo\":\"QA EMX5A3BII SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-18T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:38:53.460001Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, 3 horas: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, 3 horas: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":7,\"entradaAgendaId\":1,\"entradaTitulo\":\"QA EMX5A3BII SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-18T10:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:39:01.957889Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, automático de la categoría a 5 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar",
+      "ok": true,
+      "detalle": "2 Dias"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, automático de la categoría a 5 días: abrirlo no cambia ninguna fila",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, automático de la categoría a 5 días: cambia sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[\"RecordatoriosAgenda\"]}"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, automático de la categoría a 5 días: en ese aviso cambian sólo la fecha y la auditoría",
+      "ok": true,
+      "detalle": "FechaModificacion,FechaProgramadaUtc,UsuarioModificacion"
+    },
+    {
+      "nombre": "[escritorio] segunda repetición, automático de la categoría a 5 días: queda en la fecha esperada y conserva el origen Categoria",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":1,\"entradaAgendaId\":1,\"entradaTitulo\":\"QA EMX5A3BII SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-13T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Categoria\",\"origenId\":3,\"origenNombre\":\"Audiencia o turno\",\"fechaCreacion\":\"2026-12-01T22:38:32.364627Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] regla: genera el vencimiento 10 días después a las 14:00, con un aviso de la categoría y otro de la regla",
+      "ok": true,
+      "detalle": "[\"2026-12-11\",\"14:00:00\",[{\"recordatorioAgendaId\":8,\"entradaAgendaId\":4,\"entradaTitulo\":\"QA EMX5A3BII REGLA\",\"tipoEntradaNombre\":\"QA EMX5A3BII PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-09T17:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Categoria\",\"origenId\":7,\"origenNombre\":\"QA EMX5A3BII PLAZO\",\"fechaCreacion\":\"2026-12-01T22:39:21.605793Z\",\"activo\":true},{\"recordatorioAgendaId\":9,\"entradaAgendaId\":4,\"entradaTitulo\":\"QA EMX5A3BII REGLA\",\"tipoEntradaNombre\":\"QA EMX5A3BII PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-11T15:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Regla\",\"origenId\":2,\"origenNombre\":\"QA EMX5A3BII REGLA\",\"fechaCreacion\":\"2026-12-01T22:39:21.605793Z\",\"activo\":true}]]"
+    },
+    {
+      "nombre": "[escritorio] regla: la referencia visible es la fecha límite a las 14:00",
+      "ok": true,
+      "detalle": "Según la fecha límite: 11/12/2026, 14:00."
+    },
+    {
+      "nombre": "[escritorio] regla, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[escritorio] regla, «1 día antes»: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":12,\"entradaAgendaId\":4,\"entradaTitulo\":\"QA EMX5A3BII REGLA\",\"tipoEntradaNombre\":\"QA EMX5A3BII PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-10T17:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:39:27.14708Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] regla, 45 minutos: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[escritorio] regla, 45 minutos: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":13,\"entradaAgendaId\":4,\"entradaTitulo\":\"QA EMX5A3BII REGLA\",\"tipoEntradaNombre\":\"QA EMX5A3BII PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-11T16:15:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:39:36.127407Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] aviso de la regla a 4 horas: se abre con su anticipación equivalente (2 Horas) y sin cambios no se puede guardar",
+      "ok": true,
+      "detalle": "2 Horas"
+    },
+    {
+      "nombre": "[escritorio] aviso de la regla a 4 horas: abrirlo no cambia ninguna fila",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] aviso de la regla a 4 horas: cambia sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[\"RecordatoriosAgenda\"]}"
+    },
+    {
+      "nombre": "[escritorio] aviso de la regla a 4 horas: en ese aviso cambian sólo la fecha y la auditoría",
+      "ok": true,
+      "detalle": "FechaModificacion,FechaProgramadaUtc,UsuarioModificacion"
+    },
+    {
+      "nombre": "[escritorio] aviso de la regla a 4 horas: queda en la fecha esperada y conserva el origen Regla",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":9,\"entradaAgendaId\":4,\"entradaTitulo\":\"QA EMX5A3BII REGLA\",\"tipoEntradaNombre\":\"QA EMX5A3BII PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-11T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Regla\",\"origenId\":2,\"origenNombre\":\"QA EMX5A3BII REGLA\",\"fechaCreacion\":\"2026-12-01T22:39:21.605793Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] aviso de la categoría en la entrada de regla a 3 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar",
+      "ok": true,
+      "detalle": "2 Dias"
+    },
+    {
+      "nombre": "[escritorio] aviso de la categoría en la entrada de regla a 3 días: abrirlo no cambia ninguna fila",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] aviso de la categoría en la entrada de regla a 3 días: cambia sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[\"RecordatoriosAgenda\"]}"
+    },
+    {
+      "nombre": "[escritorio] aviso de la categoría en la entrada de regla a 3 días: en ese aviso cambian sólo la fecha y la auditoría",
+      "ok": true,
+      "detalle": "FechaModificacion,FechaProgramadaUtc,UsuarioModificacion"
+    },
+    {
+      "nombre": "[escritorio] aviso de la categoría en la entrada de regla a 3 días: queda en la fecha esperada y conserva el origen Categoria",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":8,\"entradaAgendaId\":4,\"entradaTitulo\":\"QA EMX5A3BII REGLA\",\"tipoEntradaNombre\":\"QA EMX5A3BII PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-08T17:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Categoria\",\"origenId\":7,\"origenNombre\":\"QA EMX5A3BII PLAZO\",\"fechaCreacion\":\"2026-12-01T22:39:21.605793Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[escritorio] regla: los avisos de otra entrada de la misma regla siguen iguales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[escritorio] al terminar, la serie y sus tres entradas siguen registradas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] serie: el alta crea tres entradas semanales de la misma serie",
+      "ok": true,
+      "detalle": "[[\"2026-12-11\",2],[\"2026-12-18\",2],[\"2026-12-25\",2]]"
+    },
+    {
+      "nombre": "[celular] serie: el automático se crea en las tres, 2 días antes de cada una",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] serie: «1 día antes» elegido en el alta se crea sólo en la primera",
+      "ok": true,
+      "detalle": "2,1,1"
+    },
+    {
+      "nombre": "[celular] segunda repetición, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[celular] segunda repetición, «1 día antes»: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":18,\"entradaAgendaId\":6,\"entradaTitulo\":\"QA CMX5A5N05 SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-17T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:40:28.809151Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] segunda repetición, «El mismo día»: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[celular] segunda repetición, «El mismo día»: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":19,\"entradaAgendaId\":6,\"entradaTitulo\":\"QA CMX5A5N05 SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-18T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:40:38.894711Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] segunda repetición, 3 horas: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[celular] segunda repetición, 3 horas: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":20,\"entradaAgendaId\":6,\"entradaTitulo\":\"QA CMX5A5N05 SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-18T10:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:40:47.871767Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] segunda repetición, automático de la categoría a 5 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar",
+      "ok": true,
+      "detalle": "2 Dias"
+    },
+    {
+      "nombre": "[celular] segunda repetición, automático de la categoría a 5 días: abrirlo no cambia ninguna fila",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] segunda repetición, automático de la categoría a 5 días: cambia sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[\"RecordatoriosAgenda\"]}"
+    },
+    {
+      "nombre": "[celular] segunda repetición, automático de la categoría a 5 días: en ese aviso cambian sólo la fecha y la auditoría",
+      "ok": true,
+      "detalle": "FechaModificacion,FechaProgramadaUtc,UsuarioModificacion"
+    },
+    {
+      "nombre": "[celular] segunda repetición, automático de la categoría a 5 días: queda en la fecha esperada y conserva el origen Categoria",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":14,\"entradaAgendaId\":6,\"entradaTitulo\":\"QA CMX5A5N05 SERIE\",\"tipoEntradaNombre\":\"Audiencia o turno\",\"tipoEntradaColor\":\"purple\",\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-13T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Categoria\",\"origenId\":3,\"origenNombre\":\"Audiencia o turno\",\"fechaCreacion\":\"2026-12-01T22:40:18.89063Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] regla: genera el vencimiento 10 días después a las 14:00, con un aviso de la categoría y otro de la regla",
+      "ok": true,
+      "detalle": "[\"2026-12-11\",\"14:00:00\",[{\"recordatorioAgendaId\":21,\"entradaAgendaId\":9,\"entradaTitulo\":\"QA CMX5A5N05 REGLA\",\"tipoEntradaNombre\":\"QA CMX5A5N05 PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-09T17:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Categoria\",\"origenId\":8,\"origenNombre\":\"QA CMX5A5N05 PLAZO\",\"fechaCreacion\":\"2026-12-01T22:41:04.484521Z\",\"activo\":true},{\"recordatorioAgendaId\":22,\"entradaAgendaId\":9,\"entradaTitulo\":\"QA CMX5A5N05 REGLA\",\"tipoEntradaNombre\":\"QA CMX5A5N05 PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-11T15:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Regla\",\"origenId\":3,\"origenNombre\":\"QA CMX5A5N05 REGLA\",\"fechaCreacion\":\"2026-12-01T22:41:04.484521Z\",\"activo\":true}]]"
+    },
+    {
+      "nombre": "[celular] regla: la referencia visible es la fecha límite a las 14:00",
+      "ok": true,
+      "detalle": "Según la fecha límite: 11/12/2026, 14:00."
+    },
+    {
+      "nombre": "[celular] regla, «1 día antes»: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[celular] regla, «1 día antes»: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":25,\"entradaAgendaId\":9,\"entradaTitulo\":\"QA CMX5A5N05 REGLA\",\"tipoEntradaNombre\":\"QA CMX5A5N05 PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-10T17:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:41:08.714851Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] regla, 45 minutos: se crea sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[]}"
+    },
+    {
+      "nombre": "[celular] regla, 45 minutos: la API devuelve la fecha esperada y origen Manual",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":26,\"entradaAgendaId\":9,\"entradaTitulo\":\"QA CMX5A5N05 REGLA\",\"tipoEntradaNombre\":\"QA CMX5A5N05 PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-11T16:15:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Manual\",\"origenId\":null,\"origenNombre\":null,\"fechaCreacion\":\"2026-12-01T22:41:16.217329Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] aviso de la regla a 4 horas: se abre con su anticipación equivalente (2 Horas) y sin cambios no se puede guardar",
+      "ok": true,
+      "detalle": "2 Horas"
+    },
+    {
+      "nombre": "[celular] aviso de la regla a 4 horas: abrirlo no cambia ninguna fila",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] aviso de la regla a 4 horas: cambia sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[\"RecordatoriosAgenda\"]}"
+    },
+    {
+      "nombre": "[celular] aviso de la regla a 4 horas: en ese aviso cambian sólo la fecha y la auditoría",
+      "ok": true,
+      "detalle": "FechaModificacion,FechaProgramadaUtc,UsuarioModificacion"
+    },
+    {
+      "nombre": "[celular] aviso de la regla a 4 horas: queda en la fecha esperada y conserva el origen Regla",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":22,\"entradaAgendaId\":9,\"entradaTitulo\":\"QA CMX5A5N05 REGLA\",\"tipoEntradaNombre\":\"QA CMX5A5N05 PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-11T13:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Regla\",\"origenId\":3,\"origenNombre\":\"QA CMX5A5N05 REGLA\",\"fechaCreacion\":\"2026-12-01T22:41:04.484521Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] aviso de la categoría en la entrada de regla a 3 días: se abre con su anticipación equivalente (2 Dias) y sin cambios no se puede guardar",
+      "ok": true,
+      "detalle": "2 Dias"
+    },
+    {
+      "nombre": "[celular] aviso de la categoría en la entrada de regla a 3 días: abrirlo no cambia ninguna fila",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] aviso de la categoría en la entrada de regla a 3 días: cambia sólo ese aviso; ninguna otra fila cambia",
+      "ok": true,
+      "detalle": "{\"nuevas\":[\"RecordatoriosAgenda\"],\"previas\":[\"RecordatoriosAgenda\"]}"
+    },
+    {
+      "nombre": "[celular] aviso de la categoría en la entrada de regla a 3 días: en ese aviso cambian sólo la fecha y la auditoría",
+      "ok": true,
+      "detalle": "FechaModificacion,FechaProgramadaUtc,UsuarioModificacion"
+    },
+    {
+      "nombre": "[celular] aviso de la categoría en la entrada de regla a 3 días: queda en la fecha esperada y conserva el origen Categoria",
+      "ok": true,
+      "detalle": "{\"recordatorioAgendaId\":21,\"entradaAgendaId\":9,\"entradaTitulo\":\"QA CMX5A5N05 REGLA\",\"tipoEntradaNombre\":\"QA CMX5A5N05 PLAZO\",\"tipoEntradaColor\":null,\"entradaEstado\":\"Pendiente\",\"canal\":\"Interno\",\"fechaProgramadaUtc\":\"2026-12-08T17:00:00Z\",\"estado\":\"Pendiente\",\"atendido\":false,\"fechaAtendidoUtc\":null,\"usuarioAtendioId\":null,\"origen\":\"Categoria\",\"origenId\":8,\"origenNombre\":\"QA CMX5A5N05 PLAZO\",\"fechaCreacion\":\"2026-12-01T22:41:04.484521Z\",\"activo\":true}"
+    },
+    {
+      "nombre": "[celular] regla: los avisos de otra entrada de la misma regla siguen iguales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "nombre": "[celular] al terminar, la serie y sus tres entradas siguen registradas",
+      "ok": true,
+      "detalle": ""
+    }
+  ]
+}

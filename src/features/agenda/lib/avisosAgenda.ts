@@ -61,7 +61,7 @@ export function instanteArgentina(fecha: string, hora: string | null): Date {
   return new Date(`${fecha}T${hhmm}:00-03:00`);
 }
 
-type FechasEntrada = {
+export type FechasEntrada = {
   fechaInicio: string | null;
   horaInicio: string | null;
   fechaVencimiento: string | null;
@@ -75,6 +75,19 @@ export function calcularFechaAviso(entrada: FechasEntrada, aviso: CrearRecordato
     : entrada.fechaVencimiento ? instanteArgentina(entrada.fechaVencimiento, entrada.horaVencimiento) : null;
   if (!base || Number.isNaN(base.getTime())) return null;
   return new Date(base.getTime() - aviso.minutosAnticipacion * 60_000);
+}
+
+export const MAX_MINUTOS_RECORDATORIO = 525600;
+export const MINUTOS_MISMO_DIA = 0;
+export const MINUTOS_UN_DIA = 1440;
+
+/** Anticipaciones válidas que, con las fechas actuales de la entrada, dan exactamente la fecha de un aviso. */
+export function anticipacionesEquivalentes(entrada: FechasEntrada, fechaProgramadaUtc: string): CrearRecordatorioAgendaRequest[] {
+  return (["Inicio", "Vencimiento"] as const).flatMap(baseCalculo => {
+    const base = calcularFechaAviso(entrada, { baseCalculo, minutosAnticipacion: 0 });
+    const minutosAnticipacion = base ? (base.getTime() - Date.parse(fechaProgramadaUtc)) / 60_000 : NaN;
+    return Number.isInteger(minutosAnticipacion) && minutosAnticipacion >= 0 && minutosAnticipacion <= MAX_MINUTOS_RECORDATORIO ? [{ baseCalculo, minutosAnticipacion }] : [];
+  });
 }
 
 export const ORIGEN_NO_DISPONIBLE = "Origen no disponible";

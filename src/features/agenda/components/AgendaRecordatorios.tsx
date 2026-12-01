@@ -3,14 +3,16 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useOpcionesAgenda } from "../hooks/useOpcionesAgenda";
 import { useAtenderRecordatorioAgenda, useCrearRecordatorioAgenda, useRecordatoriosAgenda } from "../hooks/useRecordatoriosAgenda";
-import { AVISOS_SOLO_EN_SISTEMA, BASE_AVISO, calcularFechaAviso, describirOrigenAviso, entradaCerrada, ESTADO_AVISO, fechaHoraAviso } from "../lib/avisosAgenda";
+import { claseDesdeEntrada } from "../lib/agendaForm";
+import { AVISOS_SOLO_EN_SISTEMA, describirOrigenAviso, entradaCerrada, ESTADO_AVISO, fechaHoraAviso } from "../lib/avisosAgenda";
+import { BORRADOR_AVISO, requestDesdeBorrador } from "../lib/borradorAviso";
 import { NOMBRES_ESTADO_AGENDA } from "../lib/estadosAgenda";
-import { FACTORES_ANTICIPACION, MAX_MINUTOS_RECORDATORIO, requestDesdeRecordatorioForm, type UnidadAnticipacionAgenda } from "../lib/recordatorioForm";
-import type { BaseCalculoRecordatorioAgenda, EntradaAgendaResponse, EstadoRecordatorioAgenda, OpcionAgendaResponse } from "../types/types";
+import type { EntradaAgendaResponse, EstadoRecordatorioAgenda, OpcionAgendaResponse } from "../types/types";
 
+import CuandoAviso from "./CuandoAviso";
 import RecordatorioAgendaAccionDialog, { type AccionRecordatorioAgenda } from "./RecordatorioAgendaAccionDialog";
 
 const SELECT_CLASS = "h-9 w-full rounded-md border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring";
@@ -19,32 +21,25 @@ export function EstadoAvisoEtiqueta({ estado }: { estado: EstadoRecordatorioAgen
   return <Badge variant={estado === "Vencido" ? "destructive" : estado === "Atendido" ? "secondary" : "outline"}>{ESTADO_AVISO[estado]}</Badge>;
 }
 
-function vistaPrevia(entrada: EntradaAgendaResponse, base: BaseCalculoRecordatorioAgenda, cantidad: string, unidad: UnidadAnticipacionAgenda) {
-  try {
-    const fecha = calcularFechaAviso(entrada, requestDesdeRecordatorioForm(base, cantidad, unidad, entrada.fechaVencimiento !== null));
-    return fecha ? `Aparecerá el ${fechaHoraAviso(fecha)}.` : undefined;
-  } catch { return undefined; }
-}
-
 export default function AgendaRecordatorios({ entrada, disabled, nombresUsuarios, onPending }: { entrada: EntradaAgendaResponse; disabled: boolean; nombresUsuarios?: OpcionAgendaResponse[]; onPending: (value: boolean) => void }) {
   const [estado, setEstado] = useState<EstadoRecordatorioAgenda | "">("");
   const [page, setPage] = useState(1);
-  const [base, setBase] = useState<BaseCalculoRecordatorioAgenda>("Inicio");
-  const [cantidad, setCantidad] = useState("30");
-  const [unidad, setUnidad] = useState<UnidadAnticipacionAgenda>("Minutos");
+  const [borrador, setBorrador] = useState(BORRADOR_AVISO);
   const [mensaje, setMensaje] = useState<string>();
   const [error, setError] = useState<string>();
   const [atendiendoId, setAtendiendoId] = useState<number>();
   const [accion, setAccion] = useState<AccionRecordatorioAgenda>();
   const lock = useRef(false);
   const consulta = useRecordatoriosAgenda({ entradaAgendaId: entrada.entradaAgendaId, estado: estado || undefined, page, pageSize: 5 }, 60_000);
+  const opciones = useOpcionesAgenda();
   const crear = useCrearRecordatorioAgenda();
   const atender = useAtenderRecordatorioAgenda();
   const ocupado = crear.isPending || atender.isPending;
   const bloqueado = disabled || ocupado || accion !== undefined;
-  const maxCantidad = MAX_MINUTOS_RECORDATORIO / FACTORES_ANTICIPACION[unidad];
   const cerrada = entradaCerrada(entrada.estado);
-  const previa = vistaPrevia(entrada, base, cantidad, unidad);
+  // En un vencimiento el inicio suele ser el día en que se cargó: lo que importa es la fecha límite.
+  const clase = claseDesdeEntrada(entrada, opciones.data?.tiposEntrada.find(item => item.id === entrada.tipoEntradaAgendaId)?.clasePredeterminada);
+  const basePredeterminada = clase === "vencimiento" || !entrada.fechaInicio ? "Vencimiento" : "Inicio";
 
   // Sólo registra que el aviso se vio: la entrada conserva su estado (PATCH /atender no la toca).
   async function marcarVisto(id: number) {
@@ -88,25 +83,19 @@ export default function AgendaRecordatorios({ entrada, disabled, nombresUsuarios
     {!entrada.fechaInicio && !entrada.fechaVencimiento ? <p className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">Esta entrada no tiene fecha, así que no puede tener avisos nuevos. Cuando le asignes una desde Editar, se crean los automáticos que tenga su categoría y vas a poder agregar otros.</p> : <form className="space-y-3 rounded-md border p-3" onSubmit={async e => {
       e.preventDefault(); if (bloqueado || lock.current) return; setError(undefined); setMensaje(undefined);
       try {
-        const request = requestDesdeRecordatorioForm(base, cantidad, unidad, entrada.fechaVencimiento !== null);
+        const request = requestDesdeBorrador(borrador, basePredeterminada, entrada.fechaVencimiento !== null);
         lock.current = true; onPending(true);
         await crear.mutateAsync({ id: entrada.entradaAgendaId, request });
-        setPage(1); setEstado(""); setMensaje("Aviso agregado.");
+        setBorrador(BORRADOR_AVISO); setPage(1); setEstado(""); setMensaje("Aviso agregado.");
       } catch (err) { setError(err instanceof Error ? err.message : "No pudimos agregar el aviso."); }
       finally { lock.current = false; onPending(false); }
     }}>
       <h4 className="text-sm font-medium">Agregar aviso</h4>
-      <fieldset disabled={bloqueado || !entrada.activo} className="grid min-w-0 gap-3 @lg:grid-cols-3">
-        <div className="space-y-2"><Label htmlFor="agenda-recordatorio-base">Antes de</Label><select id="agenda-recordatorio-base" className={SELECT_CLASS} value={base} onChange={e => { setBase(e.target.value as BaseCalculoRecordatorioAgenda); setError(undefined); }}><option value="Inicio">{BASE_AVISO.Inicio}</option><option value="Vencimiento" disabled={!entrada.fechaVencimiento}>{BASE_AVISO.Vencimiento}</option></select></div>
-        <div className="space-y-2"><Label htmlFor="agenda-recordatorio-cantidad">Anticipación</Label><Input id="agenda-recordatorio-cantidad" type="number" min={0} max={maxCantidad} step={1} required value={cantidad} onChange={e => { setCantidad(e.target.value); setError(undefined); }} /></div>
-        <div className="space-y-2"><Label htmlFor="agenda-recordatorio-unidad">Unidad</Label><select id="agenda-recordatorio-unidad" className={SELECT_CLASS} value={unidad} onChange={e => { setUnidad(e.target.value as UnidadAnticipacionAgenda); setError(undefined); }}><option value="Minutos">Minutos</option><option value="Horas">Horas</option><option value="Dias">Días</option></select></div>
-      </fieldset>
-      {previa ? <p className="text-sm" role="status">{previa}</p> : null}
-      <p className="text-xs text-muted-foreground">Con 0 avisa en el momento. Si la fecha no tiene hora, el aviso se calcula desde las 9:00. Hasta 365 días antes.</p>
+      <fieldset disabled={bloqueado || !entrada.activo} className="min-w-0"><CuandoAviso id="agenda-aviso" borrador={borrador} basePredeterminada={basePredeterminada} fechas={entrada} onChange={next => { setBorrador(next); setError(undefined); setMensaje(undefined); }} /></fieldset>
       <Button type="submit" disabled={bloqueado || !entrada.activo}>{crear.isPending ? "Guardando…" : "Agregar aviso"}</Button>
     </form>}
     <p className="text-xs text-muted-foreground">Si cambiás las fechas de la entrada, los avisos no se mueven solos: usá Reprogramar. Los vistos quedan como historial.</p>
-    {accion ? <RecordatorioAgendaAccionDialog key={`${accion.modo}-${accion.recordatorio.recordatorioAgendaId}`} accion={accion} entrada={entrada} onClose={() => { setAccion(undefined); onPending(false); }} onSaved={() => { setAccion(undefined); setPage(1); setEstado(""); setMensaje(accion.modo === "quitar" ? "Aviso quitado." : "Aviso reprogramado."); onPending(false); }} /> : null}
+    {accion ? <RecordatorioAgendaAccionDialog basePredeterminada={basePredeterminada} key={`${accion.modo}-${accion.recordatorio.recordatorioAgendaId}`} accion={accion} entrada={entrada} onClose={() => { setAccion(undefined); onPending(false); }} onSaved={() => { setAccion(undefined); setPage(1); setEstado(""); setMensaje(accion.modo === "quitar" ? "Aviso quitado." : "Aviso reprogramado."); onPending(false); }} /> : null}
     {mensaje ? <p role="status" className="text-sm">{mensaje}</p> : null}{error ? <p role="alert" className="whitespace-pre-wrap text-sm text-destructive">{error}</p> : null}
   </section>;
 }
