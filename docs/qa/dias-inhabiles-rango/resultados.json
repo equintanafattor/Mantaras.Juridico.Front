@@ -1,0 +1,647 @@
+[
+  {
+    "nombre": "1440: abre en «Un día»",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: período: muestra Desde y Hasta y conserva la descripción",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: explica que las dos fechas están incluidas",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: explica que lo existente se conserva y lo inactivo no se reactiva",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: aclara que no reemplaza la importación nacional",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: fechas invertidas: lo avisa antes de guardar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: fechas invertidas: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: fechas invertidas otra vez: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: período demasiado largo: lo avisa antes de guardar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: con datos inválidos no envía nada",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: al cerrar con datos, pide confirmar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cobertura antes: el año no está importado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: mes completo: muestra 31 días antes de guardar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: formulario sin desplazamiento horizontal",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: «Guardar período» a la vista sin desplazarse",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: guardando: botón, cancelar y campos bloqueados",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: guardando: Escape no cierra",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: tres clics: un solo envío",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: envía el contrato acordado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: mes completo: 29 agregados, 1 activo y 1 inactivo omitidos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: mes completo: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: mes completo: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: explica qué fecha inactiva no se reactivó",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: resultado sin desplazamiento horizontal",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: resultado aclara que no importa feriados",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: base: 31 registros, uno por fecha, con las dos puntas",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: base: los 29 nuevos son activos y manuales",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: base: los dos existentes quedaron idénticos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: panel: resumen con lo agregado y lo omitido",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: listado actualizado sin recargar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cobertura: el año sigue sin importar y la advertencia continúa",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cobertura: cuenta las fechas manuales nuevas",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: todo cargado: 0 agregados, sin error",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: repetición: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: repetición: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: repetición: la base no cambió",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cruce de año: muestra 22 días",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cruce de año: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cruce de año: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cruce de año: todos los días en los dos años",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cruce de año: nombra los dos años",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cruce de año: avisa que el listado muestra un solo año",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cruce de año: el otro año muestra sus días y su advertencia",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: calendario antes: sólo los feriados activos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: mes con importados: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: mes con importados: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: importado inactivo: se informa con su origen y no se reactiva",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: importados: quedaron idénticos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: cobertura: 2026 sigue importado y suma los manuales",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: calendario actualizado sin recargar: todo el mes menos la fecha inactiva",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: la comprobación del calendario entró en los 30 s de caché",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: 400 real: muestra el mensaje de la API y conserva lo cargado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: 400 real: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: respuesta perdida: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: respuesta perdida: la API había guardado los 3 días",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: respuesta perdida: el botón vuelve a habilitarse",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: respuesta perdida: el reintento no duplica",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: editar: un solo día, sin opción de período",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: editar: cambia ese día y ningún otro",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: desactivar: afecta sólo ese día",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: un día: una fecha repetida sigue dando su error",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: un día: se guarda como antes",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: sin errores de JavaScript",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "1440: sólo los 4xx provocados",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: abre en «Un día»",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: período: muestra Desde y Hasta y conserva la descripción",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: explica que las dos fechas están incluidas",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: explica que lo existente se conserva y lo inactivo no se reactiva",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: aclara que no reemplaza la importación nacional",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: fechas invertidas: lo avisa antes de guardar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: fechas invertidas: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: fechas invertidas otra vez: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: período demasiado largo: lo avisa antes de guardar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: con datos inválidos no envía nada",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: al cerrar con datos, pide confirmar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cobertura antes: el año no está importado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: mes completo: muestra 31 días antes de guardar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: formulario sin desplazamiento horizontal",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: «Guardar período» a la vista sin desplazarse",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: opciones y botones táctiles de 40 px o más",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: guardando: botón, cancelar y campos bloqueados",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: guardando: Escape no cierra",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: tres clics: un solo envío",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: envía el contrato acordado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: mes completo: 29 agregados, 1 activo y 1 inactivo omitidos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: mes completo: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: mes completo: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: explica qué fecha inactiva no se reactivó",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: resultado sin desplazamiento horizontal",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: resultado aclara que no importa feriados",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: base: 31 registros, uno por fecha, con las dos puntas",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: base: los 29 nuevos son activos y manuales",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: base: los dos existentes quedaron idénticos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: panel: resumen con lo agregado y lo omitido",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: listado actualizado sin recargar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cobertura: el año sigue sin importar y la advertencia continúa",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cobertura: cuenta las fechas manuales nuevas",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: todo cargado: 0 agregados, sin error",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: repetición: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: repetición: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: repetición: la base no cambió",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cruce de año: muestra 22 días",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cruce de año: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cruce de año: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cruce de año: todos los días en los dos años",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cruce de año: nombra los dos años",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cruce de año: avisa que el listado muestra un solo año",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cruce de año: el otro año muestra sus días y su advertencia",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: calendario antes: sólo los feriados activos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: mes con importados: la pantalla muestra las cantidades del backend",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: mes con importados: agregados + omitidos = total",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: importado inactivo: se informa con su origen y no se reactiva",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: importados: quedaron idénticos",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: cobertura: 2026 sigue importado y suma los manuales",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: calendario actualizado sin recargar: todo el mes menos la fecha inactiva",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: la comprobación del calendario entró en los 30 s de caché",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: 400 real: muestra el mensaje de la API y conserva lo cargado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: 400 real: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: respuesta perdida: el error queda a la vista, por encima del pie",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: respuesta perdida: la API había guardado los 3 días",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: respuesta perdida: el botón vuelve a habilitarse",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: respuesta perdida: el reintento no duplica",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: editar: un solo día, sin opción de período",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: editar: cambia ese día y ningún otro",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: desactivar: afecta sólo ese día",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: un día: una fecha repetida sigue dando su error",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: un día: se guarda como antes",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: sin errores de JavaScript",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "nombre": "390: sólo los 4xx provocados",
+    "ok": true,
+    "detalle": ""
+  }
+]

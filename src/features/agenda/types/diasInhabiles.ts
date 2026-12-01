@@ -14,6 +14,20 @@ export type DiaInhabilResponse = {
   modificadoManualmente?: boolean;
 };
 export type GuardarDiaInhabilRequest = { fecha: string; descripcion: string };
+
+// Carga por período: una fila por día, con las dos puntas incluidas. El backend decide qué
+// agrega y qué omite; lo que ya existía no cambia, aunque esté inactivo.
+export type GuardarPeriodoInhabilRequest = { fechaDesde: string; fechaHasta: string; descripcion: string };
+export type DiaInhabilOmitido = { diaInhabilId: number; fecha: string; descripcion: string; activo: boolean; origen: OrigenDiaInhabil; motivo: "YaExiste" | "Inactivo" };
+export type ResultadoPeriodoInhabil = {
+  fechaDesde: string;
+  fechaHasta: string;
+  totalDias: number;
+  agregados: number;
+  omitidosActivos: number;
+  omitidosInactivos: number;
+  omitidos: DiaInhabilOmitido[];
+};
 export type BuscarDiasInhabilesRequest = { anio?: number; soloActivos?: boolean; page?: number; pageSize?: number };
 
 // Importación de feriados nacionales. El backend descarga e interpreta la fuente oficial

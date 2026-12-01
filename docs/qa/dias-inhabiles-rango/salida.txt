@@ -1,0 +1,159 @@
+
+== 1440: formulario
+OK   1440: abre en «Un día»
+OK   1440: período: muestra Desde y Hasta y conserva la descripción
+OK   1440: explica que las dos fechas están incluidas
+OK   1440: explica que lo existente se conserva y lo inactivo no se reactiva
+OK   1440: aclara que no reemplaza la importación nacional
+OK   1440: fechas invertidas: lo avisa antes de guardar
+OK   1440: fechas invertidas: el error queda a la vista, por encima del pie
+OK   1440: fechas invertidas otra vez: el error queda a la vista, por encima del pie
+OK   1440: período demasiado largo: lo avisa antes de guardar
+OK   1440: con datos inválidos no envía nada
+OK   1440: al cerrar con datos, pide confirmar
+
+== 1440: mes completo con fechas ya cargadas
+OK   1440: cobertura antes: el año no está importado
+OK   1440: mes completo: muestra 31 días antes de guardar
+OK   1440: formulario sin desplazamiento horizontal
+OK   1440: «Guardar período» a la vista sin desplazarse
+OK   1440: guardando: botón, cancelar y campos bloqueados
+OK   1440: guardando: Escape no cierra
+OK   1440: tres clics: un solo envío
+OK   1440: envía el contrato acordado
+OK   1440: mes completo: 29 agregados, 1 activo y 1 inactivo omitidos
+OK   1440: mes completo: la pantalla muestra las cantidades del backend
+OK   1440: mes completo: agregados + omitidos = total
+OK   1440: explica qué fecha inactiva no se reactivó
+OK   1440: resultado sin desplazamiento horizontal
+OK   1440: resultado aclara que no importa feriados
+OK   1440: base: 31 registros, uno por fecha, con las dos puntas
+OK   1440: base: los 29 nuevos son activos y manuales
+OK   1440: base: los dos existentes quedaron idénticos
+OK   1440: panel: resumen con lo agregado y lo omitido
+OK   1440: listado actualizado sin recargar
+OK   1440: cobertura: el año sigue sin importar y la advertencia continúa
+OK   1440: cobertura: cuenta las fechas manuales nuevas
+
+== 1440: repetición
+OK   1440: todo cargado: 0 agregados, sin error
+OK   1440: repetición: la pantalla muestra las cantidades del backend
+OK   1440: repetición: agregados + omitidos = total
+OK   1440: repetición: la base no cambió
+
+== 1440: cruce de año
+OK   1440: cruce de año: muestra 22 días
+OK   1440: cruce de año: la pantalla muestra las cantidades del backend
+OK   1440: cruce de año: agregados + omitidos = total
+OK   1440: cruce de año: todos los días en los dos años
+OK   1440: cruce de año: nombra los dos años
+OK   1440: cruce de año: avisa que el listado muestra un solo año
+OK   1440: cruce de año: el otro año muestra sus días y su advertencia
+
+== 1440: feriados importados y calendario
+OK   1440: calendario antes: sólo los feriados activos
+OK   1440: mes con importados: la pantalla muestra las cantidades del backend
+OK   1440: mes con importados: agregados + omitidos = total
+OK   1440: importado inactivo: se informa con su origen y no se reactiva
+OK   1440: importados: quedaron idénticos
+OK   1440: cobertura: 2026 sigue importado y suma los manuales
+OK   1440: calendario actualizado sin recargar: todo el mes menos la fecha inactiva
+OK   1440: la comprobación del calendario entró en los 30 s de caché
+
+== 1440: respuesta perdida y error real de la API
+OK   1440: 400 real: muestra el mensaje de la API y conserva lo cargado
+OK   1440: 400 real: el error queda a la vista, por encima del pie
+OK   1440: respuesta perdida: el error queda a la vista, por encima del pie
+OK   1440: respuesta perdida: la API había guardado los 3 días
+OK   1440: respuesta perdida: el botón vuelve a habilitarse
+OK   1440: respuesta perdida: el reintento no duplica
+
+== 1440: edición individual
+OK   1440: editar: un solo día, sin opción de período
+OK   1440: editar: cambia ese día y ningún otro
+OK   1440: desactivar: afecta sólo ese día
+OK   1440: un día: una fecha repetida sigue dando su error
+OK   1440: un día: se guarda como antes
+OK   1440: sin errores de JavaScript
+OK   1440: sólo los 4xx provocados
+
+== 390: formulario
+OK   390: abre en «Un día»
+OK   390: período: muestra Desde y Hasta y conserva la descripción
+OK   390: explica que las dos fechas están incluidas
+OK   390: explica que lo existente se conserva y lo inactivo no se reactiva
+OK   390: aclara que no reemplaza la importación nacional
+OK   390: fechas invertidas: lo avisa antes de guardar
+OK   390: fechas invertidas: el error queda a la vista, por encima del pie
+OK   390: fechas invertidas otra vez: el error queda a la vista, por encima del pie
+OK   390: período demasiado largo: lo avisa antes de guardar
+OK   390: con datos inválidos no envía nada
+OK   390: al cerrar con datos, pide confirmar
+
+== 390: mes completo con fechas ya cargadas
+OK   390: cobertura antes: el año no está importado
+OK   390: mes completo: muestra 31 días antes de guardar
+OK   390: formulario sin desplazamiento horizontal
+OK   390: «Guardar período» a la vista sin desplazarse
+OK   390: opciones y botones táctiles de 40 px o más
+OK   390: guardando: botón, cancelar y campos bloqueados
+OK   390: guardando: Escape no cierra
+OK   390: tres clics: un solo envío
+OK   390: envía el contrato acordado
+OK   390: mes completo: 29 agregados, 1 activo y 1 inactivo omitidos
+OK   390: mes completo: la pantalla muestra las cantidades del backend
+OK   390: mes completo: agregados + omitidos = total
+OK   390: explica qué fecha inactiva no se reactivó
+OK   390: resultado sin desplazamiento horizontal
+OK   390: resultado aclara que no importa feriados
+OK   390: base: 31 registros, uno por fecha, con las dos puntas
+OK   390: base: los 29 nuevos son activos y manuales
+OK   390: base: los dos existentes quedaron idénticos
+OK   390: panel: resumen con lo agregado y lo omitido
+OK   390: listado actualizado sin recargar
+OK   390: cobertura: el año sigue sin importar y la advertencia continúa
+OK   390: cobertura: cuenta las fechas manuales nuevas
+
+== 390: repetición
+OK   390: todo cargado: 0 agregados, sin error
+OK   390: repetición: la pantalla muestra las cantidades del backend
+OK   390: repetición: agregados + omitidos = total
+OK   390: repetición: la base no cambió
+
+== 390: cruce de año
+OK   390: cruce de año: muestra 22 días
+OK   390: cruce de año: la pantalla muestra las cantidades del backend
+OK   390: cruce de año: agregados + omitidos = total
+OK   390: cruce de año: todos los días en los dos años
+OK   390: cruce de año: nombra los dos años
+OK   390: cruce de año: avisa que el listado muestra un solo año
+OK   390: cruce de año: el otro año muestra sus días y su advertencia
+
+== 390: feriados importados y calendario
+OK   390: calendario antes: sólo los feriados activos
+OK   390: mes con importados: la pantalla muestra las cantidades del backend
+OK   390: mes con importados: agregados + omitidos = total
+OK   390: importado inactivo: se informa con su origen y no se reactiva
+OK   390: importados: quedaron idénticos
+OK   390: cobertura: 2026 sigue importado y suma los manuales
+OK   390: calendario actualizado sin recargar: todo el mes menos la fecha inactiva
+OK   390: la comprobación del calendario entró en los 30 s de caché
+
+== 390: respuesta perdida y error real de la API
+OK   390: 400 real: muestra el mensaje de la API y conserva lo cargado
+OK   390: 400 real: el error queda a la vista, por encima del pie
+OK   390: respuesta perdida: el error queda a la vista, por encima del pie
+OK   390: respuesta perdida: la API había guardado los 3 días
+OK   390: respuesta perdida: el botón vuelve a habilitarse
+OK   390: respuesta perdida: el reintento no duplica
+
+== 390: edición individual
+OK   390: editar: un solo día, sin opción de período
+OK   390: editar: cambia ese día y ningún otro
+OK   390: desactivar: afecta sólo ese día
+OK   390: un día: una fecha repetida sigue dando su error
+OK   390: un día: se guarda como antes
+OK   390: sin errores de JavaScript
+OK   390: sólo los 4xx provocados
+
+129 de 129 OK

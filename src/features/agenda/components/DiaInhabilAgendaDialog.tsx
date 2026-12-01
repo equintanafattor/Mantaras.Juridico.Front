@@ -11,10 +11,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { obtenerDiaInhabil } from "../api/diasInhabilesAgendaApi";
 import { diasInhabilesAgendaKeys, useGuardarDiaInhabil, useCambiarActivoDiaInhabil } from "../hooks/useDiasInhabilesAgenda";
 import { requestDiaInhabil, diaInhabilInicial, type DiaInhabilForm } from "../lib/diasInhabilesAgenda";
-import type { DiaInhabilResponse } from "../types/diasInhabiles";
+import type { DiaInhabilResponse, ResultadoPeriodoInhabil } from "../types/diasInhabiles";
 import AgendaConfiguracionDialog, { useEventosConfiguracionAgenda } from "./AgendaConfiguracionDialog";
+import AltaDiaInhabil, { ResultadoPeriodoInhabilVista } from "./AltaDiaInhabil";
 
-function Formulario({ dia, onSaved }: { dia?: DiaInhabilResponse; onSaved: () => void }) {
+function Formulario({ dia, onSaved }: { dia: DiaInhabilResponse; onSaved: () => void }) {
   const { onClose, onDirty, onPending } = useEventosConfiguracionAgenda();
   const [inicial] = useState(() => diaInhabilInicial(dia));
   const [form, setForm] = useState(inicial), [error, setError] = useState<string>();
@@ -28,7 +29,7 @@ function Formulario({ dia, onSaved }: { dia?: DiaInhabilResponse; onSaved: () =>
     try {
       const request = requestDiaInhabil(form);
       lock.current = true; onPending(true);
-      await guardar.mutateAsync({ id: dia?.diaInhabilId, request });
+      await guardar.mutateAsync({ id: dia.diaInhabilId, request });
       onDirty(false); onSaved();
     } catch (err) { setError(err instanceof Error ? err.message : "No pudimos guardar el día inhábil."); }
     finally { lock.current = false; onPending(false); }
@@ -48,8 +49,12 @@ function Edicion({ id, onSaved }: { id: number; onSaved: () => void }) {
   if (!consulta.data) return <div role="alert"><p>{consulta.error?.message}</p><Button variant="outline" onClick={() => void consulta.refetch()}>Reintentar</Button></div>;
   return <Formulario dia={consulta.data} onSaved={onSaved} />;
 }
-export default function DiaInhabilDialog({ id, onClose, onSaved }: { id?: number; onClose: () => void; onSaved: () => void }) {
-  return <AgendaConfiguracionDialog titulo={id ? "Editar día inhábil" : "Nuevo día inhábil"} descripcion="Indicá la fecha y el motivo. Ambos campos son obligatorios." onClose={onClose}>{id ? <Edicion id={id} onSaved={onSaved} /> : <Formulario onSaved={onSaved} />}</AgendaConfiguracionDialog>;
+export default function DiaInhabilDialog({ id, onClose, onSaved, onPeriodoGuardado }: { id?: number; onClose: () => void; onSaved: () => void; onPeriodoGuardado: (resultado: ResultadoPeriodoInhabil) => void }) {
+  const [resultado, setResultado] = useState<ResultadoPeriodoInhabil>();
+  if (id) return <AgendaConfiguracionDialog titulo="Editar día inhábil" descripcion="Indicá la fecha y el motivo. Ambos campos son obligatorios." onClose={onClose}><Edicion id={id} onSaved={onSaved} /></AgendaConfiguracionDialog>;
+  return <AgendaConfiguracionDialog titulo={resultado ? "Resultado de la carga" : "Nuevo día inhábil"} descripcion={resultado ? "Esto es lo que se guardó." : "Cargá una fecha o un período, como una feria judicial. Todos los campos son obligatorios."} onClose={onClose}>
+    {resultado ? <ResultadoPeriodoInhabilVista resultado={resultado} /> : <AltaDiaInhabil onSaved={onSaved} onPeriodoGuardado={r => { setResultado(r); onPeriodoGuardado(r); }} />}
+  </AgendaConfiguracionDialog>;
 }
 function ConfirmacionEstado({ dia, onSaved }: { dia: DiaInhabilResponse; onSaved: () => void }) {
   const { onClose, onPending } = useEventosConfiguracionAgenda();
