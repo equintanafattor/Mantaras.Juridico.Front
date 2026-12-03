@@ -73,7 +73,7 @@ export default function AgendaFiltros({ value, onApply, campos }: { value: Filtr
             <div className="space-y-1"><Label htmlFor="agenda-hasta">Hasta</Label><Input id="agenda-hasta" type="date" min="0001-01-01" max="9999-12-31" value={draft.hasta} onChange={(e) => cambiar("hasta", e.target.value)} aria-describedby="agenda-fechas-ayuda" /></div>
           </> : null}
         </div>
-        {campos.fechas ? <p id="agenda-fechas-ayuda" className="text-xs text-muted-foreground">Sin fechas se muestra el mes elegido.</p> : null}
+        {campos.fechas ? <p id="agenda-fechas-ayuda" className="text-xs text-muted-foreground">Sin fechas se muestran todas, también las que no tienen fecha. Con fechas, solo las de ese rango.</p> : null}
         <div className="grid gap-3 @3xl:grid-cols-3">
           <AgendaRelacionFiltro key={`cliente-${revision}`} tipo="cliente" label="Cliente" value={draft.cliente} onChange={(item) => cambiar("cliente", item)} />
           <AgendaRelacionFiltro key={`caso-${revision}`} tipo="caso" label="Expediente administrativo" value={draft.caso} onChange={(item) => cambiar("caso", item)} />

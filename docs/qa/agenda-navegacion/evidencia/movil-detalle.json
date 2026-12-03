@@ -1,0 +1,97 @@
+{
+ "controles del mes debajo del encabezado y los filtros, justo encima del calendario": {
+  "h1": 92,
+  "filtros": 214,
+  "nav": 436,
+  "calendario": 488
+ },
+ "«Hoy» siempre visible, separado de las flechas y deshabilitado en el mes actual": {
+  "cajas": {
+   "anterior": {
+    "x": 16,
+    "y": 436,
+    "w": 40,
+    "h": 40
+   },
+   "selector": {
+    "x": 60,
+    "y": 436,
+    "w": 160,
+    "h": 40
+   },
+   "siguiente": {
+    "x": 224,
+    "y": 436,
+    "w": 40,
+    "h": 40
+   },
+   "hoy": {
+    "x": 310,
+    "y": 436,
+    "w": 64,
+    "h": 40
+   }
+  },
+  "separacionPx": 46
+ },
+ "avanzar 14 meses (cambia de año) sin que se muevan los controles, ni durante la carga": {
+  "recorrido": [
+   "2027-01",
+   "2027-02",
+   "2027-03",
+   "2027-04",
+   "2027-05",
+   "2027-06",
+   "2027-07",
+   "2027-08",
+   "2027-09",
+   "2027-10",
+   "2027-11",
+   "2027-12",
+   "2028-01",
+   "2028-02"
+  ]
+ },
+ "sin desborde horizontal en Calendario": {
+  "scroll": 390,
+  "client": 390
+ },
+ "Todas pide toda la Agenda: sin rango del mes, con orden de referencia y paginación del backend": {
+  "pedido": {
+   "orden": "Referencia",
+   "page": "1",
+   "pageSize": "20",
+   "soloActivos": "true",
+   "incluirVencimientos": "true"
+  }
+ },
+ "página 1: años distintos (2024, 2025, 2026) y entradas cerradas": {
+  "primeras": [
+   "Completada",
+   "Cancelada",
+   "Completada"
+  ]
+ },
+ "sin desborde horizontal en Todas": {
+  "scroll": 390,
+  "client": 390
+ },
+ "página 2: 2027, 2028 y las entradas sin fecha al final": {
+  "pagina2": [
+   "dom 13 dic QA 2026 diciembre tarea 12 dom 13 dic · Audiencia",
+   "mar 19 ene 2027 QA 2027 enero audiencia de conciliación mar ",
+   "mié 10 mar 2027 QA 2027 marzo vencimiento de prueba mié 10 m",
+   "mar 15 feb 2028 QA 2028 febrero renovar poder mar 15 feb 202",
+   "QA sin fecha pedir documentación Sin fecha · Audiencia o tur",
+   "Completada QA sin fecha archivar copias Sin fecha · Audienci"
+  ]
+ },
+ "buscar desde la página 2 vuelve a la página 1 y encuentra entradas de varios años": {
+  "titulos": [
+   "Completada",
+   "Atrasada: era para el mar 3 jun 2025",
+   "Atrasada: era para el mar 21 jul",
+   "mar 19 ene 2027"
+  ]
+ }
+}

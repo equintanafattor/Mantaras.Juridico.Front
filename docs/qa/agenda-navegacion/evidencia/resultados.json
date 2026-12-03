@@ -1,0 +1,154 @@
+[
+ {
+  "nombre": "Escritorio · controles del mes debajo del encabezado y los filtros, justo encima del calendario",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · «Hoy» siempre visible, separado de las flechas y deshabilitado en el mes actual",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · avanzar 14 meses (cambia de año) sin que se muevan los controles, ni durante la carga",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · volver al mes actual con «Hoy»",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · retroceder y elegir mes con el selector sin mover los controles",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · el calendario de febrero de 2028 muestra su entrada",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · sin desborde horizontal en Calendario",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · Todas oculta los controles del mes",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · Todas pide toda la Agenda: sin rango del mes, con orden de referencia y paginación del backend",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · página 1: años distintos (2024, 2025, 2026) y entradas cerradas",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · sin desborde horizontal en Todas",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · página 2: 2027, 2028 y las entradas sin fecha al final",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · buscar desde la página 2 vuelve a la página 1 y encuentra entradas de varios años",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · filtro de estado Completada (incluye una sin fecha)",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · rango de fechas elegido por el usuario: excluye las sin fecha y titula el rango",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · limpiar filtros vuelve a mostrar todo",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · volver a Calendario conserva el mes elegido (enero de 2027)",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · Pendientes sin controles del mes",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · sin errores de página",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · controles del mes debajo del encabezado y los filtros, justo encima del calendario",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · «Hoy» siempre visible, separado de las flechas y deshabilitado en el mes actual",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · avanzar 14 meses (cambia de año) sin que se muevan los controles, ni durante la carga",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · volver al mes actual con «Hoy»",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · retroceder y elegir mes con el selector sin mover los controles",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · el calendario de febrero de 2028 muestra su entrada",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · sin desborde horizontal en Calendario",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · Todas oculta los controles del mes",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · Todas pide toda la Agenda: sin rango del mes, con orden de referencia y paginación del backend",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · página 1: años distintos (2024, 2025, 2026) y entradas cerradas",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · sin desborde horizontal en Todas",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · página 2: 2027, 2028 y las entradas sin fecha al final",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · buscar desde la página 2 vuelve a la página 1 y encuentra entradas de varios años",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · filtro de estado Completada (incluye una sin fecha)",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · rango de fechas elegido por el usuario: excluye las sin fecha y titula el rango",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · limpiar filtros vuelve a mostrar todo",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · volver a Calendario conserva el mes elegido (enero de 2027)",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · Pendientes sin controles del mes",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · sin errores de página",
+  "ok": true
+ }
+]

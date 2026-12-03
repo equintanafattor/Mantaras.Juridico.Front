@@ -1,0 +1,39 @@
+OK Escritorio · controles del mes debajo del encabezado y los filtros, justo encima del calendario
+OK Escritorio · «Hoy» siempre visible, separado de las flechas y deshabilitado en el mes actual
+OK Escritorio · avanzar 14 meses (cambia de año) sin que se muevan los controles, ni durante la carga
+OK Escritorio · volver al mes actual con «Hoy»
+OK Escritorio · retroceder y elegir mes con el selector sin mover los controles
+OK Escritorio · el calendario de febrero de 2028 muestra su entrada
+OK Escritorio · sin desborde horizontal en Calendario
+OK Escritorio · Todas oculta los controles del mes
+OK Escritorio · Todas pide toda la Agenda: sin rango del mes, con orden de referencia y paginación del backend
+OK Escritorio · página 1: años distintos (2024, 2025, 2026) y entradas cerradas
+OK Escritorio · sin desborde horizontal en Todas
+OK Escritorio · página 2: 2027, 2028 y las entradas sin fecha al final
+OK Escritorio · buscar desde la página 2 vuelve a la página 1 y encuentra entradas de varios años
+OK Escritorio · filtro de estado Completada (incluye una sin fecha)
+OK Escritorio · rango de fechas elegido por el usuario: excluye las sin fecha y titula el rango
+OK Escritorio · limpiar filtros vuelve a mostrar todo
+OK Escritorio · volver a Calendario conserva el mes elegido (enero de 2027)
+OK Escritorio · Pendientes sin controles del mes
+OK Escritorio · sin errores de página
+OK Celular · controles del mes debajo del encabezado y los filtros, justo encima del calendario
+OK Celular · «Hoy» siempre visible, separado de las flechas y deshabilitado en el mes actual
+OK Celular · avanzar 14 meses (cambia de año) sin que se muevan los controles, ni durante la carga
+OK Celular · volver al mes actual con «Hoy»
+OK Celular · retroceder y elegir mes con el selector sin mover los controles
+OK Celular · el calendario de febrero de 2028 muestra su entrada
+OK Celular · sin desborde horizontal en Calendario
+OK Celular · Todas oculta los controles del mes
+OK Celular · Todas pide toda la Agenda: sin rango del mes, con orden de referencia y paginación del backend
+OK Celular · página 1: años distintos (2024, 2025, 2026) y entradas cerradas
+OK Celular · sin desborde horizontal en Todas
+OK Celular · página 2: 2027, 2028 y las entradas sin fecha al final
+OK Celular · buscar desde la página 2 vuelve a la página 1 y encuentra entradas de varios años
+OK Celular · filtro de estado Completada (incluye una sin fecha)
+OK Celular · rango de fechas elegido por el usuario: excluye las sin fecha y titula el rango
+OK Celular · limpiar filtros vuelve a mostrar todo
+OK Celular · volver a Calendario conserva el mes elegido (enero de 2027)
+OK Celular · Pendientes sin controles del mes
+OK Celular · sin errores de página
+38 verificaciones correctas

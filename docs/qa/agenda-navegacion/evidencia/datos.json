@@ -1,0 +1,161 @@
+{
+ "tipoId": 3,
+ "creadas": [
+  {
+   "id": 1,
+   "titulo": "QA 2024 audiencia preliminar",
+   "fechaInicio": "2024-03-12",
+   "estado": "Completada"
+  },
+  {
+   "id": 2,
+   "titulo": "QA 2024 presentar alegato",
+   "fechaInicio": "2024-11-05",
+   "estado": "Cancelada"
+  },
+  {
+   "id": 3,
+   "titulo": "QA 2025 reunión con cliente",
+   "fechaInicio": "2025-02-18",
+   "estado": "Completada"
+  },
+  {
+   "id": 4,
+   "titulo": "QA 2025 audiencia de vista de causa",
+   "fechaInicio": "2025-06-03",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 5,
+   "titulo": "QA 2025 control de pericia",
+   "fechaInicio": "2025-09-22",
+   "estado": "Cancelada"
+  },
+  {
+   "id": 6,
+   "titulo": "QA 2026 enero llamar al perito",
+   "fechaInicio": "2026-01-14",
+   "estado": "Completada"
+  },
+  {
+   "id": 7,
+   "titulo": "QA 2026 abril contestar traslado",
+   "fechaInicio": "2026-04-08",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 8,
+   "titulo": "QA 2026 julio audiencia testimonial",
+   "fechaInicio": "2026-07-21",
+   "estado": "EnCurso"
+  },
+  {
+   "id": 9,
+   "titulo": "QA 2026 octubre revisar liquidación",
+   "fechaInicio": "2026-10-30",
+   "estado": "Pospuesta"
+  },
+  {
+   "id": 10,
+   "titulo": "QA 2026 diciembre tarea 01",
+   "fechaInicio": "2026-12-02",
+   "estado": "Completada"
+  },
+  {
+   "id": 11,
+   "titulo": "QA 2026 diciembre tarea 02",
+   "fechaInicio": "2026-12-03",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 12,
+   "titulo": "QA 2026 diciembre tarea 03",
+   "fechaInicio": "2026-12-04",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 13,
+   "titulo": "QA 2026 diciembre tarea 04",
+   "fechaInicio": "2026-12-05",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 14,
+   "titulo": "QA 2026 diciembre tarea 05",
+   "fechaInicio": "2026-12-06",
+   "estado": "Completada"
+  },
+  {
+   "id": 15,
+   "titulo": "QA 2026 diciembre tarea 06",
+   "fechaInicio": "2026-12-07",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 16,
+   "titulo": "QA 2026 diciembre tarea 07",
+   "fechaInicio": "2026-12-08",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 17,
+   "titulo": "QA 2026 diciembre tarea 08",
+   "fechaInicio": "2026-12-09",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 18,
+   "titulo": "QA 2026 diciembre tarea 09",
+   "fechaInicio": "2026-12-10",
+   "estado": "Completada"
+  },
+  {
+   "id": 19,
+   "titulo": "QA 2026 diciembre tarea 10",
+   "fechaInicio": "2026-12-11",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 20,
+   "titulo": "QA 2026 diciembre tarea 11",
+   "fechaInicio": "2026-12-12",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 21,
+   "titulo": "QA 2026 diciembre tarea 12",
+   "fechaInicio": "2026-12-13",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 22,
+   "titulo": "QA 2027 enero audiencia de conciliación",
+   "fechaInicio": "2027-01-19",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 23,
+   "titulo": "QA 2027 marzo vencimiento de prueba",
+   "fechaInicio": "2027-03-10",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 24,
+   "titulo": "QA 2028 febrero renovar poder",
+   "fechaInicio": "2028-02-15",
+   "estado": "Pendiente"
+  },
+  {
+   "id": 25,
+   "titulo": "QA sin fecha pedir documentación",
+   "fechaInicio": null,
+   "estado": "Pendiente"
+  },
+  {
+   "id": 26,
+   "titulo": "QA sin fecha archivar copias",
+   "fechaInicio": null,
+   "estado": "Completada"
+  }
+ ]
+}

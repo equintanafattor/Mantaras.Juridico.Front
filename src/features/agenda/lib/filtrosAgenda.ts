@@ -1,5 +1,4 @@
 import type { BuscarAgendaRequest, EstadoEntradaAgenda } from "../types/types";
-import { rangoMes } from "./periodoAgenda";
 import { rangoCalendario } from "./calendarioAgenda";
 
 export type SeleccionAgenda = { id: number; nombre: string };
@@ -28,11 +27,6 @@ export function parametrosFiltrosAgenda(filtros: FiltrosAgenda): BuscarAgendaReq
     casoId: filtros.caso?.id,
     expedienteId: filtros.expediente?.id,
   };
-}
-export function rangoListadoAgenda(mes: string, filtros: FiltrosAgenda) {
-  if (filtros.desde || filtros.hasta) return { desde: filtros.desde || undefined, hasta: filtros.hasta || undefined };
-  // Al ver un mes, lo que no tiene fecha va al final: si no, una tarea sin fecha ya completada no se vería en ninguna vista.
-  return { ...rangoMes(mes), incluirSinFecha: true };
 }
 export function rangoCalendarioFiltrado(mes: string, filtros: FiltrosAgenda) {
   const visible = rangoCalendario(mes);
