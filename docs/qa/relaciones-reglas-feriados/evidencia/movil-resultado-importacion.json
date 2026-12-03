@@ -1,0 +1,15 @@
+{
+ "anio": 2026,
+ "fuente": {
+  "codigo": "argentinadatos.com",
+  "nombre": "ArgentinaDatos (argentinadatos.com), con datos de La Nación",
+  "url": "https://api.argentinadatos.com/v1/feriados/2026"
+ },
+ "creados": 0,
+ "actualizados": 0,
+ "existentes": 16,
+ "conflictos": 1,
+ "revisionIncluidos": 0,
+ "sincronizadoEn": "2026-12-03T14:43:11.725078Z",
+ "yaAplicada": true
+}

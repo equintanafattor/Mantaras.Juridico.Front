@@ -14,6 +14,7 @@ import {
   CalendarDays,
   ChevronRight,
   FileText,
+  Link2,
   Loader2,
   Pencil,
   Plus,
@@ -27,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import NuevoExpedienteDialog from "@/features/expedientes/components/NuevoExpedienteDialog";
+import VincularJudicialDialog from "@/features/expedientes/components/VincularJudicialDialog";
 import HistorialObservaciones from "@/features/observaciones/components/HistorialObservaciones";
 
 import { useActualizarCaso } from "../hooks/useActualizarCaso";
@@ -267,6 +269,8 @@ export default function CasoDetalleScreen({ casoId }: CasoDetalleScreenProps) {
   const [modoEdicion, setModoEdicion] = useState(false);
   const [accionEstado, setAccionEstado] = useState<AccionEstado | null>(null);
   const [nuevoExpedienteOpen, setNuevoExpedienteOpen] = useState(false);
+  const [vincularOpen, setVincularOpen] = useState(false);
+  const [mensajeVinculo, setMensajeVinculo] = useState<string | null>(null);
 
   const casoQuery = useCaso(casoId);
   const actualizarMutation = useActualizarCaso();
@@ -447,6 +451,21 @@ export default function CasoDetalleScreen({ casoId }: CasoDetalleScreenProps) {
               </Button>
             )}
 
+            {caso.activo && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={operacionPendiente || accionEstado !== null}
+                onClick={() => {
+                  setMensajeVinculo(null);
+                  setVincularOpen(true);
+                }}
+              >
+                <Link2 />
+                Vincular judicial existente
+              </Button>
+            )}
+
             <Button
               type="button"
               variant="outline"
@@ -470,6 +489,15 @@ export default function CasoDetalleScreen({ casoId }: CasoDetalleScreenProps) {
           </div>
         )}
       </header>
+
+      {mensajeVinculo && (
+        <div
+          role="status"
+          className="rounded-lg border border-emerald-700/20 bg-emerald-600/5 p-4 text-sm text-emerald-800 dark:text-emerald-300"
+        >
+          {mensajeVinculo}
+        </div>
+      )}
 
       {!modoEdicion ? <AgendaContexto key={`caso-${caso.casoId}`} contexto={{ tipo: "caso", id: caso.casoId, nombre: caso.titulo }} activo={caso.activo} /> : null}
 
@@ -785,6 +813,22 @@ export default function CasoDetalleScreen({ casoId }: CasoDetalleScreenProps) {
         bloquearCaso
         onExpedienteCreado={() => {
           casoQuery.refetch();
+        }}
+      />
+
+      <VincularJudicialDialog
+        open={vincularOpen}
+        onOpenChange={setVincularOpen}
+        casoId={casoId}
+        tituloCaso={caso.titulo}
+        vinculadosIds={caso.expedientes.map((expediente) => expediente.expedienteId)}
+        onVinculado={(resultado, expediente) => {
+          setVincularOpen(false);
+          setMensajeVinculo(
+            resultado.creado
+              ? `Se vinculó «${expediente.caratula}». Sus otros vínculos se conservaron.`
+              : `«${expediente.caratula}» ya estaba vinculado a este administrativo.`,
+          );
         }}
       />
     </div>

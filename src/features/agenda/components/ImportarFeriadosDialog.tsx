@@ -11,11 +11,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useConfirmarImportacionFeriados, useVistaPreviaImportacionFeriados } from "../hooks/useImportacionFeriados";
 import {
-  ANIO_IMPORTACION_MAX, ANIO_IMPORTACION_MIN, ESTADO_ITEM_IMPORTACION, explicarConflicto, fechaCorta, fechaHoraImportacion,
+  ANIO_IMPORTACION_MAX, ANIO_IMPORTACION_MIN, ESTADO_ITEM_IMPORTACION, enlaceSeguro, explicarConflicto, fechaCorta, fechaHoraImportacion, fuenteAnteriorDistinta,
   fechasRevisionVigentes, interpretarErrorImportacion, leerAnioImportacion, seAplicaAlConfirmar, tipoRegistroFuente, type ErrorImportacion,
 } from "../lib/importacionFeriados";
 import type { ItemImportacionFeriados, ResultadoImportacionFeriados, VistaPreviaImportacionFeriados } from "../types/diasInhabiles";
 import AgendaConfiguracionDialog, { useEventosConfiguracionAgenda } from "./AgendaConfiguracionDialog";
+
+export function EnlaceFuente({ nombre, url }: { nombre: string; url: string | null }) {
+  if (!url) return <span>{nombre}</span>;
+  return <a className="inline-flex items-center gap-1 underline underline-offset-2" href={url} target="_blank" rel="noreferrer">{nombre}<ExternalLink aria-hidden className="size-3 shrink-0" /><span className="sr-only"> (abre en otra pestaña)</span></a>;
+}
 
 function Aviso({ error, children }: { error: ErrorImportacion; children?: ReactNode }) {
   const advertencia = error.tipo === "anio-no-disponible" || error.tipo === "desactualizada";
@@ -30,7 +35,7 @@ function ElegirAnio({ inicial, onElegir }: { inicial: string; onElegir: (anio: n
   const actual = Number(inicial);
   function elegir(texto: string) { try { onElegir(leerAnioImportacion(texto)); } catch (err) { setError(err instanceof Error ? err.message : "Año inválido."); } }
   return <form className="flex flex-1 flex-col gap-4" onSubmit={e => { e.preventDefault(); elegir(valor); }}>
-    <p className="text-sm">Se consulta el calendario oficial de feriados nacionales del Ministerio del Interior. Antes de guardar vas a ver qué días se agregan, cuáles ya estaban y cuáles requieren revisión.</p>
+    <p className="text-sm">El sistema consulta los feriados nacionales del año en la fuente configurada; en la vista previa se indica cuál es. Antes de guardar vas a ver qué días se agregan, cuáles ya estaban y cuáles requieren revisión.</p>
     <div className="space-y-2">
       <Label htmlFor="importar-feriados-anio">Año</Label>
       <Input id="importar-feriados-anio" inputMode="numeric" maxLength={4} className="max-w-32" value={valor} aria-invalid={error ? true : undefined} aria-describedby="importar-feriados-anio-ayuda" onChange={e => { setValor(e.target.value); setError(undefined); }} />
@@ -79,7 +84,7 @@ function VistaPrevia({ anio, onCambiarAnio, onImportado }: { anio: number; onCam
   const [seleccion, setSeleccion] = useState<string[]>([]), [error, setError] = useState<ErrorImportacion>();
   const lock = useRef(false);
 
-  if (consulta.isPending || (consulta.isFetching && !consulta.data)) return <div className="space-y-3" role="status" aria-label={`Consultando feriados ${anio}`}><p className="text-sm text-muted-foreground">Consultando la fuente oficial para {anio}…</p><Skeleton className="h-20 w-full" /><Skeleton className="h-48 w-full" /></div>;
+  if (consulta.isPending || (consulta.isFetching && !consulta.data)) return <div className="space-y-3" role="status" aria-label={`Consultando feriados ${anio}`}><p className="text-sm text-muted-foreground">Consultando los feriados de {anio}…</p><Skeleton className="h-20 w-full" /><Skeleton className="h-48 w-full" /></div>;
   if (consulta.isError) {
     const err = interpretarErrorImportacion(consulta.error);
     return <div className="flex flex-1 flex-col gap-4"><Aviso error={err} /><div className={DIALOG_ACCIONES}><Button variant="outline" onClick={onCambiarAnio}>Elegir otro año</Button>{err.tipo !== "anio-no-disponible" ? <Button disabled={consulta.isFetching} onClick={() => void consulta.refetch()}>{consulta.isFetching ? "Consultando…" : "Reintentar"}</Button> : null}</div></div>;
@@ -88,6 +93,7 @@ function VistaPrevia({ anio, onCambiarAnio, onImportado }: { anio: number; onCam
   const vigentes = fechasRevisionVigentes(seleccion, vista.requierenRevision);
   const seAplican = vista.items.filter(seAplicaAlConfirmar), conflictos = vista.items.filter(i => i.estado === "Conflicto"), existentes = vista.items.filter(i => i.estado === "Existente");
   const cambios = seAplican.length + vigentes.length, ocupado = confirmar.isPending || consulta.isFetching;
+  const anterior = fuenteAnteriorDistinta(vista), urlFuente = enlaceSeguro(vista.fuente.url);
 
   function alternar(fecha: string, marcado: boolean) {
     const next = marcado ? [...seleccion, fecha] : seleccion.filter(f => f !== fecha);
@@ -110,10 +116,11 @@ function VistaPrevia({ anio, onCambiarAnio, onImportado }: { anio: number; onCam
   return <div className="flex flex-1 flex-col gap-4" aria-busy={ocupado}>
     <div className="space-y-1 rounded-lg border bg-muted/30 p-3 text-sm">
       <p className="font-medium">Feriados nacionales {vista.anio}</p>
-      <p className="break-words text-muted-foreground">Fuente: <a className="inline-flex items-center gap-1 underline underline-offset-2" href={vista.fuente.url} target="_blank" rel="noreferrer">{vista.fuente.nombre}<ExternalLink aria-hidden className="size-3" /></a></p>
-      <p className="text-muted-foreground">Publicado: {fechaHoraImportacion(vista.fechaPublicacionFuente)} · Consultado: {fechaHoraImportacion(vista.consultadoEn)}</p>
-      <p className="text-muted-foreground">{vista.calendarioCargado ? `Ya importado. Última sincronización: ${fechaHoraImportacion(vista.ultimaSincronizacion)}.` : "Este año todavía no tiene calendario importado."}</p>
+      <p className="break-words text-muted-foreground">Fuente: <EnlaceFuente nombre={vista.fuente.nombre} url={urlFuente} /></p>
+      <p className="text-muted-foreground">{vista.fechaPublicacionFuente ? `Publicado: ${fechaHoraImportacion(vista.fechaPublicacionFuente)} · ` : ""}Consultado: {fechaHoraImportacion(vista.consultadoEn)}</p>
+      <p className="break-words text-muted-foreground">{vista.calendarioCargado ? <>Ya importado. Última sincronización: {fechaHoraImportacion(vista.ultimaSincronizacion)}{vista.fuenteUltimaSincronizacion ? <>, con <EnlaceFuente nombre={vista.fuenteUltimaSincronizacion.nombre} url={enlaceSeguro(vista.fuenteUltimaSincronizacion.url)} /></> : null}.</> : "Este año todavía no tiene calendario importado."}</p>
     </div>
+    {anterior ? <p className="flex gap-2 rounded-lg border p-3 text-sm"><Info aria-hidden className="mt-0.5 size-4 shrink-0" /><span className="break-words">Este año se importó antes con <strong>{anterior.nombre}</strong>. Los días ya cargados conservan esa procedencia y los cambios hechos a mano se respetan; sólo se agregan o actualizan los que figuran abajo.</span></p> : null}
 
     <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
       {[["Nuevos", vista.resumen.nuevos], ["Se actualizan", vista.resumen.actualizables], ["Ya cargados", vista.resumen.existentes], ["Conflictos", vista.resumen.conflictos]].map(([nombre, valor]) => <div key={nombre} className={cn("rounded-md border p-2", nombre === "Conflictos" && Number(valor) > 0 && "border-amber-500/50 bg-amber-500/5")}><dt className="text-xs text-muted-foreground">{nombre}</dt><dd className="text-lg font-semibold tabular-nums">{valor}</dd></div>)}
@@ -125,7 +132,7 @@ function VistaPrevia({ anio, onCambiarAnio, onImportado }: { anio: number; onCam
     <div className="space-y-3">
       <Seccion titulo="Se agregan o actualizan" descripcion="Feriados nacionales inamovibles y trasladables que se guardan al confirmar." cantidad={seAplican.length}><ul className="space-y-2">{seAplican.map(item => <FilaItem key={item.fecha} item={item} />)}</ul></Seccion>
       <Seccion titulo="Conflictos" descripcion="No se importan. El sistema respeta los cambios hechos a mano; revisalos desde el listado si corresponde." cantidad={conflictos.length}><ul className="space-y-2">{conflictos.map(item => <FilaItem key={item.fecha} item={item} />)}</ul></Seccion>
-      <Seccion titulo="Requieren revisión" descripcion="Días no laborables, puentes turísticos y feriados regionales. No son feriados nacionales: marcá sólo los que el estudio trate como inhábiles." cantidad={vista.requierenRevision.length}>
+      <Seccion titulo="Requieren revisión" descripcion="Puentes turísticos y otros días que la fuente no publica como feriado nacional. Marcá sólo los que el estudio trate como inhábiles." cantidad={vista.requierenRevision.length}>
         <ul className="space-y-2">{vista.requierenRevision.map(item => {
           const elegible = seAplicaAlConfirmar(item), id = `revision-${item.fecha}`;
           return <FilaItem key={item.fecha} item={item} htmlFor={elegible ? id : undefined} accion={elegible ? <span className="flex pt-0.5"><input id={id} type="checkbox" className="size-4 pointer-coarse:size-5" disabled={ocupado} checked={seleccion.includes(item.fecha)} onChange={e => alternar(item.fecha, e.target.checked)} aria-label={`Importar ${fechaCorta(item.fecha)}: ${item.descripcion}`} /></span> : undefined} />;
@@ -133,7 +140,7 @@ function VistaPrevia({ anio, onCambiarAnio, onImportado }: { anio: number; onCam
       </Seccion>
       <Seccion titulo="Ya cargados" descripcion="Ya hay un día inhábil activo en esas fechas. No se modifican." cantidad={existentes.length} abierta={false}><ul className="space-y-2">{existentes.map(item => <FilaItem key={item.fecha} item={item} />)}</ul></Seccion>
       <Seccion titulo="Importados que la fuente ya no publica" descripcion="Se conservan. Si ya no corresponden, desactivalos desde el listado." cantidad={vista.ausentesEnFuente.length} abierta={false}><ul className="space-y-2">{vista.ausentesEnFuente.map(dia => <li key={dia.diaInhabilId} className="rounded-md border p-3 text-sm"><span className="font-medium tabular-nums">{fechaCorta(dia.fecha)}</span> · <span className="break-words">{dia.descripcion}</span></li>)}</ul></Seccion>
-      <Seccion titulo="Omitidos" descripcion="Fechas de otro año incluidas en el archivo. Se cargan con el calendario de su año." cantidad={vista.omitidos.length} abierta={false}><ul className="space-y-2">{vista.omitidos.map(item => <li key={item.fecha} className="rounded-md border p-3 text-sm"><span className="font-medium tabular-nums">{fechaCorta(item.fecha)}</span> · <span className="break-words">{item.descripcion}</span><p className="text-xs text-muted-foreground">{item.motivo}</p></li>)}</ul></Seccion>
+      <Seccion titulo="Omitidos" descripcion="Fechas de otro año incluidas en la respuesta de la fuente. Se cargan con el calendario de su año." cantidad={vista.omitidos.length} abierta={false}><ul className="space-y-2">{vista.omitidos.map(item => <li key={item.fecha} className="rounded-md border p-3 text-sm"><span className="font-medium tabular-nums">{fechaCorta(item.fecha)}</span> · <span className="break-words">{item.descripcion}</span><p className="text-xs text-muted-foreground">{item.motivo}</p></li>)}</ul></Seccion>
     </div>
 
     <p className="flex gap-2 text-xs text-muted-foreground"><Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />Los vencimientos ya generados conservan su fecha: la importación sólo afecta los cálculos nuevos.</p>
@@ -152,10 +159,10 @@ function Resultado({ resultado, onClose }: { resultado: ResultadoImportacionFeri
   return <div className="flex flex-1 flex-col gap-4">
     <div role="status" className="flex gap-3 rounded-lg border border-emerald-600/30 bg-emerald-600/5 p-4 text-sm">
       <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
-      <div className="space-y-1"><p className="font-medium">{resultado.yaAplicada ? `Esta importación de ${resultado.anio} ya estaba aplicada` : sinCambios ? `Feriados ${resultado.anio} sincronizados sin cambios` : `Feriados ${resultado.anio} importados`}</p><p className="text-muted-foreground">{resultado.yaAplicada ? "No se hicieron cambios nuevos. Se muestran las cantidades de la importación original." : sinCambios ? "El calendario ya coincidía con la fuente oficial. Se registró la sincronización." : "El calendario de días inhábiles ya está actualizado."}</p></div>
+      <div className="space-y-1"><p className="font-medium">{resultado.yaAplicada ? `Esta importación de ${resultado.anio} ya estaba aplicada` : sinCambios ? `Feriados ${resultado.anio} sincronizados sin cambios` : `Feriados ${resultado.anio} importados`}</p><p className="break-words text-muted-foreground">{resultado.yaAplicada ? "No se hicieron cambios nuevos. Se muestran las cantidades de la importación original." : sinCambios ? `El calendario ya coincidía con ${resultado.fuente.nombre}. Se registró la sincronización.` : "El calendario de días inhábiles ya está actualizado."}</p></div>
     </div>
     <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">{filas.map(([nombre, valor]) => <div key={nombre} className="rounded-md border p-2"><dt className="text-xs text-muted-foreground">{nombre}</dt><dd className="text-lg font-semibold tabular-nums">{valor}</dd></div>)}</dl>
-    <p className="break-words text-xs text-muted-foreground">Fuente: {resultado.fuente.nombre} · Sincronizado: {fechaHoraImportacion(resultado.sincronizadoEn)}</p>
+    <p className="break-words text-xs text-muted-foreground">Fuente: <EnlaceFuente nombre={resultado.fuente.nombre} url={enlaceSeguro(resultado.fuente.url)} /> · Sincronizado: {fechaHoraImportacion(resultado.sincronizadoEn)}</p>
     {resultado.conflictos > 0 ? <p className="text-sm">Los conflictos no se modificaron. Revisalos en el listado: quedan como estaban.</p> : null}
     <div className={DIALOG_ACCIONES}><Button onClick={onClose}>Listo</Button></div>
   </div>;

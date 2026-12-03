@@ -1,0 +1,130 @@
+[
+ {
+  "nombre": "Escritorio · vincular: el detalle del administrativo ofrece crear y vincular",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · vincular: busca y distingue carátula, número y administrativo; marca los ya vinculados",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · vincular: un error de la API se muestra y permite elegir otro",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · vincular: confirma y conserva los otros vínculos; refresca ambas fichas",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · vincular: al reabrir, el recién vinculado figura como ya vinculado",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · descartar: advertencia ámbar con icono, etiqueta y acciones; seguir editando conserva lo cargado",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · descartar: descartar cambios cierra sin guardar",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · descartar: el formulario de agenda usa la misma advertencia",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · descartar: la baja de un administrativo no usa la advertencia ámbar",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · reglas: escribir 08:30, guardar y reabrir conserva los minutos",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · reglas: aplicar genera la entrada con esos minutos y no toca lo generado antes",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · reglas: la regla heredada con segundos no cambia al editar otro dato",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · feriados: vista previa con la fuente real, sin «fuente oficial» ni fecha de publicación inexistente",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · feriados: confirmar sobre el año ya cargado no duplica y conserva los ajustes manuales",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · feriados: repetir la importación no agrega ni cambia nada",
+  "ok": true
+ },
+ {
+  "nombre": "Escritorio · feriados: listado y cobertura muestran la fuente de cada día y el historial",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · vincular: el detalle del administrativo ofrece crear y vincular",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · vincular: busca y distingue carátula, número y administrativo; marca los ya vinculados",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · vincular: un error de la API se muestra y permite elegir otro",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · vincular: confirma y conserva los otros vínculos; refresca ambas fichas",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · vincular: al reabrir, el recién vinculado figura como ya vinculado",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · descartar: advertencia ámbar con icono, etiqueta y acciones; seguir editando conserva lo cargado",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · descartar: descartar cambios cierra sin guardar",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · descartar: el formulario de agenda usa la misma advertencia",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · descartar: la baja de un administrativo no usa la advertencia ámbar",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · reglas: escribir 14:45, guardar y reabrir conserva los minutos",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · reglas: aplicar genera la entrada con esos minutos y no toca lo generado antes",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · reglas: la regla heredada con segundos no cambia al editar otro dato",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · feriados: vista previa con la fuente real, sin «fuente oficial» ni fecha de publicación inexistente",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · feriados: confirmar sobre el año ya cargado no duplica y conserva los ajustes manuales",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · feriados: repetir la importación no agrega ni cambia nada",
+  "ok": true
+ },
+ {
+  "nombre": "Celular · feriados: listado y cobertura muestran la fuente de cada día y el historial",
+  "ok": true
+ }
+]

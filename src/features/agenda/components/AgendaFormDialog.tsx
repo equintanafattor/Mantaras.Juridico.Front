@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
+import ConfirmarDescarteDialog from "@/components/ui/confirmar-descarte-dialog";
 import { DIALOG_PANEL, DIALOG_PANEL_ENCABEZADO, DIALOG_PIE, Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ApiError } from "@/lib/api/apiClient";
 import { TACTIL } from "@/lib/tactil";
@@ -319,15 +320,15 @@ export default function AgendaFormDialog({ editor, onClose, onSaved, onReglaApli
       <DialogHeader className={DIALOG_PANEL_ENCABEZADO}><DialogTitle>{esAlta ? "Agregar a la agenda" : "Editar"}</DialogTitle><DialogDescription>{esAlta ? "Con el título y la fecha alcanza. Lo demás es opcional." : "Lo que no cambies queda como está, aunque esté plegado."}</DialogDescription></DialogHeader>
       {editor.modo === "editar" ? <Edicion entrada={editor.entrada} {...props} /> : <Formulario inicial={agendaFormInicial(editor.contexto, editor.fecha, editor.relaciones)} {...props} />}
       {previosRegla && onReglaAplicada ? <AplicarReglaAgendaDialog contexto={contextoRegla(previosRegla)} previos={previosRegla} onClose={() => setPreviosRegla(undefined)} onSaved={onReglaAplicada} /> : null}
-      <Dialog open={confirmar} onOpenChange={setConfirmar}>
-        <DialogContent className={cn(TACTIL, "sm:max-w-md")}>
-          <DialogHeader className="pr-8"><DialogTitle className="leading-snug">{entradaCreada ? "¿Cerrar con avisos pendientes?" : incierta === "posible" ? "¿Cerrar sin confirmar si se guardó?" : incierta === "guardada" ? "¿Cerrar este formulario?" : "¿Descartar los cambios?"}</DialogTitle><DialogDescription>{entradaCreada ? "Lo guardado se conserva. Los avisos que faltan no se agregarán si cerrás ahora."
-            : incierta === "posible" ? "Puede haberse guardado. Si cerrás, revisá la Agenda antes de cargarla de nuevo: desde otro formulario sí se podría duplicar."
-              : incierta === "guardada" ? "La entrada ya está en la Agenda con los datos del primer intento. Los cambios posteriores que ves acá se perderán."
-                : "Tenés cambios sin guardar. Si cerrás ahora, se perderán."}</DialogDescription></DialogHeader>
-          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end"><Button type="button" variant="outline" onClick={() => setConfirmar(false)}>Seguir en el formulario</Button><Button type="button" variant="destructive" onClick={() => { if (entradaCreada) onSaved(); else { if (incierta) void invalidar(); onClose(); } }}>{entradaCreada || incierta ? "Cerrar" : "Descartar cambios"}</Button></div>
-        </DialogContent>
-      </Dialog>
+      <ConfirmarDescarteDialog open={confirmar} onOpenChange={setConfirmar}
+        etiqueta={entradaCreada ? "Avisos sin agregar" : incierta === "posible" ? "Guardado sin confirmar" : "Cambios sin guardar"}
+        titulo={entradaCreada ? "¿Cerrar con avisos pendientes?" : incierta === "posible" ? "¿Cerrar sin confirmar si se guardó?" : incierta === "guardada" ? "¿Cerrar este formulario?" : "¿Descartar los cambios?"}
+        descripcion={entradaCreada ? "Lo guardado se conserva. Los avisos que faltan no se agregarán si cerrás ahora."
+          : incierta === "posible" ? "Puede haberse guardado. Si cerrás, revisá la Agenda antes de cargarla de nuevo: desde otro formulario sí se podría duplicar."
+            : incierta === "guardada" ? "La entrada ya está en la Agenda con los datos del primer intento. Los cambios posteriores que ves acá se perderán."
+              : "Tenés cambios sin guardar. Si cerrás ahora, se perderán."}
+        textoDescartar={entradaCreada || incierta ? "Cerrar" : "Descartar cambios"}
+        onDescartar={() => { if (entradaCreada) onSaved(); else { if (incierta) void invalidar(); onClose(); } }} />
     </DialogContent>
   </Dialog>;
 }

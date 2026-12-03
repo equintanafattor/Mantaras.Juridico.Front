@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import ConfirmarDescarteDialog from "@/components/ui/confirmar-descarte-dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -40,6 +41,7 @@ function EditorHoja({
 }) {
   const [form, setForm] = useState(() => crearHojaForm(inicial));
   const [errorLocal, setErrorLocal] = useState<string | null>(null);
+  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
 
   const guardarMutation = useGuardarHojaResumen(inicial.casoId);
 
@@ -65,10 +67,8 @@ function EditorHoja({
     const cambio =
       JSON.stringify(form) !== JSON.stringify(crearHojaForm(inicial));
 
-    if (
-      cambio &&
-      !window.confirm("¿Descartar los cambios sin guardar de este resumen?")
-    ) {
+    if (cambio) {
+      setConfirmarDescarte(true);
       return;
     }
 
@@ -277,6 +277,16 @@ function EditorHoja({
           {guardarMutation.isPending ? "Guardando..." : "Guardar resumen"}
         </Button>
       </footer>
+
+      <ConfirmarDescarteDialog
+        open={confirmarDescarte}
+        onOpenChange={setConfirmarDescarte}
+        descripcion="Los cambios sin guardar de este resumen se perderán."
+        onDescartar={() => {
+          setConfirmarDescarte(false);
+          onCancelar();
+        }}
+      />
     </form>
   );
 }

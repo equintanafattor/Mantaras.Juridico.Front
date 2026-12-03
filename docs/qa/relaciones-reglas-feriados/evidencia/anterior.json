@@ -1,0 +1,23 @@
+{
+ "importacion": {
+  "anio": 2026,
+  "fuente": {
+   "codigo": "argentina.gob.ar",
+   "nombre": "Feriados nacionales - Ministerio del Interior (argentina.gob.ar)",
+   "url": "https://www.argentina.gob.ar/sites/default/files/holidays-2026-es.json"
+  },
+  "creados": 17,
+  "actualizados": 0,
+  "existentes": 0,
+  "conflictos": 0,
+  "revisionIncluidos": 0,
+  "sincronizadoEn": "2026-12-03T14:41:39.0386458Z",
+  "yaAplicada": false
+ },
+ "total": 17,
+ "mayo": {
+  "id": 8,
+  "descripcion": "Revolución de Mayo (ajuste manual QA)"
+ },
+ "julioDesactivado": 11
+}

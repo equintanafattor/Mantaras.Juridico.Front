@@ -8,7 +8,12 @@ export type DiaInhabilResponse = {
   fechaModificacion: string | null;
   // Opcionales: un backend sin la importación de feriados no los envía.
   origen?: OrigenDiaInhabil;
+  // Código de la fuente con la que se importó (p. ej. "argentina.gob.ar" o
+  // "argentinadatos.com"). Se conserva aunque hoy se use otro proveedor.
   fuente?: string | null;
+  // Nombre (y enlace, si el backend lo informa) de esa misma fuente.
+  fuenteNombre?: string | null;
+  fuenteUrl?: string | null;
   fechaFuente?: string | null;
   fechaSincronizacion?: string | null;
   modificadoManualmente?: boolean;
@@ -30,8 +35,9 @@ export type ResultadoPeriodoInhabil = {
 };
 export type BuscarDiasInhabilesRequest = { anio?: number; soloActivos?: boolean; page?: number; pageSize?: number };
 
-// Importación de feriados nacionales. El backend descarga e interpreta la fuente oficial
-// y decide cobertura, duplicados y conflictos; la interfaz sólo muestra y confirma.
+// Importación de feriados nacionales. El backend consulta el proveedor configurado
+// (ArgentinaDatos; antes, argentina.gob.ar) y decide cobertura, duplicados y conflictos.
+// El navegador nunca consulta al proveedor: sólo muestra y confirma.
 export type FuenteFeriados = { codigo: string; nombre: string; url: string };
 export type EstadoItemImportacion = "Nuevo" | "Existente" | "Actualizable" | "Conflicto";
 export type CategoriaItemImportacion = "FeriadoNacional" | "RequiereRevision";
@@ -52,11 +58,14 @@ export type ItemImportacionFeriados = {
 export type VistaPreviaImportacionFeriados = {
   anio: number;
   fuente: FuenteFeriados;
+  // null si el proveedor no informa fecha de publicación (ArgentinaDatos no la informa).
   fechaPublicacionFuente: string | null;
   consultadoEn: string;
   huella: string;
   calendarioCargado: boolean;
   ultimaSincronizacion: string | null;
+  // Fuente de la última importación guardada del año; puede ser el proveedor anterior.
+  fuenteUltimaSincronizacion?: FuenteFeriados | null;
   resumen: { nuevos: number; existentes: number; actualizables: number; conflictos: number; requierenRevision: number; omitidos: number; ausentesEnFuente: number };
   items: ItemImportacionFeriados[];
   requierenRevision: ItemImportacionFeriados[];
@@ -86,6 +95,19 @@ export type EstadoImportacionFeriados = {
   diasInhabilesActivos: number;
   feriadosImportadosActivos: number;
   diasManualesActivos: number;
+  // Todas las importaciones confirmadas, de la más reciente a la más antigua, con su fuente original.
+  sincronizaciones?: SincronizacionFeriados[];
+};
+export type SincronizacionFeriados = {
+  fuente: FuenteFeriados;
+  fechaPublicacionFuente: string | null;
+  fechaSincronizacion: string;
+  usuarioSincronizacion: string | null;
+  creados: number;
+  actualizados: number;
+  existentes: number;
+  conflictos: number;
+  revisionIncluidos: number;
 };
 
 // Se devuelve al calcular por días hábiles (aplicar regla, envío de cobro).

@@ -1,0 +1,12 @@
+import fs from "node:fs/promises";
+import assert from "node:assert/strict";
+const apiUrl = "http://localhost:5099";
+const login = JSON.parse(await fs.readFile(process.env.QA_LOGIN_FILE, "utf8"));
+const session = await (await fetch(apiUrl + "/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(login) })).json();
+const H = { Authorization: `Bearer ${session.accessToken}`, "Content-Type": "application/json" };
+const api = async (u, m = "GET", b, st = 200) => { const r = await fetch(apiUrl + u, { method: m, headers: H, body: b && JSON.stringify(b) }); assert.equal(r.status, st, `${m} ${u} ${r.status}`); return r.json(); };
+const tipo = (await api("/api/agenda/opciones")).tiposEntrada.find(t => t.activo);
+const regla = await api("/api/reglas-vencimiento", "POST", { tipoEntradaAgendaId: tipo.id, nombre: "QA regla heredada con segundos", descripcion: null, cantidadDias: 5, tipoComputo: "DiasCorridos", sentidoCalculo: "Despues", prioridadGenerada: "Normal", horaSugerida: "09:15:30", activo: true }, 201);
+const ap = await api(`/api/reglas-vencimiento/${regla.reglaVencimientoId}/aplicar`, "POST", { fechaBase: "2026-12-01", origenFechaBase: "Manual", entradaAgendaOrigenId: null, casoOrigenId: null, expedienteOrigenId: null, observacionOrigenId: null, claveIdempotencia: "qa-heredada-1", clienteIds: [], casoIds: [], expedienteIds: [], responsableIds: [] }, 201);
+const out = { reglaId: regla.reglaVencimientoId, hora: regla.horaSugerida, entradaId: ap.entrada.entradaAgendaId, horaEntrada: ap.entrada.horaVencimiento, fechaEntrada: ap.entrada.fechaVencimiento };
+await fs.writeFile("regla-anterior.json", JSON.stringify(out, null, 1)); console.log(out);

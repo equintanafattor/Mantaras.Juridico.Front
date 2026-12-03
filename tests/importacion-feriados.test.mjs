@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { leerAnioImportacion, interpretarErrorImportacion, explicarConflicto, fechasRevisionVigentes, origenDiaInhabil, seAplicaAlConfirmar } from '../src/features/agenda/lib/importacionFeriados.ts';
+import { leerAnioImportacion, interpretarErrorImportacion, explicarConflicto, fechasRevisionVigentes, origenDiaInhabil, seAplicaAlConfirmar, fuenteDiaInhabil, enlaceSeguro, fuenteAnteriorDistinta, tipoRegistroFuente } from '../src/features/agenda/lib/importacionFeriados.ts';
 
 const item = (extra) => ({ fecha: '2025-05-01', descripcion: 'Día del Trabajador', categoria: 'FeriadoNacional', estado: 'Nuevo', registrosFuente: [], diaInhabilIdExistente: null, fechaExistente: null, origenExistente: null, descripcionExistente: null, activoExistente: null, modificadoManualmenteExistente: null, motivo: null, ...extra });
 
@@ -35,4 +35,30 @@ test('el origen distingue importados, modificados y manuales', () => {
   assert.deepEqual(origenDiaInhabil({ origen: 'FeriadoNacional', modificadoManualmente: false }), { etiqueta: 'Feriado nacional', importado: true });
   assert.equal(origenDiaInhabil({ origen: 'FeriadoNacional', modificadoManualmente: true }).etiqueta, 'Feriado nacional · modificado');
   assert.equal(origenDiaInhabil({ origen: 'Manual' }).importado, false);
+});
+
+test('cada día importado muestra la fuente con la que se importó', () => {
+  const base = { diaInhabilId: 1, fecha: '2026-05-25', descripcion: 'x', activo: true, fechaCreacion: '', fechaModificacion: null, origen: 'FeriadoNacional' };
+  assert.deepEqual(fuenteDiaInhabil({ ...base, fuente: 'argentina.gob.ar', fuenteNombre: 'Feriados nacionales - Ministerio del Interior (argentina.gob.ar)', fuenteUrl: null }), { nombre: 'Feriados nacionales - Ministerio del Interior (argentina.gob.ar)', url: null });
+  assert.deepEqual(fuenteDiaInhabil({ ...base, fuente: 'argentinadatos.com', fuenteUrl: 'https://api.argentinadatos.com/v1/feriados/2026' }), { nombre: 'argentinadatos.com', url: 'https://api.argentinadatos.com/v1/feriados/2026' });
+  assert.equal(fuenteDiaInhabil({ ...base, origen: 'Manual' }), null);
+});
+
+test('sólo se enlazan URLs http(s)', () => {
+  assert.equal(enlaceSeguro('javascript:alert(1)'), null);
+  assert.equal(enlaceSeguro('no es url'), null);
+  assert.equal(enlaceSeguro(null), null);
+  assert.equal(enlaceSeguro('https://argentinadatos.com/'), 'https://argentinadatos.com/');
+});
+
+test('se avisa si el año se importó antes con otra fuente', () => {
+  const actual = { codigo: 'argentinadatos.com', nombre: 'ArgentinaDatos', url: 'https://argentinadatos.com' };
+  const anterior = { codigo: 'argentina.gob.ar', nombre: 'Ministerio del Interior', url: 'https://www.argentina.gob.ar' };
+  assert.equal(fuenteAnteriorDistinta({ fuente: actual, fuenteUltimaSincronizacion: anterior }), anterior);
+  assert.equal(fuenteAnteriorDistinta({ fuente: actual, fuenteUltimaSincronizacion: actual }), null);
+  assert.equal(fuenteAnteriorDistinta({ fuente: actual }), null);
+});
+
+test('los puentes de ArgentinaDatos se nombran como puente turístico', () => {
+  assert.equal(tipoRegistroFuente('puente'), 'Puente turístico');
 });

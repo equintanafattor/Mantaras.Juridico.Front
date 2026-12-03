@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import ConfirmarDescarteDialog from "@/components/ui/confirmar-descarte-dialog";
 import { DIALOG_PANEL, DIALOG_PANEL_ENCABEZADO, Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TACTIL } from "@/lib/tactil";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,7 @@ export default function AgendaConfiguracionDialog({ titulo, descripcion, onClose
       <DialogBody>
         <EventosContext.Provider value={{ onClose: cerrar, onDirty: value => { estado.current.dirty = value; setDirty(value); }, onPending: value => { estado.current.pending = value; setPending(value); } }}>{children}</EventosContext.Provider>
       </DialogBody>
-      <Dialog open={confirmar} onOpenChange={setConfirmar}><DialogContent className={cn(TACTIL, "sm:max-w-md")}><DialogHeader><DialogTitle>¿Descartar los cambios?</DialogTitle><DialogDescription>{avisoCierre ?? "Los cambios sin guardar se perderán."}</DialogDescription></DialogHeader><div className="flex flex-wrap justify-end gap-2"><Button variant="outline" onClick={() => setConfirmar(false)}>Seguir editando</Button><Button variant="destructive" onClick={onClose}>Descartar cambios</Button></div></DialogContent></Dialog>
+      <ConfirmarDescarteDialog open={confirmar} onOpenChange={setConfirmar} onDescartar={onClose} descripcion={avisoCierre} />
     </DialogContent>
   </Dialog>;
 }

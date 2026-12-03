@@ -1,0 +1,33 @@
+OK Escritorio · vincular: el detalle del administrativo ofrece crear y vincular
+OK Escritorio · vincular: busca y distingue carátula, número y administrativo; marca los ya vinculados
+OK Escritorio · vincular: un error de la API se muestra y permite elegir otro
+OK Escritorio · vincular: confirma y conserva los otros vínculos; refresca ambas fichas
+OK Escritorio · vincular: al reabrir, el recién vinculado figura como ya vinculado
+OK Escritorio · descartar: advertencia ámbar con icono, etiqueta y acciones; seguir editando conserva lo cargado
+OK Escritorio · descartar: descartar cambios cierra sin guardar
+OK Escritorio · descartar: el formulario de agenda usa la misma advertencia
+OK Escritorio · descartar: la baja de un administrativo no usa la advertencia ámbar
+OK Escritorio · reglas: escribir 08:30, guardar y reabrir conserva los minutos
+OK Escritorio · reglas: aplicar genera la entrada con esos minutos y no toca lo generado antes
+OK Escritorio · reglas: la regla heredada con segundos no cambia al editar otro dato
+OK Escritorio · feriados: vista previa con la fuente real, sin «fuente oficial» ni fecha de publicación inexistente
+OK Escritorio · feriados: confirmar sobre el año ya cargado no duplica y conserva los ajustes manuales
+OK Escritorio · feriados: repetir la importación no agrega ni cambia nada
+OK Escritorio · feriados: listado y cobertura muestran la fuente de cada día y el historial
+OK Celular · vincular: el detalle del administrativo ofrece crear y vincular
+OK Celular · vincular: busca y distingue carátula, número y administrativo; marca los ya vinculados
+OK Celular · vincular: un error de la API se muestra y permite elegir otro
+OK Celular · vincular: confirma y conserva los otros vínculos; refresca ambas fichas
+OK Celular · vincular: al reabrir, el recién vinculado figura como ya vinculado
+OK Celular · descartar: advertencia ámbar con icono, etiqueta y acciones; seguir editando conserva lo cargado
+OK Celular · descartar: descartar cambios cierra sin guardar
+OK Celular · descartar: el formulario de agenda usa la misma advertencia
+OK Celular · descartar: la baja de un administrativo no usa la advertencia ámbar
+OK Celular · reglas: escribir 14:45, guardar y reabrir conserva los minutos
+OK Celular · reglas: aplicar genera la entrada con esos minutos y no toca lo generado antes
+OK Celular · reglas: la regla heredada con segundos no cambia al editar otro dato
+OK Celular · feriados: vista previa con la fuente real, sin «fuente oficial» ni fecha de publicación inexistente
+OK Celular · feriados: confirmar sobre el año ya cargado no duplica y conserva los ajustes manuales
+OK Celular · feriados: repetir la importación no agrega ni cambia nada
+OK Celular · feriados: listado y cobertura muestran la fuente de cada día y el historial
+32 verificaciones OK

@@ -19,6 +19,7 @@ import AdvertenciasCalculo from "./AdvertenciasCalculo";
 import AgendaConfiguracionDialog, { useEventosConfiguracionAgenda } from "./AgendaConfiguracionDialog";
 import AgendaRelacionFiltro from "./AgendaRelacionFiltro";
 import { AvisosReglaFormulario } from "./ResumenAvisosFormulario";
+import { mostrarHoraRegla } from "../lib/configuracionAgenda";
 
 export type ResultadoAplicarReglaAgenda = { aplicacion: AplicacionReglaVencimientoResponse; resumen: ResumenEntradaAgenda };
 const RELACIONES = [{ campo: "clientes", tipo: "cliente", label: "Clientes" }, { campo: "casos", tipo: "caso", label: "Expedientes administrativos" }, { campo: "expedientes", tipo: "expediente", label: "Expedientes judiciales" }] as const;
@@ -83,7 +84,7 @@ function Formulario({ contexto, previos, onAplicada, onSaved, onUncertain }: { c
     <fieldset disabled={pending || incierto} className="min-w-0 space-y-4">
       <div className="space-y-2"><Label htmlFor="aplicar-regla">Regla *</Label><select id="aplicar-regla" required className="h-9 w-full rounded-md border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring" disabled={!reglasManuales} value={form.reglaId ?? ""} onChange={e => cambiar("reglaId", e.target.value ? Number(e.target.value) : null)}><option value="">Elegir regla</option>{reglasManuales?.map(item => <option key={item.reglaVencimientoId} value={item.reglaVencimientoId}>{item.nombre} · {item.tipoEntradaNombre}</option>)}{form.reglaId && reglas.data && !regla ? <option value={form.reglaId} disabled>Regla no disponible</option> : null}</select></div>
       {reglas.isPending ? <p role="status" className="text-sm">Cargando reglas…</p> : reglas.isError ? <div role="alert"><p>{reglas.error.message}</p><Button type="button" variant="outline" onClick={() => void reglas.refetch()}>Reintentar</Button></div> : reglasManuales?.length === 0 ? <p className="text-sm text-muted-foreground">No hay reglas activas. Se crean en Agenda › Configuración.</p> : null}
-      {regla ? <p className="rounded-md border p-3 text-sm">{regla.cantidadDias} días {regla.tipoComputo === "DiasHabiles" ? "hábiles" : "corridos"} {regla.sentidoCalculo === "Antes" ? "antes" : "después"} de la fecha base. Prioridad: {regla.prioridadGenerada}. {regla.horaSugerida ? `Hora: ${regla.horaSugerida}.` : "Sin hora sugerida."}</p> : null}
+      {regla ? <p className="rounded-md border p-3 text-sm">{regla.cantidadDias} días {regla.tipoComputo === "DiasHabiles" ? "hábiles" : "corridos"} {regla.sentidoCalculo === "Antes" ? "antes" : "después"} de la fecha base. Prioridad: {regla.prioridadGenerada}. {regla.horaSugerida ? `Hora: ${mostrarHoraRegla(regla.horaSugerida)}.` : "Sin hora sugerida."}</p> : null}
       {regla ? <AvisosReglaFormulario regla={regla} /> : null}
       <div className="space-y-2"><Label htmlFor="aplicar-fecha-base">Fecha base *</Label><Input id="aplicar-fecha-base" type="date" min="0001-01-02" max="9999-12-31" required value={form.fechaBase} onChange={e => cambiar("fechaBase", e.target.value)} /><p className="text-xs text-muted-foreground">Por ejemplo, la fecha de notificación. El sistema calcula cuándo vence.</p></div>
       {contexto ? <p className="break-words text-sm">Ficha de origen: {contexto.nombre}. Su vinculación se conservará en el vencimiento.</p> : null}

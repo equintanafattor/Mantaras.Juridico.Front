@@ -1,0 +1,44 @@
+[
+ {
+  "motor": "chromium",
+  "texto": "0830",
+  "valorInput": "08:30",
+  "guardada": "08:30:00",
+  "ok": true
+ },
+ {
+  "motor": "chromium",
+  "texto": "1445",
+  "valorInput": "14:45",
+  "guardada": "14:45:00",
+  "ok": true
+ },
+ {
+  "motor": "firefox",
+  "texto": "0830",
+  "valorInput": "",
+  "guardada": "no guardada",
+  "ok": false
+ },
+ {
+  "motor": "firefox",
+  "texto": "1445",
+  "valorInput": "",
+  "guardada": "no guardada",
+  "ok": false
+ },
+ {
+  "motor": "webkit",
+  "texto": "0830",
+  "valorInput": "0830",
+  "guardada": "no guardada",
+  "ok": false
+ },
+ {
+  "motor": "webkit",
+  "texto": "1445",
+  "valorInput": "1445",
+  "guardada": "no guardada",
+  "ok": false
+ }
+]

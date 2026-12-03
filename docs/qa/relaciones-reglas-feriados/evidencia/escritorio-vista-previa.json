@@ -1,0 +1,413 @@
+{
+ "anio": 2026,
+ "fuente": {
+  "codigo": "argentinadatos.com",
+  "nombre": "ArgentinaDatos (argentinadatos.com), con datos de La Nación",
+  "url": "https://api.argentinadatos.com/v1/feriados/2026"
+ },
+ "fechaPublicacionFuente": null,
+ "consultadoEn": "2026-12-03T14:43:10.6005338Z",
+ "huella": "1b60bd6a02e575cb7c34e406da2f098f1d00c22b4bbda0a997338b27e3c98103",
+ "calendarioCargado": true,
+ "ultimaSincronizacion": "2026-12-03T14:41:39.038645Z",
+ "fuenteUltimaSincronizacion": {
+  "codigo": "argentina.gob.ar",
+  "nombre": "Feriados nacionales - Ministerio del Interior (argentina.gob.ar)",
+  "url": "https://www.argentina.gob.ar/sites/default/files/holidays-2026-es.json"
+ },
+ "resumen": {
+  "nuevos": 0,
+  "existentes": 16,
+  "actualizables": 0,
+  "conflictos": 1,
+  "requierenRevision": 3,
+  "omitidos": 0,
+  "ausentesEnFuente": 0
+ },
+ "items": [
+  {
+   "fecha": "2026-01-01",
+   "descripcion": "Año nuevo",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Año nuevo",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 1,
+   "fechaExistente": "2026-01-01",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Año Nuevo",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": "Importado antes desde Feriados nacionales - Ministerio del Interior (argentina.gob.ar); se conserva su descripción y su procedencia."
+  },
+  {
+   "fecha": "2026-02-16",
+   "descripcion": "Carnaval",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Carnaval",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 2,
+   "fechaExistente": "2026-02-16",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Carnaval",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  },
+  {
+   "fecha": "2026-02-17",
+   "descripcion": "Carnaval",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Carnaval",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 3,
+   "fechaExistente": "2026-02-17",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Carnaval",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  },
+  {
+   "fecha": "2026-03-24",
+   "descripcion": "Día Nacional de la Memoria por la Verdad y la Justicia",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Día Nacional de la Memoria por la Verdad y la Justicia",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 4,
+   "fechaExistente": "2026-03-24",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Día Nacional de la Memoria por la Verdad y la Justicia",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  },
+  {
+   "fecha": "2026-04-02",
+   "descripcion": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 5,
+   "fechaExistente": "2026-04-02",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  },
+  {
+   "fecha": "2026-04-03",
+   "descripcion": "Viernes Santo",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Viernes Santo",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 6,
+   "fechaExistente": "2026-04-03",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Viernes Santo Festividad Cristiana",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": "Importado antes desde Feriados nacionales - Ministerio del Interior (argentina.gob.ar); se conserva su descripción y su procedencia."
+  },
+  {
+   "fecha": "2026-05-01",
+   "descripcion": "Día del Trabajador",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Día del Trabajador",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 7,
+   "fechaExistente": "2026-05-01",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Día del Trabajador",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  },
+  {
+   "fecha": "2026-05-25",
+   "descripcion": "Día de la Revolución de Mayo",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Día de la Revolución de Mayo",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 8,
+   "fechaExistente": "2026-05-25",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Revolución de Mayo (ajuste manual QA)",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": true,
+   "motivo": "El registro tiene cambios manuales; se conserva su descripción."
+  },
+  {
+   "fecha": "2026-06-15",
+   "descripcion": "Paso a la Inmortalidad del General Martín Güemes (17/6)",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Paso a la Inmortalidad del General Martín Güemes (17/6)",
+     "tipo": "trasladable"
+    }
+   ],
+   "diaInhabilIdExistente": 9,
+   "fechaExistente": "2026-06-15",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Paso a la Inmortalidad del Gral. Don Martín Miguel de Güemes (17/6)",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": "Importado antes desde Feriados nacionales - Ministerio del Interior (argentina.gob.ar); se conserva su descripción y su procedencia."
+  },
+  {
+   "fecha": "2026-06-20",
+   "descripcion": "Paso a la Inmortalidad del General Manuel Belgrano",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Paso a la Inmortalidad del General Manuel Belgrano",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 10,
+   "fechaExistente": "2026-06-20",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Paso a la Inmortalidad del Gral. Manuel Belgrano",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": "Importado antes desde Feriados nacionales - Ministerio del Interior (argentina.gob.ar); se conserva su descripción y su procedencia."
+  },
+  {
+   "fecha": "2026-07-09",
+   "descripcion": "Día de la Independencia",
+   "categoria": "FeriadoNacional",
+   "estado": "Conflicto",
+   "registrosFuente": [
+    {
+     "nombre": "Día de la Independencia",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 11,
+   "fechaExistente": "2026-07-09",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Día de la Independencia",
+   "activoExistente": false,
+   "modificadoManualmenteExistente": true,
+   "motivo": "Hay un día inhábil desactivado en esta fecha; no se reactiva automáticamente."
+  },
+  {
+   "fecha": "2026-08-17",
+   "descripcion": "Paso a la Inmortalidad del Gral. José de San Martín",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Paso a la Inmortalidad del Gral. José de San Martín",
+     "tipo": "trasladable"
+    }
+   ],
+   "diaInhabilIdExistente": 12,
+   "fechaExistente": "2026-08-17",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Paso a la Inmortalidad del Gral. José de San Martín",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  },
+  {
+   "fecha": "2026-10-12",
+   "descripcion": "Día del Respeto a la Diversidad Cultural",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Día del Respeto a la Diversidad Cultural",
+     "tipo": "trasladable"
+    }
+   ],
+   "diaInhabilIdExistente": 13,
+   "fechaExistente": "2026-10-12",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Día de la Raza",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": "Importado antes desde Feriados nacionales - Ministerio del Interior (argentina.gob.ar); se conserva su descripción y su procedencia."
+  },
+  {
+   "fecha": "2026-11-09",
+   "descripcion": "Visita del papa León XIV",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Visita del papa León XIV",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 14,
+   "fechaExistente": "2026-11-09",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Visita de Su Santidad el Papa León XIV",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": "Importado antes desde Feriados nacionales - Ministerio del Interior (argentina.gob.ar); se conserva su descripción y su procedencia."
+  },
+  {
+   "fecha": "2026-11-23",
+   "descripcion": "Día de la Soberanía Nacional (20/11)",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Día de la Soberanía Nacional (20/11)",
+     "tipo": "trasladable"
+    }
+   ],
+   "diaInhabilIdExistente": 15,
+   "fechaExistente": "2026-11-23",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Día de la Soberanía Nacional (20/11)",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  },
+  {
+   "fecha": "2026-12-08",
+   "descripcion": "Día de la Inmaculada Concepción de María",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Día de la Inmaculada Concepción de María",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 16,
+   "fechaExistente": "2026-12-08",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Inmaculada Concepción de María",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": "Importado antes desde Feriados nacionales - Ministerio del Interior (argentina.gob.ar); se conserva su descripción y su procedencia."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "Navidad",
+   "categoria": "FeriadoNacional",
+   "estado": "Existente",
+   "registrosFuente": [
+    {
+     "nombre": "Navidad",
+     "tipo": "inamovible"
+    }
+   ],
+   "diaInhabilIdExistente": 17,
+   "fechaExistente": "2026-12-25",
+   "origenExistente": "FeriadoNacional",
+   "descripcionExistente": "Navidad",
+   "activoExistente": true,
+   "modificadoManualmenteExistente": false,
+   "motivo": null
+  }
+ ],
+ "requierenRevision": [
+  {
+   "fecha": "2026-03-23",
+   "descripcion": "Puente turístico no laborable",
+   "categoria": "RequiereRevision",
+   "estado": "Nuevo",
+   "registrosFuente": [
+    {
+     "nombre": "Puente turístico no laborable",
+     "tipo": "puente"
+    }
+   ],
+   "diaInhabilIdExistente": null,
+   "fechaExistente": null,
+   "origenExistente": null,
+   "descripcionExistente": null,
+   "activoExistente": null,
+   "modificadoManualmenteExistente": null,
+   "motivo": "Día no laborable con fines turísticos: no es feriado nacional. Importarlo solo si el fuero lo declara inhábil."
+  },
+  {
+   "fecha": "2026-07-10",
+   "descripcion": "Puente turístico no laborable",
+   "categoria": "RequiereRevision",
+   "estado": "Nuevo",
+   "registrosFuente": [
+    {
+     "nombre": "Puente turístico no laborable",
+     "tipo": "puente"
+    }
+   ],
+   "diaInhabilIdExistente": null,
+   "fechaExistente": null,
+   "origenExistente": null,
+   "descripcionExistente": null,
+   "activoExistente": null,
+   "modificadoManualmenteExistente": null,
+   "motivo": "Día no laborable con fines turísticos: no es feriado nacional. Importarlo solo si el fuero lo declara inhábil."
+  },
+  {
+   "fecha": "2026-12-07",
+   "descripcion": "Puente turístico no laborable",
+   "categoria": "RequiereRevision",
+   "estado": "Nuevo",
+   "registrosFuente": [
+    {
+     "nombre": "Puente turístico no laborable",
+     "tipo": "puente"
+    }
+   ],
+   "diaInhabilIdExistente": null,
+   "fechaExistente": null,
+   "origenExistente": null,
+   "descripcionExistente": null,
+   "activoExistente": null,
+   "modificadoManualmenteExistente": null,
+   "motivo": "Día no laborable con fines turísticos: no es feriado nacional. Importarlo solo si el fuero lo declara inhábil."
+  }
+ ],
+ "omitidos": [],
+ "ausentesEnFuente": []
+}

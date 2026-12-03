@@ -1,0 +1,23 @@
+{
+ "opacidad": "1",
+ "fondoAlfa": 1,
+ "fondoHeader": "lab(98.6252 -0.635982 8.42309)",
+ "borde": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, lab(72.7183 31.8672 97.9407) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+ "titulo": 14.47,
+ "etiqueta": 8.73,
+ "descripcion": 14.95,
+ "botones": [
+  {
+   "texto": "Descartar cambios",
+   "contraste": 4.57
+  },
+  {
+   "texto": "Seguir editando",
+   "contraste": 12.39
+  },
+  {
+   "texto": "Cerrar",
+   "contraste": 14.95
+  }
+ ]
+}

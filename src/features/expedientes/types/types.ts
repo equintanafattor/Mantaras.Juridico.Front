@@ -32,6 +32,11 @@ export type CasoExpedienteResponse = {
 export type ExpedienteResponse = {
   expedienteId: number;
   casos: CasoExpedienteResponse[];
+  // Clientes de todos sus administrativos, sin repetir, y el principal con el mismo
+  // criterio que el listado de cobro (null si no hay uno inequívoco). Opcionales:
+  // un backend anterior no los informa.
+  clientes?: ClienteExpedienteCobroResponse[];
+  clientePrincipalId?: number | null;
   expedientePadreId: number | null;
   tipoExpediente: TipoExpediente;
   numeroExpediente: string | null;
@@ -47,6 +52,15 @@ export type ExpedienteResponse = {
   fechaCreacion: string;
   fechaModificacion: string | null;
   activo: boolean;
+};
+
+// POST /api/casos/{casoId}/expedientes/{expedienteId}: 201 si creó el vínculo,
+// 200 si ya existía. Conserva los demás vínculos del judicial.
+export type VincularExpedienteCasoResponse = {
+  casoId: number;
+  expedienteId: number;
+  creado: boolean;
+  expediente: ExpedienteResponse;
 };
 
 export type ExpedienteDetalleResponse = ExpedienteResponse & {

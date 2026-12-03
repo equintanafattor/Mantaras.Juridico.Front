@@ -12,6 +12,7 @@ import type {
   PagedResponse,
   CrearCasoConExpedientePrincipalRequest,
   CrearCasoConExpedientePrincipalResponse,
+  VincularExpedienteCasoResponse,
 } from "../types/types";
 
 export async function buscarExpedientes(
@@ -139,5 +140,17 @@ export async function crearCasoConExpedientePrincipal(
       method: "POST",
       body: request,
     },
+  );
+}
+
+// Agrega sólo este vínculo; no envía la lista completa de administrativos para
+// no pisar cambios concurrentes del judicial.
+export function vincularExpedienteACaso(
+  casoId: number,
+  expedienteId: number,
+): Promise<VincularExpedienteCasoResponse> {
+  return apiRequest<VincularExpedienteCasoResponse>(
+    `/api/casos/${casoId}/expedientes/${expedienteId}`,
+    { method: "POST" },
   );
 }

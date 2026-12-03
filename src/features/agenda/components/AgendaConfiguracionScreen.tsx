@@ -14,6 +14,7 @@ import DiasInhabilesAgendaPanel from "./DiasInhabilesAgendaPanel";
 import TiposEntradaAgendaPanel from "./TiposEntradaAgendaPanel";
 import ReglaVencimientoDialog from "./ReglaVencimientoDialog";
 import RecordatoriosPredeterminadosDialog, { type DestinoPredeterminadosAgenda } from "./RecordatoriosPredeterminadosDialog";
+import { mostrarHoraRegla } from "../lib/configuracionAgenda";
 
 export default function AgendaConfiguracionScreen() {
   const [soloActivas, setSoloActivas] = useState(false);
@@ -39,7 +40,7 @@ export default function AgendaConfiguracionScreen() {
         <div className="flex flex-wrap gap-2 [&>span]:h-auto [&>span]:max-w-full [&>span]:whitespace-normal [&>span]:text-left"><Badge variant={regla.activo ? "secondary" : "outline"}>{regla.activo ? "Activa" : "Inactiva"}</Badge>{regla.codigo ? <Badge variant="outline">Regla del sistema · se usa al registrar envíos de cobro</Badge> : null}<Badge variant="outline">{regla.tipoEntradaNombre}</Badge><Badge variant="outline">{regla.prioridadGenerada}</Badge></div>
         <h3 className="break-words font-medium">{regla.nombre}</h3>
         {regla.descripcion ? <p className="whitespace-pre-wrap break-words text-sm text-muted-foreground">{regla.descripcion}</p> : null}
-        <p className="text-sm">{regla.cantidadDias} días {regla.tipoComputo === "DiasHabiles" ? "hábiles" : "corridos"} {regla.sentidoCalculo === "Antes" ? "antes" : "después"} de la fecha base · {regla.horaSugerida ? `Hora: ${regla.horaSugerida}` : "Sin hora sugerida"}</p>
+        <p className="text-sm">{regla.cantidadDias} días {regla.tipoComputo === "DiasHabiles" ? "hábiles" : "corridos"} {regla.sentidoCalculo === "Antes" ? "antes" : "después"} de la fecha base · {regla.horaSugerida ? `Hora: ${mostrarHoraRegla(regla.horaSugerida)}` : "Sin hora sugerida"}</p>
         <div className="flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => { setMensaje(undefined); setEditor({ id: regla.reglaVencimientoId }); }}>Editar regla</Button><Button variant="outline" size="sm" onClick={() => { setMensaje(undefined); setDestino({ origen: "reglas-vencimiento", id: regla.reglaVencimientoId, nombre: regla.nombre }); }}>Avisos automáticos</Button></div>
       </li>)}</ul>}
     </section>

@@ -12,7 +12,7 @@ import { obtenerReglaVencimiento } from "../api/reglasVencimientoApi";
 import { agendaKeys } from "../hooks/agendaKeys";
 import { useCrearReglaVencimiento, useActualizarReglaVencimiento } from "../hooks/useReglasVencimiento";
 import { useOpcionesAgenda } from "../hooks/useOpcionesAgenda";
-import { reglaAgendaInicial, requestDesdeReglaAgenda, type ReglaAgendaForm } from "../lib/configuracionAgenda";
+import { normalizarHoraRegla, reglaAgendaInicial, requestDesdeReglaAgenda, type ReglaAgendaForm } from "../lib/configuracionAgenda";
 import type { ReglaVencimientoResponse } from "../types/types";
 import AgendaConfiguracionDialog, { useEventosConfiguracionAgenda } from "./AgendaConfiguracionDialog";
 
@@ -30,7 +30,7 @@ function Formulario({ regla, onSaved }: { regla?: ReglaVencimientoResponse; onSa
   return <form className="flex flex-1 flex-col gap-4" onSubmit={async event => {
     event.preventDefault(); if (lock.current) return; setError(undefined);
     try {
-      const request = requestDesdeReglaAgenda(form);
+      const request = requestDesdeReglaAgenda(form, regla?.horaSugerida);
       if (!opciones.data?.tiposEntrada.some(item => item.id === request.tipoEntradaAgendaId && item.activo)) throw new Error("Seleccioná un tipo de entrada activo.");
       lock.current = true; onPending(true);
       if (regla) await editar.mutateAsync({ id: regla.reglaVencimientoId, request }); else await crear.mutateAsync(request);
@@ -48,7 +48,7 @@ function Formulario({ regla, onSaved }: { regla?: ReglaVencimientoResponse; onSa
         <div className="space-y-2"><Label htmlFor="regla-computo">Cómputo</Label><select id="regla-computo" className={SELECT_CLASS} value={form.tipoComputo} onChange={e => cambiar("tipoComputo", e.target.value as ReglaAgendaForm["tipoComputo"])}><option value="DiasHabiles">Días hábiles</option><option value="DiasCorridos">Días corridos</option></select></div>
         <div className="space-y-2"><Label htmlFor="regla-sentido">Desde la fecha base</Label><select id="regla-sentido" className={SELECT_CLASS} value={form.sentidoCalculo} onChange={e => cambiar("sentidoCalculo", e.target.value as ReglaAgendaForm["sentidoCalculo"])}><option value="Despues">Después</option><option value="Antes">Antes</option></select></div>
       </div>
-      <div className="grid gap-4 @md:grid-cols-2"><div className="space-y-2"><Label htmlFor="regla-prioridad">Prioridad generada</Label><select id="regla-prioridad" className={SELECT_CLASS} value={form.prioridadGenerada} onChange={e => cambiar("prioridadGenerada", e.target.value as ReglaAgendaForm["prioridadGenerada"])}>{["Baja", "Normal", "Alta", "Urgente"].map(p => <option key={p}>{p}</option>)}</select></div><div className="space-y-2"><Label htmlFor="regla-hora">Hora sugerida</Label><Input id="regla-hora" type="time" step={1} value={form.horaSugerida} onChange={e => cambiar("horaSugerida", e.target.value)} /></div></div>
+      <div className="grid gap-4 @md:grid-cols-2"><div className="space-y-2"><Label htmlFor="regla-prioridad">Prioridad generada</Label><select id="regla-prioridad" className={SELECT_CLASS} value={form.prioridadGenerada} onChange={e => cambiar("prioridadGenerada", e.target.value as ReglaAgendaForm["prioridadGenerada"])}>{["Baja", "Normal", "Alta", "Urgente"].map(p => <option key={p}>{p}</option>)}</select></div><div className="space-y-2"><Label htmlFor="regla-hora">Hora sugerida</Label><Input id="regla-hora" type="time" step={60} placeholder="hh:mm" aria-describedby="regla-hora-ayuda" value={form.horaSugerida} onChange={e => cambiar("horaSugerida", e.target.value)} onBlur={e => { const hora = normalizarHoraRegla(e.target.value); if (hora && hora !== form.horaSugerida) cambiar("horaSugerida", hora); }} /><p id="regla-hora-ayuda" className="text-xs text-muted-foreground">Horas y minutos, por ejemplo 08:30 o 14:45.</p></div></div>
       <label className="flex items-center gap-2 text-sm pointer-coarse:min-h-10"><input type="checkbox" checked={form.activo} onChange={e => cambiar("activo", e.target.checked)} />Regla activa</label>
       <p className="text-xs text-muted-foreground">Los días hábiles excluyen sábados, domingos y días inhábiles registrados. Dejar la hora vacía permite crear un vencimiento sin hora. Los cambios se aplican a futuras generaciones.</p>
     </fieldset>
