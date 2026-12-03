@@ -4,11 +4,11 @@ import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Banknote,
   BriefcaseBusiness,
   CalendarDays,
   Files,
   Folder,
-  HandCoins,
   Home,
   Landmark,
   Loader2,
@@ -64,7 +64,7 @@ const navigationItems = [
   {
     href: "/cobro",
     label: "Expedientes de cobro",
-    icon: HandCoins,
+    icon: Banknote,
     adminOnly: false,
   },
   { href: "/agenda", label: "Agenda", icon: CalendarDays, adminOnly: false },
