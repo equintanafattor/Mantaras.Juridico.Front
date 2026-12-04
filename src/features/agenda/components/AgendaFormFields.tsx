@@ -126,7 +126,7 @@ export default function AgendaFormFields({ form, categoriaId, claseOriginal, esA
     <div className="space-y-3">
       <FechaRapidaAgenda key={fechaPrincipal} campo={fechaPrincipal} label={clase === "vencimiento" ? "¿Cuándo vence?" : "¿Para cuándo?"} value={sinFecha ? "" : form[fechaPrincipal]} error={errores[fechaPrincipal]}
         sinFecha={sinFecha} onSinFecha={clase === "tarea" && ofrecerSinFecha ? () => onChange(elegirSinFecha(form)) : undefined} onChange={valor => onChange(cambiarFechaAgenda(form, fechaPrincipal, valor))} />
-      {sinFecha ? <p className="text-sm text-muted-foreground">{ofrecerSinFecha ? "Queda al final de Pendientes. No puede tener hora, otras fechas, repetición ni avisos." : "Esta tarea no tiene fecha. Para guardar cualquier cambio hay que elegir una."}</p> : null}
+      {sinFecha ? <p className="text-sm text-muted-foreground">{ofrecerSinFecha ? "Queda al final de Próximas. No puede tener hora, otras fechas, repetición ni avisos." : "Esta tarea no tiene fecha. Para guardar cualquier cambio hay que elegir una."}</p> : null}
       <div className="grid grid-cols-2 gap-3 empty:hidden @lg:max-w-96">
         {clase === "evento" ? <>{campoHora("horaInicio", "Desde (opcional)")}{campoHora("horaFin", form.fechaFin && form.fechaFin !== form.fechaInicio ? `Hasta (el ${mostrarFechaAgenda(form.fechaFin)})` : "Hasta (opcional)")}</>
           : clase === "tarea" ? (!sinFecha || form.horaInicio || errores.horaInicio ? campoHora("horaInicio", "Hora (opcional)") : null) : campoHora("horaVencimiento", "Hora límite (opcional)")}

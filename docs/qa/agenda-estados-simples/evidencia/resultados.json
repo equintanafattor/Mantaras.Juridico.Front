@@ -1,0 +1,167 @@
+{
+ "hoy": "2026-12-04",
+ "total": 40,
+ "ok": 40,
+ "resultados": [
+  {
+   "nombre": "Escritorio · la vista se llama «Próximas» y no hay vista «Pendientes»",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Próximas conserva abiertas vencidas, con fecha pasada, futuras y sin fecha; no muestra cerradas",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · una sola advertencia «Venció el DD/MM», sin Pendiente, Atrasada ni Vencida",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · EnCurso y Pospuesta históricas se presentan como pendientes; fecha pasada sin límite no se marca",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · sin desborde horizontal en Próximas",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · detalle: Pendiente, Completar directo y Posponer/Editar/Cancelar en el menú; sin Iniciar ni En curso",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Completar directo desde la lista (desde En curso) y Deshacer",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Posponer un vencimiento: valida la fecha, una sola llamada atómica, mueve el aviso sin ver y no el visto",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Posponer una tarea pasada que estaba Pospuesta: advierte el aviso que queda en el pasado y queda Pendiente",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Cancelar desde el menú",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Editar desde el menú",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Todas: cerradas sin advertencia de vencimiento, sin controles del mes y con paginación del backend",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · filtro «Pendiente»: trae todas las abiertas (también En curso y Pospuesta) con soloAbiertas, sin estados anteriores",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · seguimiento retirado de cobro: sin Reabrir ni Posponer",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · cobro: seguimiento vencido con una sola advertencia y sin Posponer (interfaz y API)",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · entrada generada por regla: sin Posponer (interfaz y API)",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · ficha del cliente: advertencia única y Completar refresca la ficha",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · panel: «Con fecha pasada» en lugar de «Atrasadas» y enlace «Ver próximas»",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · Calendario: botón Hoy fijo y navegación estable",
+   "ok": true
+  },
+  {
+   "nombre": "Escritorio · sin errores de página",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · la vista se llama «Próximas» y no hay vista «Pendientes»",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Próximas conserva abiertas vencidas, con fecha pasada, futuras y sin fecha; no muestra cerradas",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · una sola advertencia «Venció el DD/MM», sin Pendiente, Atrasada ni Vencida",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · EnCurso y Pospuesta históricas se presentan como pendientes; fecha pasada sin límite no se marca",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · sin desborde horizontal en Próximas",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · detalle: Pendiente, Completar directo y Posponer/Editar/Cancelar en el menú; sin Iniciar ni En curso",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Completar directo desde la lista (desde En curso) y Deshacer",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Posponer un vencimiento: valida la fecha, una sola llamada atómica, mueve el aviso sin ver y no el visto",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Posponer una tarea pasada que estaba Pospuesta: advierte el aviso que queda en el pasado y queda Pendiente",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Cancelar desde el menú",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Editar desde el menú",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Todas: cerradas sin advertencia de vencimiento, sin controles del mes y con paginación del backend",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · filtro «Pendiente»: trae todas las abiertas (también En curso y Pospuesta) con soloAbiertas, sin estados anteriores",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · seguimiento retirado de cobro: sin Reabrir ni Posponer",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · cobro: seguimiento vencido con una sola advertencia y sin Posponer (interfaz y API)",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · entrada generada por regla: sin Posponer (interfaz y API)",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · ficha del cliente: advertencia única y Completar refresca la ficha",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · panel: «Con fecha pasada» en lugar de «Atrasadas» y enlace «Ver próximas»",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · Calendario: botón Hoy fijo y navegación estable",
+   "ok": true
+  },
+  {
+   "nombre": "Celular · sin errores de página",
+   "ok": true
+  }
+ ]
+}

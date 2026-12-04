@@ -10,9 +10,10 @@ import { FILTROS_AGENDA_INICIALES, validarFechasFiltros, type FiltrosAgenda } fr
 import type { EstadoEntradaAgenda } from "../types/types";
 import AgendaRelacionFiltro from "./AgendaRelacionFiltro";
 
+// Estados visibles. «Pendiente» trae todas las abiertas (también EnCurso y Pospuesta de datos anteriores):
+// ver parametrosFiltrosAgenda. El estado exacto se conserva en la API y en la auditoría.
 const ESTADOS: { value: EstadoEntradaAgenda; label: string }[] = [
-  { value: "Pendiente", label: "Pendiente" }, { value: "EnCurso", label: "En curso" },
-  { value: "Pospuesta", label: "Pospuesta" }, { value: "Completada", label: "Completada" }, { value: "Cancelada", label: "Cancelada" },
+  { value: "Pendiente", label: "Pendiente" }, { value: "Completada", label: "Completada" }, { value: "Cancelada", label: "Cancelada" },
 ];
 const SELECT_CLASS = "h-9 w-full min-w-0 rounded-md border bg-background px-2 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50";
 

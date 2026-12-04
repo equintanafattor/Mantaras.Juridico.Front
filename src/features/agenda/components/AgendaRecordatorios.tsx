@@ -9,7 +9,7 @@ import { useAtenderRecordatorioAgenda, useCrearRecordatorioAgenda, useRecordator
 import { claseDesdeEntrada } from "../lib/agendaForm";
 import { AVISOS_SOLO_EN_SISTEMA, describirOrigenAviso, entradaCerrada, ESTADO_AVISO, fechaHoraAviso } from "../lib/avisosAgenda";
 import { BORRADOR_AVISO, requestDesdeBorrador } from "../lib/borradorAviso";
-import { NOMBRES_ESTADO_AGENDA } from "../lib/estadosAgenda";
+import { estadoVisibleAgenda } from "../lib/estadosAgenda";
 import type { EntradaAgendaResponse, EstadoRecordatorioAgenda, OpcionAgendaResponse } from "../types/types";
 
 import CuandoAviso from "./CuandoAviso";
@@ -45,7 +45,7 @@ export default function AgendaRecordatorios({ entrada, disabled, nombresUsuarios
   async function marcarVisto(id: number) {
     if (bloqueado || lock.current) return;
     lock.current = true; setError(undefined); setMensaje(undefined); setAtendiendoId(id); onPending(true);
-    try { await atender.mutateAsync(id); setPage(1); setMensaje(`Aviso marcado como visto. La entrada sigue ${NOMBRES_ESTADO_AGENDA[entrada.estado].toLowerCase()}.`); }
+    try { await atender.mutateAsync(id); setPage(1); setMensaje(`Aviso marcado como visto. La entrada sigue ${estadoVisibleAgenda(entrada.estado).toLowerCase()}.`); }
     catch (err) { setError(err instanceof Error ? err.message : "No pudimos marcar el aviso como visto."); }
     finally { lock.current = false; setAtendiendoId(undefined); onPending(false); }
   }
@@ -54,7 +54,7 @@ export default function AgendaRecordatorios({ entrada, disabled, nombresUsuarios
     <div className="space-y-1 rounded-md bg-muted/40 p-3 text-xs text-muted-foreground">
       <p>{AVISOS_SOLO_EN_SISTEMA}</p>
       <p>«Marcar como visto» sólo registra que alguien lo vio: <strong className="font-medium text-foreground">no completa la entrada</strong>. Horarios de Argentina.</p>
-      {cerrada ? <p className="text-foreground">Esta entrada está {NOMBRES_ESTADO_AGENDA[entrada.estado].toLowerCase()}: sus avisos ya no aparecen en Pendientes, pero se conservan acá.</p> : null}
+      {cerrada ? <p className="text-foreground">Esta entrada está {estadoVisibleAgenda(entrada.estado).toLowerCase()}: sus avisos ya no aparecen en Próximas, pero se conservan acá.</p> : null}
     </div>
     <div className="flex flex-wrap items-end justify-between gap-2">
       <div className="min-w-0 flex-1 space-y-2 @lg:max-w-64"><Label htmlFor="agenda-recordatorios-estado">Mostrar</Label><select id="agenda-recordatorios-estado" value={estado} disabled={bloqueado} className={SELECT_CLASS} onChange={e => { setEstado(e.target.value as EstadoRecordatorioAgenda | ""); setPage(1); }}><option value="">Todos los avisos</option><option value="Pendiente">Programados (todavía no llegaron)</option><option value="Vencido">Pendientes de ver</option><option value="Atendido">Vistos</option></select></div>

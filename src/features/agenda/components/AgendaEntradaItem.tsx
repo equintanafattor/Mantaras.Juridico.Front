@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { TACTIL } from "@/lib/tactil";
 import { useCambiarEstadoAgenda } from "../hooks/useAgenda";
+import { puedeReabrirAgenda } from "../lib/estadosAgenda";
 import { cuandoAgenda, estaAbierta, situacionAgenda } from "../lib/situacionAgenda";
 import type { EntradaAgendaListadoResponse, EstadoEntradaAgenda, RelacionAgendaResponse } from "../types/types";
 import { EstadoEtiqueta, PrioridadEtiqueta, SituacionEtiqueta } from "./AgendaEtiquetas";
@@ -69,8 +70,9 @@ export function useCompletarAgenda() {
     if (pendienteId !== undefined) return;
     setPendienteId(entrada.entradaAgendaId); setAviso(undefined);
     try {
-      await mutation.mutateAsync({ id: entrada.entradaAgendaId, request: { estado: "Completada" } });
-      setAviso({ tipo: "ok", texto: `Completada: «${entrada.titulo}».`, deshacer: { id: entrada.entradaAgendaId, estado: "Pendiente" } });
+      const actualizada = await mutation.mutateAsync({ id: entrada.entradaAgendaId, request: { estado: "Completada" } });
+      // Deshacer sólo si la API permite reabrirla (un seguimiento retirado de cobro no lo permite).
+      setAviso({ tipo: "ok", texto: `Completada: «${entrada.titulo}».`, deshacer: puedeReabrirAgenda(actualizada.transicionesPermitidas) ? { id: entrada.entradaAgendaId, estado: "Pendiente" } : undefined });
     } catch (err) {
       setAviso({ tipo: "error", texto: `No pudimos completar «${entrada.titulo}». ${err instanceof Error ? err.message : "Probá de nuevo en unos segundos."}` });
     } finally { setPendienteId(undefined); }

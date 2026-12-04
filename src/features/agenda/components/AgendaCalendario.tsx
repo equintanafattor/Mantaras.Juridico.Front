@@ -24,10 +24,11 @@ function Elemento({ elemento, onSelect, envolver = false }: { elemento: Elemento
   const { entrada, esVencimiento } = elemento;
   const hora = esVencimiento ? entrada.horaVencimiento : entrada.horaInicio;
   const cerrada = !estaAbierta(entrada.estado);
-  const Icono = cerrada ? CheckCircle2 : (entrada.estaVencida && esVencimiento) || entrada.estaAtrasada ? AlertTriangle : esVencimiento ? CalendarClock : null;
-  const etiqueta = cerrada ? (entrada.estado === "Completada" ? "Completada" : "Cancelada") : esVencimiento ? (entrada.estaVencida ? "Vencida" : "Vence") : entrada.estaAtrasada ? "Atrasada" : null;
+  // Una sola advertencia: la de una fecha límite real que ya pasó. Un evento o tarea con fecha pasada no se marca.
+  const Icono = cerrada ? CheckCircle2 : entrada.estaVencida && esVencimiento ? AlertTriangle : esVencimiento ? CalendarClock : null;
+  const etiqueta = cerrada ? (entrada.estado === "Completada" ? "Completada" : "Cancelada") : esVencimiento ? (entrada.estaVencida ? "Venció" : "Vence") : null;
   return (
-    <button type="button" onClick={onSelect} title={`${etiqueta ? `${etiqueta}: ` : ""}${entrada.titulo}`} className={cn("w-full min-w-0 rounded-md border-l-2 text-left focus-visible:outline-2 focus-visible:outline-ring", envolver ? "min-h-11 px-3 py-2 text-sm" : "px-2 py-1 text-xs pointer-coarse:min-h-11", cerrada ? "border-muted-foreground/40 bg-muted text-muted-foreground" : esVencimiento || entrada.estaAtrasada ? "border-destructive bg-destructive/10 text-foreground" : "border-primary bg-primary/10 text-foreground")}>
+    <button type="button" onClick={onSelect} title={`${etiqueta ? `${etiqueta}: ` : ""}${entrada.titulo}`} className={cn("w-full min-w-0 rounded-md border-l-2 text-left focus-visible:outline-2 focus-visible:outline-ring", envolver ? "min-h-11 px-3 py-2 text-sm" : "px-2 py-1 text-xs pointer-coarse:min-h-11", cerrada ? "border-muted-foreground/40 bg-muted text-muted-foreground" : esVencimiento ? "border-destructive bg-destructive/10 text-foreground" : "border-primary bg-primary/10 text-foreground")}>
       {etiqueta || hora ? <span className={cn("flex items-center gap-1 font-medium", envolver ? "text-xs" : "text-[10px]")}>{Icono ? <Icono className="size-3" aria-hidden="true" /> : null}{etiqueta}{etiqueta && hora ? " · " : ""}{hora ? hora.slice(0, 5) : ""}</span> : null}
       <span className={cn("block", envolver ? "break-words" : "truncate", cerrada && "line-through")}>{entrada.titulo}</span>
     </button>

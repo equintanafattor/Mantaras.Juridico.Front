@@ -17,10 +17,14 @@ export const FILTROS_AGENDA_INICIALES: FiltrosAgenda = {
   busqueda: "", estado: "", tipoEntradaAgendaId: null, responsableId: null,
   cliente: null, caso: null, expediente: null, desde: "", hasta: "",
 };
+// «Pendiente» es el estado visible de toda entrada abierta (Pendiente, EnCurso o Pospuesta en la API):
+// se pide con soloAbiertas, no con el estado exacto. Completada y Cancelada se piden tal cual.
 export function parametrosFiltrosAgenda(filtros: FiltrosAgenda): BuscarAgendaRequest {
+  const abiertas = filtros.estado === "Pendiente" || filtros.estado === "EnCurso" || filtros.estado === "Pospuesta";
   return {
     busqueda: filtros.busqueda.trim() || undefined,
-    estado: filtros.estado || undefined,
+    estado: abiertas ? undefined : filtros.estado || undefined,
+    ...(abiertas ? { soloAbiertas: true } : {}),
     tipoEntradaAgendaId: filtros.tipoEntradaAgendaId ?? undefined,
     responsableId: filtros.responsableId ?? undefined,
     clienteId: filtros.cliente?.id,

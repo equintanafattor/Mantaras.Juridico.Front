@@ -1,0 +1,264 @@
+{
+ "escritorio": {
+  "sello": "QAESMX91SC67",
+  "cliente": 6,
+  "ids": {
+   "vencida": 88,
+   "vencidaEnCurso": 86,
+   "pasadaPospuesta": 87,
+   "pronto": 90,
+   "adelante": 93,
+   "sinFecha": 91,
+   "completadaVencida": 89,
+   "cancelada": 97,
+   "completar": 96,
+   "posponer": 99,
+   "posponerPasada": 94,
+   "cancelar": 92,
+   "editar": 95,
+   "ficha": 98,
+   "regla": 100
+  },
+  "aviso": {
+   "recordatorioAgendaId": 26,
+   "entradaAgendaId": 99,
+   "entradaTitulo": "QAESMX91SC67 posponer vencimiento",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pendiente",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-12-05T12:00:00Z",
+   "estado": "Pendiente",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:57:05.4126351Z",
+   "activo": true
+  },
+  "visto": {
+   "recordatorioAgendaId": 27,
+   "entradaAgendaId": 99,
+   "entradaTitulo": "QAESMX91SC67 posponer vencimiento",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pendiente",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-12-03T12:00:00Z",
+   "estado": "Vencido",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:57:05.4335871Z",
+   "activo": true
+  },
+  "avisoPasado": {
+   "recordatorioAgendaId": 28,
+   "entradaAgendaId": 94,
+   "entradaTitulo": "QAESMX91SC67 posponer tarea pasada",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pospuesta",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-11-23T12:00:00Z",
+   "estado": "Vencido",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:57:05.4634016Z",
+   "activo": true
+  },
+  "regla": {
+   "id": 7,
+   "titulo": "QAESMX91SC67 regla"
+  },
+  "cobro": {
+   "id": 11,
+   "envio": {
+    "envioCobroExpedienteId": 11,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 17,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 101,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:57:05.5699416Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  },
+  "retirado": {
+   "id": 12,
+   "envio": {
+    "envioCobroExpedienteId": 12,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 18,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 102,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:57:05.6499419Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  }
+ },
+ "movil": {
+  "sello": "QAESMX91SQ97",
+  "cliente": 7,
+  "ids": {
+   "vencida": 103,
+   "vencidaEnCurso": 106,
+   "pasadaPospuesta": 104,
+   "pronto": 105,
+   "adelante": 110,
+   "sinFecha": 107,
+   "completadaVencida": 108,
+   "cancelada": 109,
+   "completar": 114,
+   "posponer": 115,
+   "posponerPasada": 111,
+   "cancelar": 116,
+   "editar": 112,
+   "ficha": 113,
+   "regla": 117
+  },
+  "aviso": {
+   "recordatorioAgendaId": 31,
+   "entradaAgendaId": 115,
+   "entradaTitulo": "QAESMX91SQ97 posponer vencimiento",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pendiente",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-12-05T12:00:00Z",
+   "estado": "Pendiente",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:57:23.0746629Z",
+   "activo": true
+  },
+  "visto": {
+   "recordatorioAgendaId": 32,
+   "entradaAgendaId": 115,
+   "entradaTitulo": "QAESMX91SQ97 posponer vencimiento",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pendiente",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-12-03T12:00:00Z",
+   "estado": "Vencido",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:57:23.0881682Z",
+   "activo": true
+  },
+  "avisoPasado": {
+   "recordatorioAgendaId": 33,
+   "entradaAgendaId": 111,
+   "entradaTitulo": "QAESMX91SQ97 posponer tarea pasada",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pospuesta",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-11-23T12:00:00Z",
+   "estado": "Vencido",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:57:23.1095987Z",
+   "activo": true
+  },
+  "regla": {
+   "id": 8,
+   "titulo": "QAESMX91SQ97 regla"
+  },
+  "cobro": {
+   "id": 13,
+   "envio": {
+    "envioCobroExpedienteId": 13,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 20,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 118,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:57:23.1959887Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  },
+  "retirado": {
+   "id": 14,
+   "envio": {
+    "envioCobroExpedienteId": 14,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 21,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 119,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:57:23.3051593Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  }
+ }
+}

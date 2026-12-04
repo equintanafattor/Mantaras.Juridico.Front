@@ -9,7 +9,7 @@ import { estaSinFecha, type AgendaForm } from "../lib/agendaForm";
 import { fechasAvisoDesdeForm } from "../lib/borradorAviso";
 import type { CrearRecordatorioAgendaRequest, ReglaVencimientoResponse } from "../types/types";
 
-const SOLO_EN_SISTEMA = "Aparecen dentro del sistema (Agenda › Pendientes y panel de inicio), no por correo ni WhatsApp. Horarios de Argentina.";
+const SOLO_EN_SISTEMA = "Aparecen dentro del sistema (Agenda › Próximas y panel de inicio), no por correo ni WhatsApp. Horarios de Argentina.";
 
 function Recuadro({ children, accion, titulo = "Cuándo aparecerán los avisos" }: { children: ReactNode; accion?: ReactNode; titulo?: string }) {
   return <section aria-labelledby="agenda-form-resumen-avisos" className="space-y-2 rounded-md border bg-muted/30 p-3 text-sm">

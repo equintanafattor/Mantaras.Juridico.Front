@@ -34,7 +34,7 @@ export const BASE_AVISO: Record<BaseCalculoRecordatorioAgenda, string> = {
 export const HORA_AVISO_SIN_HORA = "09:00";
 
 export const AVISOS_SOLO_EN_SISTEMA =
-  "Los avisos aparecen dentro del sistema (en Agenda › Pendientes y en el panel de inicio) cuando llega su fecha. No se envían por correo ni por WhatsApp.";
+  "Los avisos aparecen dentro del sistema (en Agenda › Próximas y en el panel de inicio) cuando llega su fecha. No se envían por correo ni por WhatsApp.";
 
 const ZONA = "America/Argentina/Buenos_Aires";
 const FORMATO = new Intl.DateTimeFormat("es-AR", {
