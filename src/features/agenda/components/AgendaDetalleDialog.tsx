@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CalendarX2, Check, ChevronDown, Pencil, Repeat, RotateCcw } from "lucide-react";
+import { CalendarClock, CalendarX2, Check, ChevronDown, CircleSlash, Pencil, Repeat, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DIALOG_PANEL, DIALOG_PANEL_ENCABEZADO, DIALOG_PIE, Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -10,11 +10,14 @@ import { TACTIL } from "@/lib/tactil";
 import { cn } from "@/lib/utils";
 import { useCambiarEstadoAgenda, useEntradaAgenda } from "../hooks/useAgenda";
 import { fechaHoyAgenda } from "../lib/agendaForm";
-import { accionesEstadoAgenda, mostrarFechaAuditoriaAgenda, NOMBRES_ESTADO_AGENDA, relacionesDetalleAgenda } from "../lib/estadosAgenda";
+import { accionesEstadoAgenda, estadoVisibleAgenda, mostrarFechaAuditoriaAgenda, relacionesDetalleAgenda } from "../lib/estadosAgenda";
+import { fechaActualPosponer, puedePosponerAgenda } from "../lib/posponerAgenda";
+import { mostrarFechaAgenda } from "../lib/periodoAgenda";
 import { estaAbierta, fechaHoraLarga, SIN_FECHA, situacionAgenda } from "../lib/situacionAgenda";
 import { useOpcionesAgenda } from "../hooks/useOpcionesAgenda";
 import type { ResumenEntradaAgenda, EstadoEntradaAgenda, RelacionAgendaResponse } from "../types/types";
 import AgendaRecordatorios from "./AgendaRecordatorios";
+import PosponerAgendaDialog from "./PosponerAgendaDialog";
 import { EstadoEtiqueta, PrioridadEtiqueta, SituacionEtiqueta } from "./AgendaEtiquetas";
 
 const ENLACE = "break-words text-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring";
@@ -35,6 +38,7 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
   const opciones = useOpcionesAgenda();
   const cambiarEstado = useCambiarEstadoAgenda();
   const [recordatoriosPendientes, setRecordatoriosPendientes] = useState(false);
+  const [posponiendo, setPosponiendo] = useState(false);
   const ocupado = cambiarEstado.isPending || recordatoriosPendientes;
   const [mensaje, setMensaje] = useState<string>();
   const [error, setError] = useState<string>();
@@ -52,14 +56,16 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
       await cambiarEstado.mutateAsync({ id: entrada.entradaAgendaId, request: { estado } });
       onStateChanged?.();
       setMasAcciones(false);
-      setMensaje(estado === "Completada" ? "Listo: quedó completada." : estado === "Pendiente" ? "Se volvió a abrir como pendiente." : `Estado actualizado: ${NOMBRES_ESTADO_AGENDA[estado]}.`);
+      setMensaje(estado === "Completada" ? "Listo: quedó completada." : estado === "Pendiente" ? "Se volvió a abrir como pendiente." : "Quedó cancelada. Podés reabrirla si hace falta.");
     } catch (err) { setError(`No pudimos cambiar el estado. ${err instanceof Error ? err.message : "Probá de nuevo."}`); }
     finally { setObjetivo(undefined); }
   }
 
-  const acciones = data ? accionesEstadoAgenda(data.estado, data.transicionesPermitidas ?? []) : [];
-  const principal = acciones.find(item => item.estado === "Completada") ?? acciones.find(item => item.estado === "Pendiente");
-  const otras = acciones.filter(item => item !== principal);
+  // Completar (o Reabrir) es la acción principal; Posponer, Editar y Cancelar van en el menú.
+  const { principal, cancelar } = data ? accionesEstadoAgenda(data.estado, data.transicionesPermitidas ?? []) : {};
+  // Cobro y reglas: la API informa puedePosponer=false; en un seguimiento de cobro tampoco se ofrece aunque una API anterior lo informe.
+  const puedePosponer = data ? puedePosponerAgenda(data, requiereVencimiento) : false;
+  const editar = () => data && onEdit({ ...entrada, titulo: data.titulo, tipoEntradaNombre: data.tipoEntradaNombre, clientes: data.clientes ?? entrada.clientes, casos: data.casos ?? entrada.casos, expedientes: data.expedientes ?? entrada.expedientes, responsables: data.responsables ?? entrada.responsables });
   const situacion = data ? situacionAgenda(data, hoy) : null;
   const faltaVencimiento = requiereVencimiento && data !== undefined && !data.fechaVencimiento;
   const nombreResponsable = (id: number) => data?.responsables?.find(item => item.id === id)?.nombre ?? opciones.data?.responsables.find(item => item.id === id)?.nombre ?? entrada.responsables.find(item => item.id === id)?.nombre ?? "Usuario no disponible";
@@ -86,13 +92,19 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
           {principal ? <Button disabled={bloqueado} variant={principal.estado === "Completada" ? "default" : "outline"} onClick={() => void cambiar(principal.estado)}>
             {principal.estado === "Completada" ? <Check /> : <RotateCcw />}{cambiarEstado.isPending && objetivo === principal.estado ? "Guardando…" : principal.label}
           </Button> : null}
-          <Button variant="outline" disabled={bloqueado} onClick={() => onEdit({ ...entrada, titulo: data.titulo, tipoEntradaNombre: data.tipoEntradaNombre, clientes: data.clientes ?? entrada.clientes, casos: data.casos ?? entrada.casos, expedientes: data.expedientes ?? entrada.expedientes, responsables: data.responsables ?? entrada.responsables })}><Pencil />Editar</Button>
-          {otras.length > 0 ? <Button variant="ghost" aria-expanded={masAcciones} aria-controls="agenda-detalle-mas" disabled={bloqueado} onClick={() => setMasAcciones(!masAcciones)}>Más acciones<ChevronDown className={cn("transition-transform", masAcciones && "rotate-180")} /></Button> : null}
-          {masAcciones ? <div id="agenda-detalle-mas" className="flex w-full flex-wrap gap-2 rounded-md border bg-muted/30 p-2">
-            {otras.map(item => <Button key={item.estado} size="sm" variant={item.estado === "Cancelada" ? "destructive" : "outline"} disabled={bloqueado} onClick={() => void cambiar(item.estado)}>{cambiarEstado.isPending && objetivo === item.estado ? "Guardando…" : item.label}</Button>)}
-            <p className="w-full text-xs text-muted-foreground">Posponer sólo cambia el estado. Para mover la fecha, usá Editar.</p>
+          <Button variant="outline" aria-expanded={masAcciones} aria-controls="agenda-detalle-mas" disabled={bloqueado} onClick={() => setMasAcciones(!masAcciones)}>Más acciones<ChevronDown className={cn("transition-transform", masAcciones && "rotate-180")} /></Button>
+          {masAcciones ? <div id="agenda-detalle-mas" role="group" aria-label="Más acciones" className="flex w-full flex-col gap-1 rounded-md border bg-muted/30 p-1.5 @sm:flex-row @sm:flex-wrap">
+            {puedePosponer ? <Button variant="ghost" className="justify-start" disabled={bloqueado} onClick={() => { setMensaje(undefined); setError(undefined); setPosponiendo(true); }}><CalendarClock />Posponer…</Button> : null}
+            <Button variant="ghost" className="justify-start" disabled={bloqueado} onClick={editar}><Pencil />Editar</Button>
+            {cancelar ? <Button variant="ghost" className="justify-start text-destructive hover:text-destructive" disabled={bloqueado} onClick={() => void cambiar(cancelar.estado)}><CircleSlash />{cambiarEstado.isPending && objetivo === cancelar.estado ? "Guardando…" : cancelar.label}</Button> : null}
           </div> : null}
         </section>
+        {posponiendo ? <PosponerAgendaDialog entrada={data} onClose={() => setPosponiendo(false)} onPospuesta={(actualizada, movidos) => {
+          setPosponiendo(false); setMasAcciones(false); onStateChanged?.();
+          const nueva = fechaActualPosponer(actualizada);
+          const avisos = movidos === 0 ? "" : movidos === 1 ? " Se movió 1 aviso." : ` Se movieron ${movidos} avisos.`;
+          setMensaje(`${nueva ? `Pospuesta para el ${mostrarFechaAgenda(nueva)}` : "Pospuesta"}. Sigue pendiente.${avisos}`);
+        }} /> : null}
         {mensaje ? <p role="status" className="rounded-md border border-emerald-600/30 bg-emerald-50/60 px-3 py-2 text-sm dark:bg-emerald-950/20">{mensaje}</p> : null}
         {error ? <div role="alert" className="space-y-2 rounded-md border border-destructive/40 px-3 py-2 text-sm text-destructive"><p className="whitespace-pre-wrap">{error}</p><Button variant="outline" size="sm" disabled={bloqueado} onClick={() => void detalle.refetch()}>Actualizar detalle</Button></div> : null}
 
@@ -125,7 +137,7 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
           </div> : null}
         </section>
 
-        <p className="text-xs text-muted-foreground">N.º {data.entradaAgendaId} · Creada el {mostrarFechaAuditoriaAgenda(data.fechaCreacion)}{data.fechaModificacion ? ` · Última modificación: ${mostrarFechaAuditoriaAgenda(data.fechaModificacion)}` : ""} · Horarios de Argentina{estaAbierta(data.estado) ? "" : ` · ${NOMBRES_ESTADO_AGENDA[data.estado]}`}</p>
+        <p className="text-xs text-muted-foreground">N.º {data.entradaAgendaId} · Creada el {mostrarFechaAuditoriaAgenda(data.fechaCreacion)}{data.fechaModificacion ? ` · Última modificación: ${mostrarFechaAuditoriaAgenda(data.fechaModificacion)}` : ""} · Horarios de Argentina{estaAbierta(data.estado) ? "" : ` · ${estadoVisibleAgenda(data.estado)}`}</p>
       </div> : null}
       </DialogBody>
       <div className={DIALOG_PIE}><Button variant="outline" disabled={ocupado} onClick={onClose}>Cerrar</Button></div>

@@ -19,7 +19,7 @@ import MensajeGuardado from "./MensajeGuardado";
 
 const MAXIMO = 6;
 
-// Pendientes de la ficha: lo vencido o atrasado primero, después lo próximo.
+// Entradas abiertas de la ficha: lo vencido o con fecha pasada primero, después lo próximo.
 export default function AgendaContexto({ contexto, activo }: { contexto: ContextoAgenda; activo: boolean }) {
   const consulta = useAgendaPendientes(filtrosAgendaContexto(contexto), { diasAdelante: null });
   const { completar, pendienteId, aviso } = useCompletarAgenda();

@@ -21,14 +21,15 @@ export default function AgendaResumenPanel({ agenda, onSelect }: { agenda: Panel
   const hoy = fechaHoyAgenda();
   const metricas = [
     { label: "Vencidas", value: agenda.vencidos, alerta: true },
-    { label: "Atrasadas", value: agenda.atrasados ?? 0, alerta: true },
+    // Mismo dato que antes (atrasados: abiertas sin fecha límite con fecha pasada). Sin alarma: no están vencidas.
+    { label: "Con fecha pasada", value: agenda.atrasados ?? 0, alerta: false },
     { label: "Hoy", value: agenda.hoy, alerta: false },
     { label: "Próximas", value: agenda.proximos, alerta: false },
   ];
   return <section className={cn("@container overflow-hidden rounded-lg border border-primary/25 bg-card shadow-sm", TACTIL)} aria-labelledby="panel-agenda">
     <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary/40 p-5 sm:px-6">
       <h2 id="panel-agenda" className="flex items-center gap-2 text-lg font-semibold"><CalendarDays className="size-5 text-primary" aria-hidden="true" />Agenda pendiente</h2>
-      <Link href="/agenda" className="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-10">Ver pendientes</Link>
+      <Link href="/agenda" className="inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:min-h-10">Ver próximas</Link>
     </header>
     <div className="space-y-4 p-5 sm:px-6">
       <dl className="grid grid-cols-2 gap-2 @lg:grid-cols-4">{metricas.map(item => {
@@ -40,7 +41,7 @@ export default function AgendaResumenPanel({ agenda, onSelect }: { agenda: Panel
       })}</dl>
       <AvisosPendientesDeVer onDetail={onSelect} limite={5} className="p-3" />
       <h3 className="text-sm font-semibold">Hoy y lo que viene</h3>
-      {agenda.elementosProximos.length === 0 ? <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">Nada para hoy ni para los próximos días.{agenda.vencidos + (agenda.atrasados ?? 0) > 0 ? " Revisá lo vencido o atrasado en Agenda." : ""}</p> : <ul className="divide-y rounded-md border">{agenda.elementosProximos.map(item => {
+      {agenda.elementosProximos.length === 0 ? <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">Nada para hoy ni para los próximos días.{agenda.vencidos + (agenda.atrasados ?? 0) > 0 ? " Revisá lo vencido o con fecha pasada en Agenda › Próximas." : ""}</p> : <ul className="divide-y rounded-md border">{agenda.elementosProximos.map(item => {
         const hora = mostrarHora(item.horaReferencia);
         return <li key={item.entradaAgendaId} className="space-y-1 p-3">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground"><time dateTime={item.fechaReferencia} className={cn("font-medium", item.esDeHoy && "text-foreground")}>{item.esDeHoy ? "Hoy" : cuando(item.fechaReferencia, hoy)}{hora ? ` · ${hora}` : ""}</time><span aria-hidden="true">·</span><span>{item.tipoEntradaNombre}</span><EstadoEtiqueta estado={item.estado} /><PrioridadEtiqueta prioridad={item.prioridad} /></p>

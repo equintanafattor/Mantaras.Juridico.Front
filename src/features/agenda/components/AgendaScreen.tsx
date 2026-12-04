@@ -22,10 +22,11 @@ import AgendaFormDialog, { type EditorAgenda } from "./AgendaFormDialog";
 import AgendaPendientes from "./AgendaPendientes";
 import MensajeGuardado from "./MensajeGuardado";
 
-type VistaAgenda = "pendientes" | "calendario" | "todas";
+// «Próximas» (antes «Pendientes»): todo lo abierto, también con fecha pasada o sin fecha.
+type VistaAgenda = "proximas" | "calendario" | "todas";
 const PAGE_SIZE = 20;
 const VISTAS: { id: VistaAgenda; label: string; icono: typeof List }[] = [
-  { id: "pendientes", label: "Pendientes", icono: ListChecks },
+  { id: "proximas", label: "Próximas", icono: ListChecks },
   { id: "calendario", label: "Calendario", icono: CalendarDays },
   { id: "todas", label: "Todas", icono: List },
 ];
@@ -86,7 +87,7 @@ function ListadoTodas({ filtros, page, setPage, onDetail }: { filtros: FiltrosAg
 
 export default function AgendaScreen() {
   const [mes, setMes] = useState(mesActualArgentina);
-  const [vista, setVista] = useState<VistaAgenda>("pendientes");
+  const [vista, setVista] = useState<VistaAgenda>("proximas");
   const [page, setPage] = useState(1);
   const [editor, setEditor] = useState<EditorAgenda>();
   const [detalle, setDetalle] = useState<ResumenEntradaAgenda>();
@@ -128,9 +129,9 @@ export default function AgendaScreen() {
         </div>
         </div>
 
-      <AgendaFiltros key={vista} value={filtros} campos={{ estado: vista !== "pendientes", fechas: vista === "todas" }} onApply={(next) => { setFiltros(next); setPage(1); }} />
+      <AgendaFiltros key={vista} value={filtros} campos={{ estado: vista !== "proximas", fechas: vista === "todas" }} onApply={(next) => { setFiltros(next); setPage(1); }} />
 
-      {vista === "pendientes" ? <AgendaPendientes filtros={{ ...filtros, estado: "", desde: "", hasta: "" }} onDetail={setDetalle} onAgregar={agregar} />
+      {vista === "proximas" ? <AgendaPendientes filtros={{ ...filtros, estado: "", desde: "", hasta: "" }} onDetail={setDetalle} onAgregar={agregar} />
         : vista === "calendario" ? <section aria-labelledby="agenda-mes-titulo" className="space-y-3">
           <h2 id="agenda-mes-titulo" className="text-lg font-semibold first-letter:uppercase">{nombreMes(mes)}</h2>
           <NavegacionMes mes={mes} onCambiar={cambiarMes} />

@@ -16,7 +16,7 @@ function resumenDesdeAviso(id: number, titulo: string, tipo: string, conocidas: 
 
 /**
  * Avisos cuya fecha ya llegó y que nadie marcó como vistos, de entradas abiertas.
- * Es el mismo bloque en Agenda › Pendientes y en el panel de inicio.
+ * Es el mismo bloque en Agenda › Próximas y en el panel de inicio.
  * Marcar como visto no cambia la entrada; abrir el aviso tampoco lo marca.
  */
 export default function AvisosPendientesDeVer({ conocidas = [], onDetail, limite = 10, className }: { conocidas?: EntradaAgendaListadoResponse[]; onDetail: (entrada: ResumenEntradaAgenda) => void; limite?: number; className?: string }) {

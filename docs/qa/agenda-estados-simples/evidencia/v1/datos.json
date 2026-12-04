@@ -1,0 +1,182 @@
+{
+ "escritorio": {
+  "sello": "QAESMX912X1O",
+  "cliente": 11,
+  "ids": {
+   "vencida": 160,
+   "vencidaEnCurso": 164,
+   "pasadaPospuesta": 166,
+   "pronto": 162,
+   "adelante": 161,
+   "sinFecha": 163,
+   "completadaVencida": 172,
+   "cancelada": 168,
+   "completar": 169,
+   "posponer": 173,
+   "posponerPasada": 165,
+   "cancelar": 170,
+   "editar": 171,
+   "ficha": 167
+  },
+  "aviso": {
+   "recordatorioAgendaId": 30,
+   "entradaAgendaId": 173,
+   "entradaTitulo": "QAESMX912X1O posponer vencimiento",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pendiente",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-12-05T12:00:00Z",
+   "estado": "Pendiente",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:37:19.4598611Z",
+   "activo": true
+  },
+  "cobro": {
+   "id": 20,
+   "envio": {
+    "envioCobroExpedienteId": 20,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 20,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 174,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:37:19.5839339Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  },
+  "retirado": {
+   "id": 21,
+   "envio": {
+    "envioCobroExpedienteId": 21,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 21,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 175,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:37:19.708435Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  }
+ },
+ "movil": {
+  "sello": "QAESMX9136WH",
+  "cliente": 12,
+  "ids": {
+   "vencida": 177,
+   "vencidaEnCurso": 176,
+   "pasadaPospuesta": 178,
+   "pronto": 179,
+   "adelante": 180,
+   "sinFecha": 183,
+   "completadaVencida": 181,
+   "cancelada": 182,
+   "completar": 184,
+   "posponer": 185,
+   "posponerPasada": 187,
+   "cancelar": 186,
+   "editar": 188,
+   "ficha": 189
+  },
+  "aviso": {
+   "recordatorioAgendaId": 33,
+   "entradaAgendaId": 185,
+   "entradaTitulo": "QAESMX9136WH posponer vencimiento",
+   "tipoEntradaNombre": "Audiencia o turno",
+   "tipoEntradaColor": "purple",
+   "entradaEstado": "Pendiente",
+   "canal": "Interno",
+   "fechaProgramadaUtc": "2026-12-05T12:00:00Z",
+   "estado": "Pendiente",
+   "atendido": false,
+   "fechaAtendidoUtc": null,
+   "origen": "Manual",
+   "origenId": null,
+   "origenNombre": null,
+   "fechaCreacion": "2026-12-04T13:37:31.5608216Z",
+   "activo": true
+  },
+  "cobro": {
+   "id": 22,
+   "envio": {
+    "envioCobroExpedienteId": 22,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 22,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 190,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:37:31.635126Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  },
+  "retirado": {
+   "id": 23,
+   "envio": {
+    "envioCobroExpedienteId": 23,
+    "tipoDocumento": "Cedula",
+    "fechaEnvio": "2025-01-15",
+    "agendaGeneracionReglaId": 23,
+    "reglaVencimientoId": 1,
+    "entradaAgendaId": 191,
+    "fechaVencimiento": "2025-07-02",
+    "fechaSeguimiento": "2025-07-02",
+    "estadoSeguimiento": "Pendiente",
+    "diasParaSeguimiento": -520,
+    "seguimientoVencido": true,
+    "advertencias": [
+     {
+      "codigo": "DiasInhabiles.AnioSinCalendario",
+      "mensaje": "El cálculo usa días hábiles de 2025, pero ese año no tiene calendario de feriados importado. Revisá la fecha calculada.",
+      "anio": 2025
+     }
+    ],
+    "fechaRegistro": "2026-12-04T13:37:31.6969402Z",
+    "retirado": false,
+    "fechaRetiro": null
+   }
+  }
+ }
+}

@@ -74,6 +74,27 @@ export type CambiarEstadoAgendaRequest = {
   estado: EstadoEntradaAgenda;
 };
 
+// POST /api/agenda/{id}/posponer: mueve la fecha, deja la entrada en Pendiente y corre los avisos no vistos
+// los mismos días, en una sola operación. Sin hora: las horas se conservan.
+export type PosponerAgendaRequest = {
+  fecha: string;
+};
+
+// GET /api/agenda/{id}/posponer/vista-previa?fecha=: valida igual que el POST (mismos errores) sin guardar nada.
+export type VistaPreviaPosponerAgendaResponse = {
+  fecha: string;
+  campo: "FechaVencimiento" | "FechaInicio" | "SinFecha";
+  // Cómo quedarían.
+  fechaInicio: string | null;
+  fechaFin: string | null;
+  fechaVencimiento: string | null;
+  avisosAMover: number;
+  avisosACrear: number;
+  // De los movidos y creados, cuántos quedan con fecha programada <= ahora. No bloquea.
+  avisosEnElPasado: number;
+  avisosVistosSinCambios: number;
+};
+
 export type CrearRecordatorioAgendaRequest = {
   baseCalculo: BaseCalculoRecordatorioAgenda;
   minutosAnticipacion: number;
@@ -165,6 +186,8 @@ export type EntradaAgendaListadoResponse = {
   // Abierta, sin vencimiento y con (fechaFin ?? fechaInicio) anterior a hoy.
   estaAtrasada: boolean;
   transicionesPermitidas: EstadoEntradaAgenda[];
+  // true si está abierta y no es de cobro ni generada por regla (POST /posponer). Ausente en una API anterior: no se ofrece.
+  puedePosponer?: boolean;
   clientes: RelacionAgendaResponse[];
   casos: RelacionAgendaResponse[];
   expedientes: RelacionAgendaResponse[];
@@ -202,6 +225,8 @@ export type EntradaAgendaResponse = {
   proximaAVencer: boolean;
   estaAtrasada: boolean;
   transicionesPermitidas: EstadoEntradaAgenda[];
+  // true si está abierta y no es de cobro ni generada por regla (POST /posponer). Ausente en una API anterior: no se ofrece.
+  puedePosponer?: boolean;
   zonaHoraria: string;
   clienteIds: number[];
   casoIds: number[];

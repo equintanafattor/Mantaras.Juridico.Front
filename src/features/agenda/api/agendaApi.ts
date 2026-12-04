@@ -2,7 +2,7 @@ import { apiRequest } from "@/lib/api/apiClient";
 import type { PagedResponse } from "@/features/casos/types/types";
 import { queryString, validarId } from "../lib/queryString";
 import type {
-  BuscarAgendaRequest, GuardarEntradaAgendaRequest, CambiarEstadoAgendaRequest,
+  BuscarAgendaRequest, GuardarEntradaAgendaRequest, CambiarEstadoAgendaRequest, PosponerAgendaRequest, VistaPreviaPosponerAgendaResponse,
   EntradaAgendaResponse, EntradaAgendaListadoResponse, OpcionesAgendaResponse,
 } from "../types/types";
 
@@ -34,4 +34,13 @@ export function actualizarEntradaAgenda(id: number, request: GuardarEntradaAgend
 
 export function cambiarEstadoAgenda(id: number, request: CambiarEstadoAgendaRequest) {
   return apiRequest<EntradaAgendaResponse>(`/api/agenda/${validarId(id)}/estado`, { method: "PATCH", body: request });
+}
+
+// Atómica en backend: fecha, estado (Pendiente) y auditoría en una sola transacción.
+export function posponerEntradaAgenda(id: number, request: PosponerAgendaRequest) {
+  return apiRequest<EntradaAgendaResponse>(`/api/agenda/${validarId(id)}/posponer`, { method: "POST", body: request });
+}
+
+export function vistaPreviaPosponerAgenda(id: number, fecha: string, signal?: AbortSignal) {
+  return apiRequest<VistaPreviaPosponerAgendaResponse>(`/api/agenda/${validarId(id)}/posponer/vista-previa${queryString({ fecha })}`, { signal });
 }

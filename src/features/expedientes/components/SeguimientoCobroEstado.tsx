@@ -1,10 +1,12 @@
 import { AlertTriangle, CalendarX2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { NOMBRES_ESTADO_AGENDA } from "@/features/agenda/lib/estadosAgenda";
+import { estadoVisibleAgenda } from "@/features/agenda/lib/estadosAgenda";
+import { textoVencio } from "@/features/agenda/lib/situacionAgenda";
 
 import {
   describirPlazoSeguimiento,
   faltaVencimientoSeguimiento,
+  fechaHoyArgentina,
   formatearFechaCobro,
   seguimientoCerrado,
   seguimientoVencidoConfirmado,
@@ -46,29 +48,21 @@ export default function SeguimientoCobroEstado({
         </p>
       )}
 
+      {/* Vencido: una sola advertencia («Venció el DD/MM»), sin sumar «Pendiente» ni «Vencido». */}
       <div className="mt-1 flex flex-wrap items-center gap-1.5">
-        <Badge variant="outline" className="rounded-sm">
-          {NOMBRES_ESTADO_AGENDA[envio.estadoSeguimiento] ??
-            envio.estadoSeguimiento}
-        </Badge>
-
-        {vencido && (
+        {vencido ? (
           <Badge variant="destructive" className="rounded-sm">
             <AlertTriangle aria-hidden="true" />
-            Vencido
+            {/* Una API anterior no envía fechaVencimiento: su fecha de seguimiento es real. */}
+            {textoVencio(envio.fechaVencimiento ?? envio.fechaSeguimiento, fechaHoyArgentina())}
           </Badge>
-        )}
-
-        {plazo && (
-          <span
-            className={
-              vencido
-                ? "text-xs text-destructive"
-                : "text-xs text-muted-foreground"
-            }
-          >
-            {plazo}
-          </span>
+        ) : (
+          <>
+            <Badge variant="outline" className="rounded-sm">
+              {estadoVisibleAgenda(envio.estadoSeguimiento)}
+            </Badge>
+            {plazo && <span className="text-xs text-muted-foreground">{plazo}</span>}
+          </>
         )}
       </div>
     </div>

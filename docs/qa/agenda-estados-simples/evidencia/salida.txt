@@ -1,0 +1,41 @@
+OK Escritorio · la vista se llama «Próximas» y no hay vista «Pendientes»
+OK Escritorio · Próximas conserva abiertas vencidas, con fecha pasada, futuras y sin fecha; no muestra cerradas
+OK Escritorio · una sola advertencia «Venció el DD/MM», sin Pendiente, Atrasada ni Vencida
+OK Escritorio · EnCurso y Pospuesta históricas se presentan como pendientes; fecha pasada sin límite no se marca
+OK Escritorio · sin desborde horizontal en Próximas
+OK Escritorio · detalle: Pendiente, Completar directo y Posponer/Editar/Cancelar en el menú; sin Iniciar ni En curso
+OK Escritorio · Completar directo desde la lista (desde En curso) y Deshacer
+OK Escritorio · Posponer un vencimiento: valida la fecha, una sola llamada atómica, mueve el aviso sin ver y no el visto
+OK Escritorio · Posponer una tarea pasada que estaba Pospuesta: advierte el aviso que queda en el pasado y queda Pendiente
+OK Escritorio · Cancelar desde el menú
+OK Escritorio · Editar desde el menú
+OK Escritorio · Todas: cerradas sin advertencia de vencimiento, sin controles del mes y con paginación del backend
+OK Escritorio · filtro «Pendiente»: trae todas las abiertas (también En curso y Pospuesta) con soloAbiertas, sin estados anteriores
+OK Escritorio · seguimiento retirado de cobro: sin Reabrir ni Posponer
+OK Escritorio · cobro: seguimiento vencido con una sola advertencia y sin Posponer (interfaz y API)
+OK Escritorio · entrada generada por regla: sin Posponer (interfaz y API)
+OK Escritorio · ficha del cliente: advertencia única y Completar refresca la ficha
+OK Escritorio · panel: «Con fecha pasada» en lugar de «Atrasadas» y enlace «Ver próximas»
+OK Escritorio · Calendario: botón Hoy fijo y navegación estable
+OK Escritorio · sin errores de página
+OK Celular · la vista se llama «Próximas» y no hay vista «Pendientes»
+OK Celular · Próximas conserva abiertas vencidas, con fecha pasada, futuras y sin fecha; no muestra cerradas
+OK Celular · una sola advertencia «Venció el DD/MM», sin Pendiente, Atrasada ni Vencida
+OK Celular · EnCurso y Pospuesta históricas se presentan como pendientes; fecha pasada sin límite no se marca
+OK Celular · sin desborde horizontal en Próximas
+OK Celular · detalle: Pendiente, Completar directo y Posponer/Editar/Cancelar en el menú; sin Iniciar ni En curso
+OK Celular · Completar directo desde la lista (desde En curso) y Deshacer
+OK Celular · Posponer un vencimiento: valida la fecha, una sola llamada atómica, mueve el aviso sin ver y no el visto
+OK Celular · Posponer una tarea pasada que estaba Pospuesta: advierte el aviso que queda en el pasado y queda Pendiente
+OK Celular · Cancelar desde el menú
+OK Celular · Editar desde el menú
+OK Celular · Todas: cerradas sin advertencia de vencimiento, sin controles del mes y con paginación del backend
+OK Celular · filtro «Pendiente»: trae todas las abiertas (también En curso y Pospuesta) con soloAbiertas, sin estados anteriores
+OK Celular · seguimiento retirado de cobro: sin Reabrir ni Posponer
+OK Celular · cobro: seguimiento vencido con una sola advertencia y sin Posponer (interfaz y API)
+OK Celular · entrada generada por regla: sin Posponer (interfaz y API)
+OK Celular · ficha del cliente: advertencia única y Completar refresca la ficha
+OK Celular · panel: «Con fecha pasada» en lugar de «Atrasadas» y enlace «Ver próximas»
+OK Celular · Calendario: botón Hoy fijo y navegación estable
+OK Celular · sin errores de página
+40 de 40 verificaciones
