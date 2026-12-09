@@ -258,11 +258,21 @@ export default function NuevoCasoDialog({
             );
           }}
           aviso={
-            <>
-              Al guardar, el cliente queda creado y se selecciona como
-              principal de este expediente administrativo. Si después cancelás
-              el administrativo, el cliente igual queda registrado.
-            </>
+            principal ? (
+              <>
+                Al guardar, el cliente queda creado y se agrega como
+                participante de este expediente administrativo. Vas a tener que
+                elegir su participación y, si corresponde, marcarlo como
+                principal. Si después cancelás el administrativo, el cliente
+                igual queda registrado.
+              </>
+            ) : (
+              <>
+                Al guardar, el cliente queda creado y se selecciona como
+                principal de este expediente administrativo. Si después cancelás
+                el administrativo, el cliente igual queda registrado.
+              </>
+            )
           }
           descripcionDescarte="Los datos del cliente que cargaste se perderán. El expediente administrativo conserva lo que ya cargaste."
         />

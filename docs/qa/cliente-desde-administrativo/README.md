@@ -140,4 +140,4 @@ La tarjeta (`ClienteMobileCard`) es un elemento de la grilla sin `min-w-0`. Por 
    - `Jwt__Key`.
    - `BootstrapAdmin__Email` y `BootstrapAdmin__Password`.
 2. Compilar el front con `NEXT_PUBLIC_API_URL=http://localhost:5099` y servirlo con `npx next start -p 3000`.
-3. Ejecutar `QA_PLAYWRIGHT=<ruta a playwright o playwright-core> QA_LOGIN_FILE=<json con email y password, fuera del repo> CHROMIUM_PATH=<chrome.exe> node scripts/e2e.mjs <carpeta-de-salida>`.
+3. Ejecutar `QA_PLAYWRIGHT=<ruta a playwright o playwright-core> QA_LOGIN_FILE=<json con email y password, fuera del repo> CHROMIUM_PATH=<chrome.exe> node docs/qa/cliente-desde-administrativo/scripts/e2e.mjs <carpeta-de-salida>`.
