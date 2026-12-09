@@ -6,7 +6,8 @@ export type CasoParticipanteForm = {
   nombreCompleto: string;
   dni: string | null;
   cuil: string | null;
-  tipoParticipacion: TipoParticipacionCliente;
+  /** "" = falta elegirla (cliente recién creado con un principal ya elegido). */
+  tipoParticipacion: TipoParticipacionCliente | "";
   esPrincipal: boolean;
 };
 
@@ -58,6 +59,40 @@ export function crearFormCasoInicial(
   };
 }
 
+// Suma un cliente recién creado sin tocar a los participantes anteriores ni el
+// resto del formulario. Sin principal previo, entra como principal y Titular.
+// Con principal, se conserva el actual y el nuevo entra sin participación
+// elegida (""): el usuario la elige y, si quiere, lo marca como principal.
+export function agregarClienteCreado(
+  form: CasoFormState,
+  cliente: ClienteInicialCaso,
+): CasoFormState {
+  if (form.clientes.some((c) => c.clienteId === cliente.clienteId)) {
+    return form;
+  }
+
+  const hayPrincipal = form.clientes.some((c) => c.esPrincipal);
+
+  return {
+    ...form,
+    clientes: [
+      ...form.clientes,
+      {
+        clienteId: cliente.clienteId,
+        nombreCompleto: cliente.nombreCompleto,
+        dni: cliente.dni,
+        cuil: cliente.cuil,
+        tipoParticipacion: hayPrincipal ? "" : "Titular",
+        esPrincipal: !hayPrincipal,
+      },
+    ],
+  };
+}
+
+export function participacionPendiente(cliente: CasoParticipanteForm): boolean {
+  return cliente.tipoParticipacion === "";
+}
+
 export function crearFormDesdeCaso(caso: CasoDetalleResponse): CasoFormState {
   const beneficio = caso.tipoBeneficioId == null ? null : {
     id: caso.tipoBeneficioId, nombre: caso.tipoBeneficioNombre || `Beneficio #${caso.tipoBeneficioId}`, activo: caso.tipoBeneficioActivo === true,
@@ -101,9 +136,10 @@ export function crearRequestDesdeForm(form: CasoFormState): CrearCasoRequest {
     titulo: form.titulo.trim(),
     faseInterna: form.faseInterna,
     tipoTramite: normalizarOpcional(form.tipoTramite),
+    // esCasoFormValido impide enviar participaciones sin elegir.
     clientes: form.clientes.map((cliente) => ({
       clienteId: cliente.clienteId,
-      tipoParticipacion: cliente.tipoParticipacion,
+      tipoParticipacion: cliente.tipoParticipacion as TipoParticipacionCliente,
       esPrincipal: cliente.esPrincipal,
     })),
   };
@@ -116,6 +152,8 @@ export function esCasoFormValido(form: CasoFormState): boolean {
     form.faseInterna.trim().length > 0 && form.faseInterna.trim().length <= 200 &&
     form.tipoTramite.trim().length <= 200 && form.numeroExpedienteAnses.length <= 100 && form.numeroBeneficio.length <= 100 &&
     form.clientes.length > 0 && form.clientes.filter((cliente) => cliente.esPrincipal).length === 1 &&
+    new Set(form.clientes.map((cliente) => cliente.clienteId)).size === form.clientes.length &&
+    form.clientes.every((cliente) => !participacionPendiente(cliente)) &&
     asignable(form.tipoBeneficio, form.tipoBeneficioOriginal) && asignable(form.tipoAdministrativo, form.tipoAdministrativoOriginal);
 }
 

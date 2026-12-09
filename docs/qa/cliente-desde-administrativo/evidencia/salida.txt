@@ -1,0 +1,34 @@
+OK Escritorio · «Crear cliente» aparece junto al buscador del nuevo administrativo
+OK Escritorio · abre el alta de cliente existente, con la aclaración y el foco dentro
+OK Escritorio · Cancelar (vacío) vuelve al administrativo sin perder datos
+OK Escritorio · Escape con datos pide confirmar el descarte y cierra sólo el alta de cliente
+OK Escritorio · Escape sin datos cierra sólo el alta de cliente
+OK Escritorio · DNI duplicado: el alta se rechaza, queda abierta con sus datos y el error visible
+OK Escritorio · email inválido: la validación existente del formulario impide el envío
+OK Escritorio · doble clic al guardar: una sola solicitud de alta y no se guarda el administrativo
+OK Escritorio · 1 · sin principal previo: el nuevo queda principal y Titular, visible pese a la búsqueda previa
+OK Escritorio · 2 · con principal: lo conserva, agrega al nuevo sin rol y exige elegirlo
+OK Escritorio · 4 · cambio explícito del principal al nuevo cliente, conservando los roles
+OK Escritorio · 5 · guardado y consulta: el administrativo tiene las asociaciones elegidas
+OK Escritorio · cliente creado y administrativo cancelado: el cliente permanece y no se crea el caso
+OK Escritorio · 3 · desde la ficha: el precargado sigue principal; el nuevo exige rol y se guarda
+OK Escritorio · regresión: el alta habitual de clientes funciona y no muestra la aclaración
+OK Escritorio · sin errores de página
+OK Celular · «Crear cliente» aparece junto al buscador del nuevo administrativo
+OK Celular · abre el alta de cliente existente, con la aclaración y el foco dentro
+OK Celular · Cancelar (vacío) vuelve al administrativo sin perder datos
+OK Celular · Escape con datos pide confirmar el descarte y cierra sólo el alta de cliente
+OK Celular · Escape sin datos cierra sólo el alta de cliente
+OK Celular · DNI duplicado: el alta se rechaza, queda abierta con sus datos y el error visible
+OK Celular · email inválido: la validación existente del formulario impide el envío
+OK Celular · doble clic al guardar: una sola solicitud de alta y no se guarda el administrativo
+OK Celular · 1 · sin principal previo: el nuevo queda principal y Titular, visible pese a la búsqueda previa
+OK Celular · 2 · con principal: lo conserva, agrega al nuevo sin rol y exige elegirlo
+OK Celular · 4 · cambio explícito del principal al nuevo cliente, conservando los roles
+OK Celular · 5 · guardado y consulta: el administrativo tiene las asociaciones elegidas
+OK Celular · cliente creado y administrativo cancelado: el cliente permanece y no se crea el caso
+OK Celular · 3 · desde la ficha: el precargado sigue principal; el nuevo exige rol y se guarda
+OK Celular · regresión: el alta habitual de clientes funciona y no muestra la aclaración
+OK Celular · sin errores de página
+
+32 de 32 verificaciones

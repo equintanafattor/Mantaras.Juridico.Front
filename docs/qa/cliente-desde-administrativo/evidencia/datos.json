@@ -1,0 +1,42 @@
+{
+  "escritorio": {
+    "sello": "QACAMXGKDKJS",
+    "existente": 13,
+    "dniNuevo": "19318601",
+    "nuevo": 14,
+    "segundo": 15,
+    "caso1": 5,
+    "queda": 16,
+    "desdeFicha": 17,
+    "mutaciones": [
+      "POST /api/clientes",
+      "POST /api/clientes",
+      "POST /api/clientes",
+      "POST /api/casos",
+      "POST /api/clientes",
+      "POST /api/clientes",
+      "POST /api/casos",
+      "POST /api/clientes"
+    ]
+  },
+  "movil": {
+    "sello": "QACAMXGKDZZY",
+    "existente": 19,
+    "dniNuevo": "37669997",
+    "nuevo": 20,
+    "segundo": 21,
+    "caso1": 7,
+    "queda": 22,
+    "desdeFicha": 23,
+    "mutaciones": [
+      "POST /api/clientes",
+      "POST /api/clientes",
+      "POST /api/clientes",
+      "POST /api/casos",
+      "POST /api/clientes",
+      "POST /api/clientes",
+      "POST /api/casos",
+      "POST /api/clientes"
+    ]
+  }
+}

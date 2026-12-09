@@ -11,9 +11,11 @@ export function useCrearCliente() {
   return useMutation({
     mutationFn: (request: CrearClienteRequest) => crearCliente(request),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["clientes"],
-      });
+      // El panel muestra la cantidad de clientes activos.
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["clientes"] }),
+        queryClient.invalidateQueries({ queryKey: ["panel"] }),
+      ]);
     },
   });
 }
