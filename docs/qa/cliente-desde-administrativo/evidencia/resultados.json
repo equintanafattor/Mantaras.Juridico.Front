@@ -1,0 +1,135 @@
+{
+  "fecha": "2026-12-09T20:12:28.870Z",
+  "total": 32,
+  "ok": 32,
+  "resultados": [
+    {
+      "nombre": "Escritorio · «Crear cliente» aparece junto al buscador del nuevo administrativo",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · abre el alta de cliente existente, con la aclaración y el foco dentro",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · Cancelar (vacío) vuelve al administrativo sin perder datos",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · Escape con datos pide confirmar el descarte y cierra sólo el alta de cliente",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · Escape sin datos cierra sólo el alta de cliente",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · DNI duplicado: el alta se rechaza, queda abierta con sus datos y el error visible",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · email inválido: la validación existente del formulario impide el envío",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · doble clic al guardar: una sola solicitud de alta y no se guarda el administrativo",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · 1 · sin principal previo: el nuevo queda principal y Titular, visible pese a la búsqueda previa",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · 2 · con principal: lo conserva, agrega al nuevo sin rol y exige elegirlo",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · 4 · cambio explícito del principal al nuevo cliente, conservando los roles",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · 5 · guardado y consulta: el administrativo tiene las asociaciones elegidas",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · cliente creado y administrativo cancelado: el cliente permanece y no se crea el caso",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · 3 · desde la ficha: el precargado sigue principal; el nuevo exige rol y se guarda",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · regresión: el alta habitual de clientes funciona y no muestra la aclaración",
+      "ok": true
+    },
+    {
+      "nombre": "Escritorio · sin errores de página",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · «Crear cliente» aparece junto al buscador del nuevo administrativo",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · abre el alta de cliente existente, con la aclaración y el foco dentro",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · Cancelar (vacío) vuelve al administrativo sin perder datos",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · Escape con datos pide confirmar el descarte y cierra sólo el alta de cliente",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · Escape sin datos cierra sólo el alta de cliente",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · DNI duplicado: el alta se rechaza, queda abierta con sus datos y el error visible",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · email inválido: la validación existente del formulario impide el envío",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · doble clic al guardar: una sola solicitud de alta y no se guarda el administrativo",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · 1 · sin principal previo: el nuevo queda principal y Titular, visible pese a la búsqueda previa",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · 2 · con principal: lo conserva, agrega al nuevo sin rol y exige elegirlo",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · 4 · cambio explícito del principal al nuevo cliente, conservando los roles",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · 5 · guardado y consulta: el administrativo tiene las asociaciones elegidas",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · cliente creado y administrativo cancelado: el cliente permanece y no se crea el caso",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · 3 · desde la ficha: el precargado sigue principal; el nuevo exige rol y se guarda",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · regresión: el alta habitual de clientes funciona y no muestra la aclaración",
+      "ok": true
+    },
+    {
+      "nombre": "Celular · sin errores de página",
+      "ok": true
+    }
+  ]
+}

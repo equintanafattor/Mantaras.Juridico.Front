@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type Ref } from "react";
 import Link from "next/link";
 import CatalogoSelect from "@/features/catalogos/components/CatalogoSelect";
 import CatalogoNombreSelect from "@/features/catalogos/components/CatalogoNombreSelect";
 import type { ReferenciaCatalogo } from "@/features/catalogos/types/types";
-import type { CasoFormState } from "../lib/casoForm";
+import { participacionPendiente, type CasoFormState } from "../lib/casoForm";
 export { crearFormDesdeCaso, crearRequestDesdeForm, FORM_CASO_INICIAL } from "../lib/casoForm";
 export type { CasoFormState, CasoParticipanteForm } from "../lib/casoForm";
-import { Plus, Search, Star, UserRound, X } from "lucide-react";
+import { Plus, Search, Star, UserPlus, UserRound, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,9 @@ type CasoFormFieldsProps = {
   form: CasoFormState;
   disabled?: boolean;
   onChange: (form: CasoFormState) => void;
+  /** Si se indica, ofrece «Crear cliente» junto al buscador de participantes. */
+  onCrearCliente?: () => void;
+  crearClienteRef?: Ref<HTMLButtonElement>;
 };
 
 const PARTICIPACIONES: Array<{
@@ -91,6 +94,8 @@ export default function CasoFormFields({
   form,
   disabled = false,
   onChange,
+  onCrearCliente,
+  crearClienteRef,
 }: CasoFormFieldsProps) {
   const [busquedaCliente, setBusquedaCliente] = useState("");
 
@@ -255,7 +260,24 @@ export default function CasoFormFields({
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="buscar-cliente">Buscar cliente activo</Label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Label htmlFor="buscar-cliente">Buscar cliente activo</Label>
+
+            {onCrearCliente && (
+              <Button
+                ref={crearClienteRef}
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={disabled}
+                className="pointer-coarse:h-10"
+                onClick={onCrearCliente}
+              >
+                <UserPlus />
+                Crear cliente
+              </Button>
+            )}
+          </div>
 
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -304,6 +326,7 @@ export default function CasoFormFields({
             {form.clientes.map((cliente) => (
               <article
                 key={cliente.clienteId}
+                id={`participante-caso-${cliente.clienteId}`}
                 className="rounded-lg border p-4"
               >
                 <div className="flex items-start justify-between gap-3">
@@ -350,7 +373,14 @@ export default function CasoFormFields({
                       id={`participacion-${cliente.clienteId}`}
                       value={cliente.tipoParticipacion}
                       disabled={disabled}
-                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                      required
+                      aria-invalid={participacionPendiente(cliente) || undefined}
+                      aria-describedby={
+                        participacionPendiente(cliente)
+                          ? `participacion-${cliente.clienteId}-pendiente`
+                          : undefined
+                      }
+                      className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive"
                       onChange={(event) =>
                         cambiarParticipacion(
                           cliente.clienteId,
@@ -358,6 +388,11 @@ export default function CasoFormFields({
                         )
                       }
                     >
+                      {participacionPendiente(cliente) && (
+                        <option value="" disabled>
+                          Elegí la participación
+                        </option>
+                      )}
                       {PARTICIPACIONES.map((participacion) => (
                         <option
                           key={participacion.value}
@@ -367,6 +402,15 @@ export default function CasoFormFields({
                         </option>
                       ))}
                     </select>
+
+                    {participacionPendiente(cliente) && (
+                      <p
+                        id={`participacion-${cliente.clienteId}-pendiente`}
+                        className="text-xs text-destructive"
+                      >
+                        Elegí la participación para poder guardar.
+                      </p>
+                    )}
                   </div>
 
                   <Button

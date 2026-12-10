@@ -10,10 +10,12 @@ export function useCrearCliente() {
 
   return useMutation({
     mutationFn: (request: CrearClienteRequest) => crearCliente(request),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["clientes"],
-      });
+    onSuccess: () => {
+      // Sin await: el cliente creado se entrega apenas responde el POST, aunque
+      // el refresco de búsquedas tarde (si no, bloquearía el administrativo).
+      // El panel muestra la cantidad de clientes activos.
+      void queryClient.invalidateQueries({ queryKey: ["clientes"] });
+      void queryClient.invalidateQueries({ queryKey: ["panel"] });
     },
   });
 }
