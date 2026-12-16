@@ -39,6 +39,8 @@ import CasoFormFields, {
   type CasoFormState,
 } from "@/features/casos/components/CasoFormFields";
 
+import { useClienteNuevoEnCaso } from "@/features/casos/hooks/useClienteNuevoEnCaso";
+
 import { useCrearCasoConExpedientePrincipal } from "../hooks/useCrearCasoConExpedientePrincipal";
 import { useCrearExpediente } from "../hooks/useCrearExpediente";
 import type { CrearExpedientePrincipalRequest } from "../types/types";
@@ -424,6 +426,14 @@ function NuevoExpedienteDialogContenido({
     }
   };
 
+  const clienteNuevo = useClienteNuevoEnCaso({
+    form: casoNuevoForm,
+    setForm: setCasoNuevoForm,
+    onClienteAgregado: resetearMutaciones,
+    cancelacion: "la creación de los expedientes",
+    accionGuardar: "Continuá y creá ambos expedientes",
+  });
+
   const actualizarExpedienteExistente = (nextForm: ExpedienteFormState) => {
     setExpedienteExistenteForm(nextForm);
     resetearMutaciones();
@@ -455,13 +465,15 @@ function NuevoExpedienteDialogContenido({
     setExpedienteExistenteForm(crearFormInicial(casoIdInicial));
     setCasoNuevoForm(crearCasoFormInicial(clienteInicial));
     setExpedienteNuevoForm(crearFormInicial());
+    clienteNuevo.reiniciar();
 
     crearExpedienteMutation.reset();
     crearCasoConExpedienteMutation.reset();
   };
 
   const cambiarApertura = (nextOpen: boolean) => {
-    if (!nextOpen && operacionPendiente) {
+    // Con el alta de cliente abierta, el cierre corresponde sólo a ese diálogo.
+    if (!nextOpen && (operacionPendiente || clienteNuevo.abierto)) {
       return;
     }
 
@@ -625,7 +637,10 @@ function NuevoExpedienteDialogContenido({
                       form={casoNuevoForm}
                       disabled={operacionPendiente}
                       onChange={actualizarCasoNuevo}
+                      {...clienteNuevo.camposProps}
                     />
+
+                    {clienteNuevo.mensaje}
                   </section>
                 )}
 
@@ -748,6 +763,10 @@ function NuevoExpedienteDialogContenido({
             </div>
           </footer>
         </form>
+
+        {/* Dentro del diálogo (queda anidado: Escape cierra sólo el de arriba)
+            y fuera del <form>, para que su envío no avance el asistente. */}
+        {clienteNuevo.dialogo}
       </DialogContent>
     </Dialog>
   );
