@@ -1,5 +1,7 @@
 "use client";
 
+import { ExportarExcel } from "@/components/ExportarExcel";
+import { filtrosCasos } from "../api/casosApi";
 import { useState } from "react";
 import {
   AlertCircle,
@@ -154,13 +156,15 @@ export default function CasosScreen() {
   const busquedaDebounced = useDebouncedValue(busqueda.trim(), 400);
   const fasesQuery = useOpcionesCatalogo("fases");
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useCasos({
+  const parametros = {
     page,
     pageSize: PAGE_SIZE,
     busqueda: busquedaDebounced || undefined,
     faseInterna: faseInterna || undefined,
     soloActivos,
-  });
+  };
+  const { data, isLoading, isFetching, isPlaceholderData, isError, error, refetch } =
+    useCasos(parametros);
 
   const hayFiltros =
     busqueda.trim().length > 0 || faseInterna !== "" || !soloActivos;
@@ -207,7 +211,7 @@ export default function CasosScreen() {
         className="rounded-lg border bg-card p-4"
       >
         <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
-          <div className="relative min-w-0 flex-1 md:basis-full lg:basis-0">
+          <div className="relative min-w-0 flex-1 md:basis-full lg:basis-56">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 
             <Input
@@ -255,6 +259,11 @@ export default function CasosScreen() {
               Limpiar
             </Button>
           )}
+          <ExportarExcel
+            listado="casos"
+            filtros={filtrosCasos(parametros)}
+            disabled={!data || isPlaceholderData || isError}
+          />
         </div>
       </section>
 

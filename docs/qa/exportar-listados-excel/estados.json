@@ -1,0 +1,140 @@
+[
+  {
+    "width": 390,
+    "path": "expedientes/cobro",
+    "tipo": "total",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=20",
+    "rows": 21,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes/cobro",
+    "tipo": "inactivos",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&page=1&pageSize=20",
+    "rows": 22,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes/cobro",
+    "tipo": "retirados",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&incluirRetirados=true&page=1&pageSize=20",
+    "rows": 23,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes/cobro",
+    "tipo": "total",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=20",
+    "rows": 21,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes/cobro",
+    "tipo": "inactivos",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&page=1&pageSize=20",
+    "rows": 22,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes/cobro",
+    "tipo": "retirados",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&incluirRetirados=true&page=1&pageSize=20",
+    "rows": 23,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  }
+]

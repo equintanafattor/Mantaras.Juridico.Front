@@ -1,0 +1,22 @@
+[
+  {
+    "ancho": 1440,
+    "status": 400,
+    "codigo": "Exportacion.LimiteSuperado",
+    "mensaje": "La exportación admite hasta 5000 resultados. Acotá la búsqueda o aplicá más filtros.",
+    "descargasTrasError": 0,
+    "filtro": "Érica",
+    "descargasTrasReintento": 1,
+    "filas": 42
+  },
+  {
+    "ancho": 390,
+    "status": 400,
+    "codigo": "Exportacion.LimiteSuperado",
+    "mensaje": "La exportación admite hasta 5000 resultados. Acotá la búsqueda o aplicá más filtros.",
+    "descargasTrasError": 0,
+    "filtro": "Érica",
+    "descargasTrasReintento": 1,
+    "filas": 42
+  }
+]

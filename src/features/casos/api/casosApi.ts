@@ -9,13 +9,8 @@ import type {
   PagedResponse,
 } from "../types/types";
 
-export async function buscarCasos(
-  params: BuscarCasosParams,
-  signal?: AbortSignal,
-): Promise<PagedResponse<CasoResponse>> {
+export function filtrosCasos(params: BuscarCasosParams) {
   const query = new URLSearchParams({
-    page: params.page.toString(),
-    pageSize: params.pageSize.toString(),
     soloActivos: params.soloActivos.toString(),
   });
 
@@ -28,6 +23,17 @@ export async function buscarCasos(
   if (params.faseInterna) {
     query.set("faseInterna", params.faseInterna);
   }
+
+  return query;
+}
+
+export async function buscarCasos(
+  params: BuscarCasosParams,
+  signal?: AbortSignal,
+): Promise<PagedResponse<CasoResponse>> {
+  const query = filtrosCasos(params);
+  query.set("page", String(params.page));
+  query.set("pageSize", String(params.pageSize));
 
   return apiRequest<PagedResponse<CasoResponse>>(
     `/api/casos?${query.toString()}`,

@@ -9,13 +9,8 @@ import type {
   PagedResponse,
 } from "../types/types";
 
-export async function buscarClientes(
-  params: BuscarClientesParams,
-  signal?: AbortSignal,
-): Promise<PagedResponse<ClienteResponse>> {
+export function filtrosClientes(params: BuscarClientesParams) {
   const query = new URLSearchParams({
-    page: params.page.toString(),
-    pageSize: params.pageSize.toString(),
     soloActivos: params.soloActivos.toString(),
   });
 
@@ -24,6 +19,17 @@ export async function buscarClientes(
   if (busqueda) {
     query.set("busqueda", busqueda);
   }
+
+  return query;
+}
+
+export async function buscarClientes(
+  params: BuscarClientesParams,
+  signal?: AbortSignal,
+): Promise<PagedResponse<ClienteResponse>> {
+  const query = filtrosClientes(params);
+  query.set("page", String(params.page));
+  query.set("pageSize", String(params.pageSize));
 
   return apiRequest<PagedResponse<ClienteResponse>>(
     `/api/clientes?${query.toString()}`,

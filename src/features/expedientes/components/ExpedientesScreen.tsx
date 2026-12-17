@@ -1,5 +1,7 @@
 "use client";
 
+import { ExportarExcel } from "@/components/ExportarExcel";
+import { filtrosExpedientes } from "../api/expedientesApi";
 import { useState } from "react";
 import {
   AlertCircle,
@@ -207,15 +209,16 @@ export default function ExpedientesScreen() {
     soloActivos: false,
   });
 
-  const { data, isLoading, isFetching, isError, error, refetch } =
-    useExpedientes({
-      page,
-      pageSize: PAGE_SIZE,
-      casoId: casoId === "" ? undefined : casoId,
-      juzgadoId: juzgado?.id,
-      busqueda: busquedaDebounced || undefined,
-      soloActivos,
-    });
+  const parametros = {
+    page,
+    pageSize: PAGE_SIZE,
+    casoId: casoId === "" ? undefined : casoId,
+    juzgadoId: juzgado?.id,
+    busqueda: busquedaDebounced || undefined,
+    soloActivos,
+  };
+  const { data, isLoading, isFetching, isPlaceholderData, isError, error, refetch } =
+    useExpedientes(parametros);
 
   const hayFiltros =
     busqueda.trim().length > 0 ||
@@ -328,6 +331,11 @@ export default function ExpedientesScreen() {
               Limpiar
             </Button>
           )}
+          <ExportarExcel
+            listado="expedientes"
+            filtros={filtrosExpedientes(parametros)}
+            disabled={!data || isPlaceholderData || isError}
+          />
         </div>
 
         {casosQuery.isError && (

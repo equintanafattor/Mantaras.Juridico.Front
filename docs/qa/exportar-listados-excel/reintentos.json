@@ -1,0 +1,18 @@
+[
+  {
+    "width": 390,
+    "status": 400,
+    "descargasEnError": 0,
+    "reintentoDesdePagina2": 23,
+    "consultasExtraAlReintentar": 0,
+    "busquedaPendiente": "soloActivos=true"
+  },
+  {
+    "width": 1440,
+    "status": 400,
+    "descargasEnError": 0,
+    "reintentoDesdePagina2": 23,
+    "consultasExtraAlReintentar": 0,
+    "busquedaPendiente": "soloActivos=true"
+  }
+]
