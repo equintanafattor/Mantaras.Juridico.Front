@@ -13,6 +13,7 @@ export type ApiErrorItem = {
 type ValidationProblemErrors = Record<string, string[]>;
 
 type ApiErrorResponse = {
+  vistaPrevia?: unknown;
   title?: string;
   errors?: ApiErrorItem[] | ValidationProblemErrors;
 };
@@ -22,6 +23,7 @@ export class ApiError extends Error {
     message: string,
     public readonly status: number,
     public readonly errors: ApiErrorItem[] = [],
+    public readonly vistaPrevia?: unknown,
   ) {
     super(message);
     this.name = "ApiError";
@@ -99,7 +101,7 @@ export async function apiRequest<T>(
       errorResponse?.title ||
       `La solicitud falló con estado ${response.status}.`;
 
-    throw new ApiError(message, response.status, errors);
+    throw new ApiError(message, response.status, errors, errorResponse?.vistaPrevia);
   }
 
   if (response.status === 204) {

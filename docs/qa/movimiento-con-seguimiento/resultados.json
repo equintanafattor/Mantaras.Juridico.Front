@@ -1,0 +1,122 @@
+[
+  {
+    "nombre": "escritorio",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "checks": [
+      "alta simple",
+      {
+        "titulo": "Revisar administrativo",
+        "fecha": "2030-01-06",
+        "cantidad": 1,
+        "id": 11,
+        "movimiento": 14
+      },
+      {
+        "titulo": "Revisar judicial",
+        "fecha": "2030-01-06",
+        "cantidad": 1,
+        "id": 12,
+        "movimiento": 15
+      },
+      {
+        "titulo": "Controlar plazo",
+        "fecha": "2041-01-07",
+        "cantidad": 1,
+        "id": 13,
+        "movimiento": 16
+      },
+      {
+        "inicial": "2041-01-04",
+        "nueva": "2041-01-07"
+      },
+      {
+        "titulo": "Revisar pasado",
+        "fecha": "2020-02-01",
+        "cantidad": 2,
+        "id": 14,
+        "movimiento": 17
+      },
+      {
+        "titulo": "Reintento",
+        "fecha": "2030-02-01",
+        "cantidad": 1,
+        "id": 15,
+        "movimiento": 18
+      },
+      {
+        "titulo": "Control de hoy escritorio 3",
+        "fecha": "2026-12-17",
+        "cantidad": 1,
+        "id": 16,
+        "movimiento": 19
+      },
+      "Seguimiento visible en /",
+      "Seguimiento visible en /agenda",
+      "Seguimiento visible en /casos/3"
+    ],
+    "solicitudes": 9
+  },
+  {
+    "nombre": "celular",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "checks": [
+      "alta simple",
+      {
+        "titulo": "Revisar administrativo",
+        "fecha": "2030-01-06",
+        "cantidad": 1,
+        "id": 17,
+        "movimiento": 21
+      },
+      {
+        "titulo": "Revisar judicial",
+        "fecha": "2030-01-06",
+        "cantidad": 1,
+        "id": 18,
+        "movimiento": 22
+      },
+      {
+        "titulo": "Controlar plazo",
+        "fecha": "2047-01-07",
+        "cantidad": 1,
+        "id": 19,
+        "movimiento": 23
+      },
+      {
+        "inicial": "2047-01-04",
+        "nueva": "2047-01-07"
+      },
+      {
+        "titulo": "Revisar pasado",
+        "fecha": "2020-02-01",
+        "cantidad": 2,
+        "id": 20,
+        "movimiento": 24
+      },
+      {
+        "titulo": "Reintento",
+        "fecha": "2030-02-01",
+        "cantidad": 1,
+        "id": 21,
+        "movimiento": 25
+      },
+      {
+        "titulo": "Control de hoy celular 4",
+        "fecha": "2026-12-17",
+        "cantidad": 1,
+        "id": 22,
+        "movimiento": 26
+      },
+      "Seguimiento visible en /",
+      "Seguimiento visible en /agenda",
+      "Seguimiento visible en /casos/4"
+    ],
+    "solicitudes": 9
+  }
+]

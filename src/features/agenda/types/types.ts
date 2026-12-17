@@ -202,6 +202,9 @@ export type RelacionAgendaResponse = {
 };
 
 export type EntradaAgendaResponse = {
+  observacionOrigenId?: number | null;
+  fechaBaseMovimiento?: string | null;
+  diasHabilesMovimiento?: number | null;
   entradaAgendaId: number;
   recurrenciaAgendaId?: number | null;
   tipoEntradaAgendaId: number;

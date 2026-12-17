@@ -1,6 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import CamposSeguimiento, { inicial } from "./CamposSeguimiento";
+import { useSeguimiento } from "../hooks/useSeguimiento";
+import SeguimientoGuardado from "./SeguimientoGuardado";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -48,6 +51,9 @@ export default function HistorialObservaciones({
   const [texto, setTexto] = useState("");
   const [fechaMovimiento, setFechaMovimiento] = useState(fechaHoyMovimiento);
   const esMovimiento = entidad !== "clientes";
+  const enviando = useRef(false);
+  const [form, setForm] = useState(inicial);
+  const seguimiento = useSeguimiento(entidad, propietarioId, fechaMovimiento, form, texto.trim());
 
   const observacionesQuery = useObservaciones(entidad, propietarioId);
   const crearObservacionMutation = useCrearObservacion(entidad, propietarioId);
@@ -58,7 +64,7 @@ export default function HistorialObservaciones({
     textoNormalizado.length > 0 &&
     textoNormalizado.length <= 2000 &&
     (!esMovimiento || fechaMovimientoValida(fechaMovimiento)) &&
-    !crearObservacionMutation.isPending;
+    !crearObservacionMutation.isPending && seguimiento.puedeGuardar;
 
   const cambiarTexto = (value: string) => {
     setTexto(value);
@@ -74,16 +80,24 @@ export default function HistorialObservaciones({
   const guardar = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!puedeGuardar) return;
+    if (!puedeGuardar || enviando.current) return;
+    enviando.current = true;
 
     try {
-      await crearObservacionMutation.mutateAsync({
-        texto: textoNormalizado,
-        ...(esMovimiento ? { fechaMovimiento } : {}),
-      });
+      if (esMovimiento && form.activo) {
+        if (!await seguimiento.guardar()) return;
+      } else {
+        await crearObservacionMutation.mutateAsync({
+          texto: textoNormalizado,
+          ...(esMovimiento ? { fechaMovimiento } : {}),
+        });
+      }
+      setForm(inicial);
       setTexto("");
     } catch {
       // El error se muestra mediante la mutation.
+    } finally {
+      enviando.current = false;
     }
   };
 
@@ -132,6 +146,7 @@ export default function HistorialObservaciones({
         }
         onSubmit={guardar}
       >
+        <fieldset className="min-w-0" disabled={seguimiento.guardando || crearObservacionMutation.isPending} onChange={seguimiento.limpiar}>
         {esMovimiento && (
           <div className="mb-3 max-w-xs space-y-2">
             <label htmlFor={`fecha-movimiento-${entidad}-${propietarioId}`} className="text-sm font-medium">Fecha del movimiento</label>
@@ -170,6 +185,16 @@ export default function HistorialObservaciones({
           onChange={(event) => cambiarTexto(event.target.value)}
         />
 
+        {esMovimiento && <>
+          <CamposSeguimiento form={form} fechaMovimiento={fechaMovimiento} limite={seguimiento.limite}
+            onChange={next => {
+              crearObservacionMutation.reset();
+              seguimiento.limpiar();
+              setForm(next);
+            }} />
+          {seguimiento.resumen}
+        </>}
+        </fieldset>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p
             id={`observacion-ayuda-${entidad}-${propietarioId}`}
@@ -177,19 +202,19 @@ export default function HistorialObservaciones({
           >
           </p>
 
-          <div className="flex items-center justify-between gap-3 sm:justify-end">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end">
             <span className="text-xs tabular-nums text-muted-foreground">
               {texto.length}/2000
             </span>
 
             <Button type="submit" size="sm" disabled={!puedeGuardar}>
-              {crearObservacionMutation.isPending ? (
+              {crearObservacionMutation.isPending || seguimiento.guardando ? (
                 <Loader2 className="animate-spin" />
               ) : (
                 <Send />
               )}
 
-              {crearObservacionMutation.isPending
+              {crearObservacionMutation.isPending || seguimiento.guardando
                 ? "Agregando..."
                 : esMovimiento
                   ? "Agregar movimiento"
@@ -198,6 +223,7 @@ export default function HistorialObservaciones({
           </div>
         </div>
 
+        {seguimiento.entrada && <SeguimientoGuardado entrada={seguimiento.entrada} />}
         {crearObservacionMutation.isSuccess && (
           <div
             role="status"
@@ -280,6 +306,7 @@ export default function HistorialObservaciones({
           {visibles.map((observacion) => (
             <li
               key={observacion.observacionId}
+              id={`movimiento-${observacion.observacionId}`}
               className={esResumen ? "px-4 py-2" : "px-5 py-2.5"}
             >
               {/* Texto y datos en una misma línea; si el texto es largo, crece hacia abajo. */}
