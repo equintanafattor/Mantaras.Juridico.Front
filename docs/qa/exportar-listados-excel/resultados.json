@@ -1,0 +1,452 @@
+[
+  {
+    "width": 390,
+    "path": "clientes",
+    "tipo": "total",
+    "file": "clientes-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=10",
+    "rows": 23,
+    "headers": [
+      "Cliente",
+      "DNI",
+      "CUIL",
+      "Teléfono",
+      "Celular",
+      "Correo electrónico",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "clientes",
+    "tipo": "filtros",
+    "file": "clientes-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=Demo1&page=1&pageSize=10",
+    "rows": 10,
+    "headers": [
+      "Cliente",
+      "DNI",
+      "CUIL",
+      "Teléfono",
+      "Celular",
+      "Correo electrónico",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "clientes",
+    "tipo": "vacio",
+    "file": "clientes-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=InexistenteZZZ&page=1&pageSize=10",
+    "rows": 0,
+    "headers": [
+      "Cliente",
+      "DNI",
+      "CUIL",
+      "Teléfono",
+      "Celular",
+      "Correo electrónico",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "casos",
+    "tipo": "total",
+    "file": "expedientes-administrativos-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=10",
+    "rows": 23,
+    "headers": [
+      "Expediente administrativo",
+      "Cliente principal",
+      "N.º expediente ANSES",
+      "N.º beneficio",
+      "Tipo de expediente",
+      "Tipo de beneficio",
+      "Fase",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "casos",
+    "tipo": "filtros",
+    "file": "expedientes-administrativos-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=Demo1&faseInterna=Preadministrativa&page=1&pageSize=10",
+    "rows": 10,
+    "headers": [
+      "Expediente administrativo",
+      "Cliente principal",
+      "N.º expediente ANSES",
+      "N.º beneficio",
+      "Tipo de expediente",
+      "Tipo de beneficio",
+      "Fase",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "casos",
+    "tipo": "vacio",
+    "file": "expedientes-administrativos-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=InexistenteZZZ&faseInterna=Preadministrativa&page=1&pageSize=10",
+    "rows": 0,
+    "headers": [
+      "Expediente administrativo",
+      "Cliente principal",
+      "N.º expediente ANSES",
+      "N.º beneficio",
+      "Tipo de expediente",
+      "Tipo de beneficio",
+      "Fase",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes",
+    "tipo": "total",
+    "file": "expedientes-judiciales-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=10",
+    "rows": 23,
+    "headers": [
+      "Carátula",
+      "N.º expediente",
+      "Juzgado",
+      "Tipo",
+      "Estado legal",
+      "Fecha de inicio",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes",
+    "tipo": "filtros",
+    "file": "expedientes-judiciales-2026-12-17.xlsx",
+    "query": "soloActivos=false&casoId=11&juzgadoId=1&busqueda=Demo1&page=1&pageSize=10",
+    "rows": 1,
+    "headers": [
+      "Carátula",
+      "N.º expediente",
+      "Juzgado",
+      "Tipo",
+      "Estado legal",
+      "Fecha de inicio",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes",
+    "tipo": "vacio",
+    "file": "expedientes-judiciales-2026-12-17.xlsx",
+    "query": "soloActivos=false&casoId=11&juzgadoId=1&busqueda=InexistenteZZZ&page=1&pageSize=10",
+    "rows": 0,
+    "headers": [
+      "Carátula",
+      "N.º expediente",
+      "Juzgado",
+      "Tipo",
+      "Estado legal",
+      "Fecha de inicio",
+      "Estado"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes/cobro",
+    "tipo": "total",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=20",
+    "rows": 23,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes/cobro",
+    "tipo": "filtros",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&seguimientoVencido=true&incluirRetirados=true&busqueda=Demo1&page=1&pageSize=20",
+    "rows": 10,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "expedientes/cobro",
+    "tipo": "vacio",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&seguimientoVencido=true&incluirRetirados=true&busqueda=InexistenteZZZ&page=1&pageSize=20",
+    "rows": 0,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "clientes",
+    "tipo": "total",
+    "file": "clientes-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=10",
+    "rows": 23,
+    "headers": [
+      "Cliente",
+      "DNI",
+      "CUIL",
+      "Teléfono",
+      "Celular",
+      "Correo electrónico",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "clientes",
+    "tipo": "filtros",
+    "file": "clientes-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=Demo1&page=1&pageSize=10",
+    "rows": 10,
+    "headers": [
+      "Cliente",
+      "DNI",
+      "CUIL",
+      "Teléfono",
+      "Celular",
+      "Correo electrónico",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "clientes",
+    "tipo": "vacio",
+    "file": "clientes-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=InexistenteZZZ&page=1&pageSize=10",
+    "rows": 0,
+    "headers": [
+      "Cliente",
+      "DNI",
+      "CUIL",
+      "Teléfono",
+      "Celular",
+      "Correo electrónico",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "casos",
+    "tipo": "total",
+    "file": "expedientes-administrativos-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=10",
+    "rows": 23,
+    "headers": [
+      "Expediente administrativo",
+      "Cliente principal",
+      "N.º expediente ANSES",
+      "N.º beneficio",
+      "Tipo de expediente",
+      "Tipo de beneficio",
+      "Fase",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "casos",
+    "tipo": "filtros",
+    "file": "expedientes-administrativos-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=Demo1&faseInterna=Preadministrativa&page=1&pageSize=10",
+    "rows": 10,
+    "headers": [
+      "Expediente administrativo",
+      "Cliente principal",
+      "N.º expediente ANSES",
+      "N.º beneficio",
+      "Tipo de expediente",
+      "Tipo de beneficio",
+      "Fase",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "casos",
+    "tipo": "vacio",
+    "file": "expedientes-administrativos-2026-12-17.xlsx",
+    "query": "soloActivos=false&busqueda=InexistenteZZZ&faseInterna=Preadministrativa&page=1&pageSize=10",
+    "rows": 0,
+    "headers": [
+      "Expediente administrativo",
+      "Cliente principal",
+      "N.º expediente ANSES",
+      "N.º beneficio",
+      "Tipo de expediente",
+      "Tipo de beneficio",
+      "Fase",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes",
+    "tipo": "total",
+    "file": "expedientes-judiciales-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=10",
+    "rows": 23,
+    "headers": [
+      "Carátula",
+      "N.º expediente",
+      "Juzgado",
+      "Tipo",
+      "Estado legal",
+      "Fecha de inicio",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes",
+    "tipo": "filtros",
+    "file": "expedientes-judiciales-2026-12-17.xlsx",
+    "query": "soloActivos=false&casoId=11&juzgadoId=1&busqueda=Demo1&page=1&pageSize=10",
+    "rows": 1,
+    "headers": [
+      "Carátula",
+      "N.º expediente",
+      "Juzgado",
+      "Tipo",
+      "Estado legal",
+      "Fecha de inicio",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes",
+    "tipo": "vacio",
+    "file": "expedientes-judiciales-2026-12-17.xlsx",
+    "query": "soloActivos=false&casoId=11&juzgadoId=1&busqueda=InexistenteZZZ&page=1&pageSize=10",
+    "rows": 0,
+    "headers": [
+      "Carátula",
+      "N.º expediente",
+      "Juzgado",
+      "Tipo",
+      "Estado legal",
+      "Fecha de inicio",
+      "Estado"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes/cobro",
+    "tipo": "total",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=true&page=1&pageSize=20",
+    "rows": 23,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes/cobro",
+    "tipo": "filtros",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&seguimientoVencido=true&incluirRetirados=true&busqueda=Demo1&page=1&pageSize=20",
+    "rows": 10,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "expedientes/cobro",
+    "tipo": "vacio",
+    "file": "expedientes-de-cobro-2026-12-17.xlsx",
+    "query": "soloActivos=false&seguimientoVencido=true&incluirRetirados=true&busqueda=InexistenteZZZ&page=1&pageSize=20",
+    "rows": 0,
+    "headers": [
+      "Clientes",
+      "Cliente principal",
+      "Carátula",
+      "N.º expediente",
+      "Documento",
+      "Fecha de envío",
+      "Vencimiento",
+      "Fecha en Agenda (referencia)",
+      "Estado del seguimiento",
+      "Estado del judicial",
+      "Retirado de cobro",
+      "Fecha de retiro",
+      "Retirado por"
+    ]
+  }
+]

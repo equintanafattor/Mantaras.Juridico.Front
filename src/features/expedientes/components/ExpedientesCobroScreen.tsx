@@ -1,5 +1,7 @@
 "use client";
 
+import { ExportarExcel } from "@/components/ExportarExcel";
+import { filtrosExpedientesCobro } from "../api/expedientesApi";
 import { useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -258,15 +260,16 @@ export default function ExpedientesCobroScreen() {
 
   const busquedaDebounced = useDebouncedValue(busqueda.trim(), 400);
 
+  const parametros = {
+    page,
+    pageSize: PAGE_SIZE,
+    busqueda: busquedaDebounced || undefined,
+    soloActivos,
+    incluirRetirados,
+    seguimientoVencido: FILTROS_SEGUIMIENTO[filtroSeguimiento],
+  };
   const { data, isLoading, isFetching, isPlaceholderData, isError, error, refetch } =
-    useExpedientesCobro({
-      page,
-      pageSize: PAGE_SIZE,
-      busqueda: busquedaDebounced || undefined,
-      soloActivos,
-      incluirRetirados,
-      seguimientoVencido: FILTROS_SEGUIMIENTO[filtroSeguimiento],
-    });
+    useExpedientesCobro(parametros);
 
   if (data && !isPlaceholderData && page > Math.max(1, data.totalPages)) {
     setPage(Math.max(1, data.totalPages));
@@ -308,7 +311,7 @@ export default function ExpedientesCobroScreen() {
         className="rounded-lg border bg-card p-4"
       >
         <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
-          <div className="relative min-w-0 flex-1 md:basis-full lg:basis-0">
+          <div className="relative min-w-0 flex-1 md:basis-full lg:basis-56">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 
             <Input
@@ -376,6 +379,11 @@ export default function ExpedientesCobroScreen() {
               Limpiar
             </Button>
           )}
+          <ExportarExcel
+            listado="expedientes/cobro"
+            filtros={filtrosExpedientesCobro(parametros)}
+            disabled={!data || isPlaceholderData || isError}
+          />
         </div>
 
         <p id="ayuda-busqueda-cobro" className="mt-2 text-xs text-muted-foreground">

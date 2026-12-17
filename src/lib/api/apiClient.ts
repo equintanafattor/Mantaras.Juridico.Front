@@ -34,16 +34,17 @@ type ApiRequestOptions = Omit<RequestInit, "body"> & {
   body?: unknown;
 };
 
-export async function apiRequest<T>(
+async function solicitar(
+  accept: string,
   endpoint: string,
   options: ApiRequestOptions = {},
-): Promise<T> {
+): Promise<Response> {
   if (!API_URL) {
     throw new Error("No se configuró NEXT_PUBLIC_API_URL.");
   }
 
   const headers = new Headers(options.headers);
-  headers.set("Accept", "application/json");
+  headers.set("Accept", accept);
 
   const accessToken = obtenerAccessToken();
 
@@ -104,9 +105,18 @@ export async function apiRequest<T>(
     throw new ApiError(message, response.status, errors, errorResponse?.vistaPrevia);
   }
 
+  return response;
+}
+
+export async function apiRequest<T>(endpoint: string, options?: ApiRequestOptions): Promise<T> {
+  const response = await solicitar("application/json", endpoint, options);
   if (response.status === 204) {
     return undefined as T;
   }
 
   return (await response.json()) as T;
+}
+
+export function solicitarExcel(endpoint: string) {
+  return solicitar("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", endpoint);
 }

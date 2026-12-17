@@ -15,13 +15,8 @@ import type {
   VincularExpedienteCasoResponse,
 } from "../types/types";
 
-export async function buscarExpedientes(
-  params: BuscarExpedientesParams,
-  signal?: AbortSignal,
-): Promise<PagedResponse<ExpedienteResponse>> {
+export function filtrosExpedientes(params: BuscarExpedientesParams) {
   const query = new URLSearchParams({
-    page: params.page.toString(),
-    pageSize: params.pageSize.toString(),
     soloActivos: params.soloActivos.toString(),
   });
 
@@ -39,6 +34,17 @@ export async function buscarExpedientes(
     query.set("busqueda", busqueda);
   }
 
+  return query;
+}
+
+export async function buscarExpedientes(
+  params: BuscarExpedientesParams,
+  signal?: AbortSignal,
+): Promise<PagedResponse<ExpedienteResponse>> {
+  const query = filtrosExpedientes(params);
+  query.set("page", String(params.page));
+  query.set("pageSize", String(params.pageSize));
+
   return apiRequest<PagedResponse<ExpedienteResponse>>(
     `/api/expedientes?${query.toString()}`,
     {
@@ -48,13 +54,8 @@ export async function buscarExpedientes(
   );
 }
 
-export async function buscarExpedientesCobro(
-  params: BuscarExpedientesCobroParams,
-  signal?: AbortSignal,
-): Promise<PagedResponse<ExpedienteCobroResponse>> {
+export function filtrosExpedientesCobro(params: BuscarExpedientesCobroParams) {
   const query = new URLSearchParams({
-    page: params.page.toString(),
-    pageSize: params.pageSize.toString(),
     soloActivos: params.soloActivos.toString(),
   });
 
@@ -71,6 +72,17 @@ export async function buscarExpedientesCobro(
   if (busqueda) {
     query.set("busqueda", busqueda);
   }
+
+  return query;
+}
+
+export async function buscarExpedientesCobro(
+  params: BuscarExpedientesCobroParams,
+  signal?: AbortSignal,
+): Promise<PagedResponse<ExpedienteCobroResponse>> {
+  const query = filtrosExpedientesCobro(params);
+  query.set("page", String(params.page));
+  query.set("pageSize", String(params.pageSize));
 
   return apiRequest<PagedResponse<ExpedienteCobroResponse>>(
     `/api/expedientes/cobro?${query.toString()}`,

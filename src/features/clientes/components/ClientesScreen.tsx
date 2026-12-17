@@ -1,5 +1,7 @@
 "use client";
 
+import { ExportarExcel } from "@/components/ExportarExcel";
+import { filtrosClientes } from "../api/clientesApi";
 import { useState } from "react";
 import {
   AlertCircle,
@@ -165,12 +167,14 @@ export default function ClientesScreen() {
 
   const busquedaDebounced = useDebouncedValue(busqueda.trim(), 400);
 
-  const { data, isLoading, isFetching, isError, error, refetch } = useClientes({
+  const parametros = {
     page,
     pageSize: PAGE_SIZE,
     busqueda: busquedaDebounced || undefined,
     soloActivos,
-  });
+  };
+  const { data, isLoading, isFetching, isPlaceholderData, isError, error, refetch } =
+    useClientes(parametros);
 
   const hayFiltros = busqueda.trim().length > 0 || !soloActivos;
 
@@ -209,7 +213,7 @@ export default function ClientesScreen() {
         aria-label="Filtros de clientes"
         className="rounded-lg border bg-card p-4"
       >
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
+        <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
           <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 
@@ -244,6 +248,11 @@ export default function ClientesScreen() {
               Limpiar
             </Button>
           )}
+          <ExportarExcel
+            listado="clientes"
+            filtros={filtrosClientes(parametros)}
+            disabled={!data || isPlaceholderData || isError}
+          />
         </div>
       </section>
 

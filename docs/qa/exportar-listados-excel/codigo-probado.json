@@ -1,0 +1,64 @@
+{
+    "backend":  [
+                    {
+                        "ruta":  "src/Mantaras.Juridico.Api/Program.cs",
+                        "blob":  "71d26c155c1b754bc21813241a616e78b2ba2197"
+                    },
+                    {
+                        "ruta":  "src/Mantaras.Juridico.Api/Controllers/ExportacionesController.cs",
+                        "blob":  "05b89862744c5bbfbdc537df53ec8fd720634bd5"
+                    },
+                    {
+                        "ruta":  "src/Mantaras.Juridico.Api/Exportaciones/LibroExcel.cs",
+                        "blob":  "8fe715602fcb59ba2a0152c00f731456f5940dae"
+                    },
+                    {
+                        "ruta":  "src/Mantaras.Juridico.Application/Common/Pagination/PagedRequest.cs",
+                        "blob":  "2201fb703efd57dc792dc33d824395b9b3f76065"
+                    },
+                    {
+                        "ruta":  "src/Mantaras.Juridico.Infrastructure/Persistence/Repositories/ClienteRepository.cs",
+                        "blob":  "ae46ea38cf9dbe26c5301d01943c9dbbcb393c5a"
+                    }
+                ],
+    "frontend":  [
+                     {
+                         "ruta":  "src/components/ExportarExcel.tsx",
+                         "blob":  "9a30bccd24f40bc457b0583c953dab847189551a"
+                     },
+                     {
+                         "ruta":  "src/features/casos/api/casosApi.ts",
+                         "blob":  "ce5af7b4fee3a16ed964d4a3969926cbd4d2690c"
+                     },
+                     {
+                         "ruta":  "src/features/casos/components/CasosScreen.tsx",
+                         "blob":  "4a6dd3b15e16eb756c35eda98c81a2cdc8f79aac"
+                     },
+                     {
+                         "ruta":  "src/features/clientes/api/clientesApi.ts",
+                         "blob":  "42521a4e52b8e5683538066316d0c7a531d0b030"
+                     },
+                     {
+                         "ruta":  "src/features/clientes/components/ClientesScreen.tsx",
+                         "blob":  "7681b2a051ed9c90033ad081939508cdf25d503d"
+                     },
+                     {
+                         "ruta":  "src/features/expedientes/api/expedientesApi.ts",
+                         "blob":  "53fbc80c4e69c8c5be0457ee7096e02874254db6"
+                     },
+                     {
+                         "ruta":  "src/features/expedientes/components/ExpedientesCobroScreen.tsx",
+                         "blob":  "4edaf89aed690086085badde95009ff519420931"
+                     },
+                     {
+                         "ruta":  "src/features/expedientes/components/ExpedientesScreen.tsx",
+                         "blob":  "3cf285f3c0435eb414ba3366b55343c3bc02ca86"
+                     },
+                     {
+                         "ruta":  "src/lib/api/apiClient.ts",
+                         "blob":  "00f862406cf17a5ca90282671a1af5ac9eef5971"
+                     }
+                 ],
+    "backendDll":  "F63DD7A80437BFC048B6FDA6E31C89F0987BFA5DFD0DF68436875DD9B58D4E2A",
+    "contratoSha256":  "27F56CA9CCE4542A5A43A301D9D768FC7E3456442B5E694376FAA89234119943"
+}
