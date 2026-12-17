@@ -46,6 +46,8 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
   const [masAcciones, setMasAcciones] = useState(false);
   const [avisosAbiertos, setAvisosAbiertos] = useState(false);
   const data = detalle.data;
+  const historial = data?.casoIds[0] ? `/casos/${data.casoIds[0]}`
+    : data?.expedienteIds[0] ? `/expedientes/${data.expedienteIds[0]}` : null;
   const bloqueado = ocupado || detalle.isFetching;
   const hoy = fechaHoyAgenda();
 
@@ -115,6 +117,11 @@ export default function AgendaDetalleDialog({ entrada, onClose, onEdit, onStateC
           {data.fechaFin || data.horaFin ? <div><dt className="text-xs text-muted-foreground">Termina</dt><dd>{data.fechaFin && data.fechaFin !== data.fechaInicio ? fechaHoraLarga(data.fechaFin, data.horaFin) : data.horaFin ? data.horaFin.slice(0, 5) : "—"}</dd></div> : null}
         </dl>
 
+        {data.observacionOrigenId && <section className="rounded-md border p-3 text-sm">
+          <h3 className="font-medium">Movimiento de origen #{data.observacionOrigenId}</h3>
+          {data.fechaBaseMovimiento && <p>{data.diasHabilesMovimiento} días hábiles desde el {mostrarFechaAgenda(data.fechaBaseMovimiento)}</p>}
+          {historial && !ocupado && <Link className={ENLACE} onClick={onClose} href={`${historial}/movimientos#movimiento-${data.observacionOrigenId}`}>Ver movimiento en el expediente</Link>}
+        </section>}
         <div className="grid gap-5 @lg:grid-cols-2">
           <section className="space-y-2"><h3 className="text-sm font-medium">Relacionado con</h3>
             <Relaciones disabled={ocupado} grupos={[
