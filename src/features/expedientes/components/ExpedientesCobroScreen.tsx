@@ -300,7 +300,7 @@ export default function ExpedientesCobroScreen() {
 
   return (
     <div className={cn("mx-auto flex w-full max-w-6xl flex-col gap-6", TACTIL)}>
-      <section className="rounded-lg border border-sky-800/15 border-l-4 border-l-sky-700 bg-sky-50/45 p-5 dark:bg-sky-950/10">
+      <section className="rounded-lg border border-primary/20 border-l-4 border-l-primary bg-secondary/45 p-5">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Expedientes de cobro
         </h1>

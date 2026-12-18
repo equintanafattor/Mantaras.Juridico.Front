@@ -256,7 +256,7 @@ export default function ExpedientesScreen() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <section className="flex flex-col justify-between gap-4 rounded-lg border border-sky-800/15 border-l-4 border-l-sky-700 bg-sky-50/45 p-5 sm:flex-row sm:items-end dark:bg-sky-950/10">
+      <section className="flex flex-col justify-between gap-4 rounded-lg border border-primary/20 border-l-4 border-l-primary bg-secondary/45 p-5 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Expedientes judiciales

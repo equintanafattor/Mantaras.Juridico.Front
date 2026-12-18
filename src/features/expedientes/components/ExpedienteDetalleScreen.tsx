@@ -464,7 +464,7 @@ export default function ExpedienteDetalleScreen({
         Volver a expedientes judiciales
       </Link>
 
-      <header className="flex flex-col gap-5 rounded-lg border border-sky-800/15 border-l-4 border-l-sky-700 bg-sky-50/45 p-5 lg:flex-row lg:items-start lg:justify-between dark:bg-sky-950/10">
+      <header className="flex flex-col gap-5 rounded-lg border border-primary/20 border-l-4 border-l-primary bg-secondary/45 p-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <span className="hidden size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground sm:flex">
             <FileText className="size-5" />

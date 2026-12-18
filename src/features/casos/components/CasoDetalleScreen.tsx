@@ -417,7 +417,7 @@ export default function CasoDetalleScreen({ casoId }: CasoDetalleScreenProps) {
         Volver a expedientes administrativos
       </Link>
 
-      <header className="flex flex-col gap-5 rounded-lg border border-amber-700/15 border-l-4 border-l-amber-600 bg-amber-50/40 p-5 lg:flex-row lg:items-start lg:justify-between dark:bg-amber-950/10">
+      <header className="flex flex-col gap-5 rounded-lg border border-primary/20 border-l-4 border-l-primary bg-secondary/45 p-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <span className="hidden size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground sm:flex">
             <BriefcaseBusiness className="size-5" />
