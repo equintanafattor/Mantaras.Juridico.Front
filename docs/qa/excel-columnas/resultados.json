@@ -1,0 +1,358 @@
+{
+  "fecha": "2026-12-18T13:31:32.721Z",
+  "front": "http://localhost:3000",
+  "api": "http://localhost:5099",
+  "busqueda": "QACOL",
+  "resultados": [
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "catálogo: error 500 y reintento",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "todas marcadas inicialmente con el catálogo del servidor",
+      "ok": true,
+      "columnas": 15
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "quitar todas: cero columnas bloquea la descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "marcar todas",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "400 real Exportacion.ColumnaDesconocida visible y sin descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "sin X-Exportacion-Columnas no hay descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "reintento: subconjunto, filtros y celdas coinciden",
+      "ok": true,
+      "archivo": "clientes-2026-12-18.xlsx",
+      "encabezado": "cliente,dni,domicilio,estado",
+      "filas": 16,
+      "filasSoloActivos": 12,
+      "celdasComparadas": 64
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "clientes",
+      "caso": "todas las columnas",
+      "ok": true,
+      "columnas": 15,
+      "filas": 16
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "catálogo: error 500 y reintento",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "todas marcadas inicialmente con el catálogo del servidor",
+      "ok": true,
+      "columnas": 14
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "quitar todas: cero columnas bloquea la descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "marcar todas",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "400 real Exportacion.ColumnaDesconocida visible y sin descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "sin X-Exportacion-Columnas no hay descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "reintento: subconjunto, filtros y celdas coinciden",
+      "ok": true,
+      "archivo": "expedientes-administrativos-2026-12-18.xlsx",
+      "encabezado": "expedienteAdministrativo,numeroExpedienteAnses,tipoTramite,estado",
+      "filas": 18,
+      "filasSoloActivos": 18,
+      "celdasComparadas": 72
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "casos",
+      "caso": "todas las columnas",
+      "ok": true,
+      "columnas": 14,
+      "filas": 18
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "catálogo: error 500 y reintento",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "todas marcadas inicialmente con el catálogo del servidor",
+      "ok": true,
+      "columnas": 15
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "quitar todas: cero columnas bloquea la descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "marcar todas",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "400 real Exportacion.ColumnaDesconocida visible y sin descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "sin X-Exportacion-Columnas no hay descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "reintento: subconjunto, filtros y celdas coinciden",
+      "ok": true,
+      "archivo": "expedientes-judiciales-2026-12-18.xlsx",
+      "encabezado": "caratula,numeroExpediente,tipoTramite,estado",
+      "filas": 13,
+      "filasSoloActivos": 10,
+      "celdasComparadas": 52
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "expedientes",
+      "caso": "todas las columnas",
+      "ok": true,
+      "columnas": 15,
+      "filas": 13
+    },
+    {
+      "tamaño": "escritorio",
+      "listado": "cobro",
+      "caso": "descarga directa sin modal con 13 columnas",
+      "ok": true,
+      "filas": 64
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "catálogo: error 500 y reintento",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "todas marcadas inicialmente con el catálogo del servidor",
+      "ok": true,
+      "columnas": 15
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "quitar todas: cero columnas bloquea la descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "marcar todas",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "400 real Exportacion.ColumnaDesconocida visible y sin descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "sin X-Exportacion-Columnas no hay descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "reintento: subconjunto, filtros y celdas coinciden",
+      "ok": true,
+      "archivo": "clientes-2026-12-18.xlsx",
+      "encabezado": "cliente,dni,domicilio,estado",
+      "filas": 16,
+      "filasSoloActivos": 12,
+      "celdasComparadas": 64
+    },
+    {
+      "tamaño": "celular",
+      "listado": "clientes",
+      "caso": "todas las columnas",
+      "ok": true,
+      "columnas": 15,
+      "filas": 16
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "catálogo: error 500 y reintento",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "todas marcadas inicialmente con el catálogo del servidor",
+      "ok": true,
+      "columnas": 14
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "quitar todas: cero columnas bloquea la descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "marcar todas",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "400 real Exportacion.ColumnaDesconocida visible y sin descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "sin X-Exportacion-Columnas no hay descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "reintento: subconjunto, filtros y celdas coinciden",
+      "ok": true,
+      "archivo": "expedientes-administrativos-2026-12-18.xlsx",
+      "encabezado": "expedienteAdministrativo,numeroExpedienteAnses,tipoTramite,estado",
+      "filas": 18,
+      "filasSoloActivos": 18,
+      "celdasComparadas": 72
+    },
+    {
+      "tamaño": "celular",
+      "listado": "casos",
+      "caso": "todas las columnas",
+      "ok": true,
+      "columnas": 14,
+      "filas": 18
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "catálogo: error 500 y reintento",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "todas marcadas inicialmente con el catálogo del servidor",
+      "ok": true,
+      "columnas": 15
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "quitar todas: cero columnas bloquea la descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "marcar todas",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "400 real Exportacion.ColumnaDesconocida visible y sin descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "sin X-Exportacion-Columnas no hay descarga",
+      "ok": true
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "reintento: subconjunto, filtros y celdas coinciden",
+      "ok": true,
+      "archivo": "expedientes-judiciales-2026-12-18.xlsx",
+      "encabezado": "caratula,numeroExpediente,tipoTramite,estado",
+      "filas": 13,
+      "filasSoloActivos": 10,
+      "celdasComparadas": 52
+    },
+    {
+      "tamaño": "celular",
+      "listado": "expedientes",
+      "caso": "todas las columnas",
+      "ok": true,
+      "columnas": 15,
+      "filas": 13
+    },
+    {
+      "tamaño": "celular",
+      "listado": "cobro",
+      "caso": "descarga directa sin modal con 13 columnas",
+      "ok": true,
+      "filas": 64
+    }
+  ]
+}

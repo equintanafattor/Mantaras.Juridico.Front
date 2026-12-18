@@ -1,0 +1,32 @@
+{
+  "corridaQA": "2026-12-18T13:31:32.721Z",
+  "base": "origin/main 7048a35",
+  "nota": "Blobs de git (git hash-object) de los archivos tal como se ejecutaron. Todos se modificaron por última vez antes de la corrida.",
+  "archivos": [
+    {
+      "archivo": "src/components/ExportarExcel.tsx",
+      "blob": "85c08946e8ae387bf5ff5a333007b1b3be1ec595",
+      "modificado": "2026-12-18T13:25:44.718Z"
+    },
+    {
+      "archivo": "src/lib/exportaciones/columnas.ts",
+      "blob": "292fda1a9abc414ed800993e56a85ff256ea4a48",
+      "modificado": "2026-12-18T13:24:56.176Z"
+    },
+    {
+      "archivo": "src/lib/exportaciones/columnasCobro.ts",
+      "blob": "2a9ae99746241462bfcdd93881584297ba875bdb",
+      "modificado": "2026-12-18T13:24:56.520Z"
+    },
+    {
+      "archivo": "tests/excel-columnas.test.mjs",
+      "blob": "92160d62ed0c2663c1d73a5de47c9fa96bca97ce",
+      "modificado": "2026-12-18T13:26:00.937Z"
+    },
+    {
+      "archivo": "docs/qa/excel-columnas/qa.mjs",
+      "blob": "e8ab57a47ef058d43cf8241a8c65fb23712b3132",
+      "modificado": "2026-12-18T13:29:26.996Z"
+    }
+  ]
+}
