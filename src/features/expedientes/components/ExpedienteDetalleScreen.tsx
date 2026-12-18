@@ -453,6 +453,11 @@ export default function ExpedienteDetalleScreen({
   }
 
   const expediente = expedienteQuery.data;
+  // El bloque de jerarquía solo muestra relaciones que existen: sin origen ni
+  // derivados se oculta entero, y dentro de él se omite la parte que esté vacía.
+  const tieneJerarquia =
+    Boolean(expediente.expedientePadre) ||
+    expediente.expedientesDerivados.length > 0;
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
@@ -724,64 +729,58 @@ export default function ExpedienteDetalleScreen({
                 propietarioId={expedienteId}
               />
 
-              <section className="overflow-hidden rounded-lg border bg-card">
-                <header className="flex items-center gap-3 border-b bg-muted/30 px-5 py-4">
-                  <GitBranch className="size-4 text-primary" />
+              {tieneJerarquia && (
+                <section className="overflow-hidden rounded-lg border bg-card">
+                  <header className="flex items-center gap-3 border-b bg-muted/30 px-5 py-4">
+                    <GitBranch className="size-4 text-primary" />
 
-                  <div>
-                    <h2 className="text-sm font-semibold">
-                      Jerarquía de expedientes
-                    </h2>
-                  </div>
-                </header>
-
-                <div className="space-y-5 p-5">
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                      Expediente judicial de origen
-                    </h3>
-
-                    <div className="mt-3">
-                      {expediente.expedientePadre ? (
-                        <ExpedienteRelacionado
-                          expediente={expediente.expedientePadre}
-                        />
-                      ) : (
-                        <div className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
-                          Este expediente judicial no depende de otro expediente.
-                        </div>
-                      )}
+                    <div>
+                      <h2 className="text-sm font-semibold">
+                        Jerarquía de expedientes
+                      </h2>
                     </div>
-                  </div>
+                  </header>
 
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                        Expedientes judiciales relacionados
-                      </h3>
+                  <div className="space-y-5 p-5">
+                    {expediente.expedientePadre && (
+                      <div>
+                        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                          Expediente judicial de origen
+                        </h3>
 
-                      <Badge variant="outline">
-                        {expediente.expedientesDerivados.length}
-                      </Badge>
-                    </div>
-
-                    {expediente.expedientesDerivados.length === 0 ? (
-                      <div className="mt-3 rounded-md border border-dashed p-4 text-sm text-muted-foreground">
-                        No hay expedientes judiciales relacionados directos.
-                      </div>
-                    ) : (
-                      <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                        {expediente.expedientesDerivados.map((derivado) => (
+                        <div className="mt-3">
                           <ExpedienteRelacionado
-                            key={derivado.expedienteId}
-                            expediente={derivado}
+                            expediente={expediente.expedientePadre}
                           />
-                        ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {expediente.expedientesDerivados.length > 0 && (
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                            Expedientes judiciales relacionados
+                          </h3>
+
+                          <Badge variant="outline">
+                            {expediente.expedientesDerivados.length}
+                          </Badge>
+                        </div>
+
+                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                          {expediente.expedientesDerivados.map((derivado) => (
+                            <ExpedienteRelacionado
+                              key={derivado.expedienteId}
+                              expediente={derivado}
+                            />
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
-                </div>
-              </section>
+                </section>
+              )}
             </div>
 
             <aside className="space-y-6">
