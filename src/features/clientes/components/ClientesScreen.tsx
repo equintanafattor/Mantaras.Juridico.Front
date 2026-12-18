@@ -196,7 +196,7 @@ export default function ClientesScreen() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <section className="flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-end">
+      <section className="flex flex-col justify-between gap-4 rounded-lg border border-primary/20 border-l-4 border-l-primary bg-secondary/45 p-5 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Clientes

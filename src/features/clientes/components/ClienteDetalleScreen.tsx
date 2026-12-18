@@ -510,7 +510,7 @@ export default function ClienteDetalleScreen({
         Volver a clientes
       </Link>
 
-      <header className="flex flex-col gap-5 border-b pb-6 md:flex-row md:items-start md:justify-between">
+      <header className="flex flex-col gap-5 rounded-lg border border-primary/20 border-l-4 border-l-primary bg-secondary/45 p-5 md:flex-row md:items-start md:justify-between">
         <div className="flex min-w-0 items-start gap-4">
           <span className="hidden size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground sm:flex">
             <UserRound className="size-5" />
