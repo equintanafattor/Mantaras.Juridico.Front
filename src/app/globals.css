@@ -138,6 +138,77 @@
   --sidebar-ring: #d0b174;
 }
 
+/*
+ * Color por sección. Cada área de trabajo tiene su propio color para que quien
+ * usa el sistema sepa siempre dónde está:
+ *   clientes     → verde bosque
+ *   casos        → violeta ciruela (expedientes administrativos)
+ *   expedientes  → azul tribunal (expedientes judiciales)
+ *   cobro        → ocre (expedientes de cobro)
+ *
+ * AppShell marca <html data-seccion="..."> según la ruta; también se puede poner
+ * data-seccion en un bloque suelto (por ejemplo, una tarjeta del panel) para que
+ * tome el color de la sección a la que lleva. Los tonos "-claro" son para fondos
+ * oscuros como la barra lateral.
+ */
+:root {
+  --seccion-clientes: #2d6a4f;
+  --seccion-clientes-claro: #7cc9a0;
+  --seccion-casos: #5b4a8b;
+  --seccion-casos-claro: #b6a6e8;
+  --seccion-expedientes: #1e5a92;
+  --seccion-expedientes-claro: #82b6ea;
+  --seccion-cobro: #94600e;
+  --seccion-cobro-claro: #e4b45e;
+
+  --seccion: var(--primary);
+}
+
+[data-seccion="clientes"] {
+  --seccion: var(--seccion-clientes);
+  --primary: var(--seccion-clientes);
+  --primary-foreground: #ffffff;
+  --secondary: #e1eee6;
+  --secondary-foreground: #1f4d38;
+  --ring: #4f9a76;
+  --fondo-seccion: #f2f6f3;
+}
+
+[data-seccion="casos"] {
+  --seccion: var(--seccion-casos);
+  --primary: var(--seccion-casos);
+  --primary-foreground: #ffffff;
+  --secondary: #ebe6f4;
+  --secondary-foreground: #43356b;
+  --ring: #8574b8;
+  --fondo-seccion: #f5f3f8;
+}
+
+[data-seccion="expedientes"] {
+  --seccion: var(--seccion-expedientes);
+  --primary: var(--seccion-expedientes);
+  --primary-foreground: #ffffff;
+  --secondary: #e0ebf6;
+  --secondary-foreground: #17436e;
+  --ring: #4d86bd;
+  --fondo-seccion: #f1f5f9;
+}
+
+[data-seccion="cobro"] {
+  --seccion: var(--seccion-cobro);
+  --primary: var(--seccion-cobro);
+  --primary-foreground: #ffffff;
+  --secondary: #f5e9d3;
+  --secondary-foreground: #694209;
+  --ring: #c18a2e;
+  --fondo-seccion: #f8f4ec;
+}
+
+/* El fondo general se tiñe solo cuando la sección es la de toda la página. */
+html[data-seccion] {
+  --background: var(--fondo-seccion);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

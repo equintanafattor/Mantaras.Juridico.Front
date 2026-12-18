@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -29,6 +29,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { seccionDeRuta, type Seccion } from "@/lib/secciones";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/AuthProvider";
 
@@ -36,7 +37,15 @@ type AppShellProps = {
   children: ReactNode;
 };
 
-const navigationItems = [
+type NavigationItem = {
+  href: string;
+  label: string;
+  icon: typeof Home;
+  adminOnly: boolean;
+  seccion?: Seccion;
+};
+
+const navigationItems: NavigationItem[] = [
   {
     href: "/",
     label: "Inicio",
@@ -45,24 +54,28 @@ const navigationItems = [
   },
   {
     href: "/clientes",
+    seccion: "clientes",
     label: "Clientes",
     icon: UsersRound,
     adminOnly: false,
   },
   {
     href: "/casos",
+    seccion: "casos",
     label: "Expedientes administrativos",
     icon: BriefcaseBusiness,
     adminOnly: false,
   },
   {
     href: "/expedientes",
+    seccion: "expedientes",
     label: "Expedientes judiciales",
     icon: Folder,
     adminOnly: false,
   },
   {
     href: "/cobro",
+    seccion: "cobro",
     label: "Expedientes de cobro",
     icon: Banknote,
     adminOnly: false,
@@ -70,7 +83,7 @@ const navigationItems = [
   { href: "/agenda", label: "Agenda", icon: CalendarDays, adminOnly: false },
 ];
 
-const settingsItems = [
+const settingsItems: NavigationItem[] = [
   { href: "/catalogos", label: "Catálogos", icon: Files, adminOnly: false },
   {
     href: "/usuarios",
@@ -109,6 +122,14 @@ function Navigation({
       {itemsVisibles.map((item) => {
         const Icon = item.icon;
         const isActive = rutaActiva(pathname, item.href);
+        // Las secciones con color propio lo muestran en el menú, que así sirve
+        // también de referencia de qué color corresponde a cada una.
+        const colorSeccion = item.seccion
+          ? ({
+              "--item": `var(--seccion-${item.seccion})`,
+              "--item-claro": `var(--seccion-${item.seccion}-claro)`,
+            } as CSSProperties)
+          : undefined;
 
         return (
           <Link
@@ -116,15 +137,23 @@ function Navigation({
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             title={compacta ? item.label : undefined}
+            style={colorSeccion}
             className={cn(
               "relative flex min-h-10 items-center gap-3 py-2 rounded-md px-3 text-sm font-medium transition-colors",
               compacta && "max-xl:justify-center max-xl:px-0",
-              isActive
-                ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm before:absolute before:left-0 before:h-5 before:w-0.5 before:rounded-full before:bg-sidebar-primary"
-                : "text-sidebar-foreground/65 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground",
+              isActive && item.seccion
+                ? "bg-(--item) text-white shadow-sm before:absolute before:left-0 before:h-5 before:w-0.5 before:rounded-full before:bg-(--item-claro)"
+                : isActive
+                  ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm before:absolute before:left-0 before:h-5 before:w-0.5 before:rounded-full before:bg-sidebar-primary"
+                  : "text-sidebar-foreground/65 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground",
             )}
           >
-            <Icon className="size-4 shrink-0" />
+            <Icon
+              className={cn(
+                "size-4 shrink-0",
+                item.seccion && !isActive && "text-(--item-claro)",
+              )}
+            />
             <span className={cn(compacta && "max-xl:sr-only")}>
               {item.label}
             </span>
@@ -189,6 +218,20 @@ export default function AppShell({ children }: AppShellProps) {
   const currentNavigationItem = [...navigationItems, ...settingsItems].find((item) =>
     rutaActiva(pathname, item.href),
   );
+  const seccion = seccionDeRuta(pathname);
+  const CurrentIcon = currentNavigationItem?.icon;
+
+  // Se marca en <html> y no en un contenedor del layout para que los diálogos y
+  // menús, que se abren fuera de él, también tomen el color de la sección.
+  useEffect(() => {
+    const raiz = document.documentElement;
+
+    if (seccion) {
+      raiz.dataset.seccion = seccion;
+    } else {
+      delete raiz.dataset.seccion;
+    }
+  }, [seccion]);
 
   useEffect(() => {
     if (!isReady) {
@@ -361,12 +404,33 @@ export default function AppShell({ children }: AppShellProps) {
             </span>
           </div>
 
-          <div className="hidden lg:block">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-              Gestión
-            </p>
+          {seccion && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 bg-(--seccion)"
+            />
+          )}
 
-            <p className="mt-0.5 text-sm font-semibold text-foreground">
+          <div className="ml-3 flex min-w-0 items-center gap-3 lg:ml-0">
+            {CurrentIcon && (
+              <span
+                className={cn(
+                  "hidden size-9 shrink-0 items-center justify-center rounded-md sm:flex",
+                  seccion
+                    ? "bg-(--seccion) text-white"
+                    : "bg-secondary text-secondary-foreground",
+                )}
+              >
+                <CurrentIcon className="size-[18px]" />
+              </span>
+            )}
+
+            <p
+              className={cn(
+                "hidden truncate text-base font-semibold tracking-tight sm:block",
+                seccion ? "text-(--seccion)" : "text-foreground",
+              )}
+            >
               {currentNavigationItem?.label ?? "Mántaras Quintana"}
             </p>
           </div>

@@ -50,8 +50,16 @@ export default function SeguimientoCobroCard({
   const envio = expediente.envioCobro ?? null;
 
   return (
-    <section className={cn("@container overflow-hidden rounded-lg border bg-card", TACTIL)}>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/30 px-5 py-4">
+    // Toma el color de Expedientes de cobro aunque se muestre dentro del
+    // detalle de un expediente judicial.
+    <section
+      data-seccion="cobro"
+      className={cn(
+        "@container overflow-hidden rounded-lg border border-t-4 border-t-primary bg-card",
+        TACTIL,
+      )}
+    >
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary/40 px-5 py-4">
         <div className="flex items-center gap-3">
           <HandCoins className="size-4 text-primary" />
           <h2 className="text-sm font-semibold">Seguimiento de cobro</h2>

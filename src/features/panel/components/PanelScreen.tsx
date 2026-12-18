@@ -30,6 +30,7 @@ import type {
 const modulos = [
   {
     href: "/clientes",
+    seccion: "clientes" as const,
     titulo: "Clientes",
     icon: UsersRound,
     obtenerCantidad: (data: PanelResumenResponse) =>
@@ -37,12 +38,14 @@ const modulos = [
   },
   {
     href: "/casos",
+    seccion: "casos" as const,
     titulo: "Expedientes administrativos",
     icon: BriefcaseBusiness,
     obtenerCantidad: (data: PanelResumenResponse) => data.metricas.casosActivos,
   },
   {
     href: "/expedientes",
+    seccion: "expedientes" as const,
     titulo: "Expedientes judiciales",
     icon: Files,
     obtenerCantidad: (data: PanelResumenResponse) =>
@@ -125,6 +128,7 @@ function ModulosResumen({ data }: { data: PanelResumenResponse }) {
           <Link
             key={modulo.href}
             href={modulo.href}
+            data-seccion={modulo.seccion}
             className="group rounded-lg border bg-card p-5 transition-colors hover:border-primary/35 hover:bg-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <div className="flex items-center gap-4">
@@ -167,9 +171,10 @@ function ActividadItem({
     <article>
       <Link
         href={href}
+        data-seccion={esCaso || actividad.expedienteId === null ? "casos" : "expedientes"}
         className="group flex items-start gap-3 py-4 focus-visible:outline-none"
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors group-hover:bg-secondary group-hover:text-secondary-foreground">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-secondary text-secondary-foreground">
           <Icon className="size-4" />
         </span>
 
