@@ -219,10 +219,6 @@ function ActividadReciente({
     <section className="overflow-hidden rounded-lg border bg-card">
       <header className="border-b px-5 py-4 sm:px-6">
         <h2 className="font-semibold">Actividad reciente</h2>
-
-        <p className="mt-1 text-sm text-muted-foreground">
-          Últimos cambios registrados en expedientes administrativos y expedientes judiciales.
-        </p>
       </header>
 
       {actividades.length === 0 ? (
