@@ -9,7 +9,10 @@ export function useInvalidarAgenda() {
   return () => invalidarConsultas(queryClient, [
     agendaKeys.all,
     ["panel"],
-    // El seguimiento de cobro es una entrada de agenda: su estado se ve en el judicial y en el listado de cobro.
+    // El seguimiento de cobro es una entrada de agenda: su estado se ve en el judicial,
+    // en el listado de cobro y en los envíos del administrativo.
     ["expedientes"],
+    ["cobro"],
+    ["casos", "envios-cobro"],
   ]);
 }

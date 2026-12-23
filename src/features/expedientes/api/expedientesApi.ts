@@ -2,11 +2,8 @@ import { apiRequest } from "@/lib/api/apiClient";
 
 import type {
   ActualizarExpedienteRequest,
-  BuscarExpedientesCobroParams,
   BuscarExpedientesParams,
   CrearExpedienteRequest,
-  EnvioCobroResponse,
-  ExpedienteCobroResponse,
   ExpedienteDetalleResponse,
   ExpedienteResponse,
   PagedResponse,
@@ -54,45 +51,6 @@ export async function buscarExpedientes(
   );
 }
 
-export function filtrosExpedientesCobro(params: BuscarExpedientesCobroParams) {
-  const query = new URLSearchParams({
-    soloActivos: params.soloActivos.toString(),
-  });
-
-  if (params.seguimientoVencido !== undefined) {
-    query.set("seguimientoVencido", params.seguimientoVencido.toString());
-  }
-
-  if (params.incluirRetirados) {
-    query.set("incluirRetirados", "true");
-  }
-
-  const busqueda = params.busqueda?.trim();
-
-  if (busqueda) {
-    query.set("busqueda", busqueda);
-  }
-
-  return query;
-}
-
-export async function buscarExpedientesCobro(
-  params: BuscarExpedientesCobroParams,
-  signal?: AbortSignal,
-): Promise<PagedResponse<ExpedienteCobroResponse>> {
-  const query = filtrosExpedientesCobro(params);
-  query.set("page", String(params.page));
-  query.set("pageSize", String(params.pageSize));
-
-  return apiRequest<PagedResponse<ExpedienteCobroResponse>>(
-    `/api/expedientes/cobro?${query.toString()}`,
-    {
-      method: "GET",
-      signal,
-    },
-  );
-}
-
 export async function obtenerExpedientePorId(
   expedienteId: number,
   signal?: AbortSignal,
@@ -104,12 +62,6 @@ export async function obtenerExpedientePorId(
       signal,
     },
   );
-}
-
-export function quitarDeCobro(expedienteId: number): Promise<EnvioCobroResponse> {
-  return apiRequest<EnvioCobroResponse>(`/api/expedientes/${expedienteId}/quitar-de-cobro`, {
-    method: "PATCH",
-  });
 }
 
 export async function crearExpediente(

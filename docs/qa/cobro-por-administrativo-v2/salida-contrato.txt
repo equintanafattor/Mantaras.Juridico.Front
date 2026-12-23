@@ -1,0 +1,65 @@
+OK   login QA
+OK   hay un cliente activo para usar
+OK   alta de administrativo original con judicial
+OK   detalle judicial trae enCobro=false y enviosCobro=[]
+OK   casos[] del judicial trae esSentenciaJudicial y tipo
+OK   borrador 200
+OK   borrador: título = carátula, fase vacía, tipo SENTENCIA
+OK   borrador: cliente precargado con tipoParticipacion y principal
+OK   borrador: sin administrativo de cobro existente
+OK   alta sin fase → 400
+OK   alta con otro tipo → 400 Cobro.TipoAdministrativoNoPermitido
+OK   alta de administrativo de cobro → 201
+OK   respuesta trae caso SENTENCIA con el título editado
+OK   respuesta trae el judicial con el vínculo automático
+OK   alta repetida → 409 con casoId existente
+OK   borrador posterior avisa administrativoCobroExistenteId
+OK   GET /api/casos/{id} trae esSentenciaJudicial=true
+OK   el administrativo original trae esSentenciaJudicial=false
+OK   SENTENCIA sin envío aparece en el listado
+OK   el administrativo original (sin envíos) no aparece como fila
+OK   fila: judicial con otrosCasos = original
+OK   envío 30 corridos → 201
+OK   EnvioCobroResponse tiene todos los campos del contrato
+OK   30 corridos: vencimiento = envío + 30
+OK   plazo.descripcion = «30 días corridos»
+OK   reintento misma clave y datos → 200 mismo envío
+OK   misma clave con otros datos → 409 Cobro.ClaveSolicitudReutilizada
+OK   envío 120 judiciales → 201, independiente
+OK   120 judiciales vence después que 120 corridos
+OK   otra cantidad (1 día judicial, retroactivo) → 201 y vencido
+OK   validación plazo 0 → 400
+OK   validación plazo 3651 → 400
+OK   validación plazo 3650 → 201
+OK   validación fecha futura → 400
+OK   validación tipoDias inválido → 400
+OK   validación sin clave → 400
+OK   validación clave de 101 → 400
+OK   envío en administrativo no SENTENCIA → 400 Cobro.AdministrativoNoEsDeCobro
+OK   envío con judicial no vinculado → 400 Cobro.JudicialNoVinculado
+OK   PUT anterior con el mismo tipo y fecha → 200 sin crear envíos
+OK   PUT anterior con otros datos → 400 Expedientes.EnvioCobroYaRegistrado
+OK   PUT con envioCobro null → 200 y conserva los envíos
+OK   anular → 200 Anulado con auditoría y entrada cancelada
+OK   anular de nuevo → 200 conserva la anulación original
+OK   anular sin body → 200
+OK   motivo de 501 → 400
+OK   anular inexistente → 404 Cobro.EnvioNoEncontrado
+OK   la entrada del anulado no se puede reabrir (transicionesPermitidas vacío)
+OK   reabrir el anulado → 400 Agenda.SeguimientoRetiradoDeCobro
+OK   los avisos del anulado se conservan
+OK   sin históricos: solo envíos vigentes
+OK   fila marca vencidos (por el retroactivo)
+OK   con históricos: aparecen los anulados
+OK   filtro vencidos incluye la fila
+OK   filtro no vencidos excluye la fila
+OK   GET /casos/{id}/envios-cobro: todos los estados, más reciente primero
+OK   detalle judicial: enviosCobro con todos y enCobro=true
+OK   catálogo de columnas de Cobro
+OK   exportar con columnas → XLSX y X-Exportacion-Columnas en orden
+OK   CORS expone X-Exportacion-Columnas
+OK   ruta anterior /api/expedientes/cobro responde 200 con Link successor-version
+OK   enviosCobro[] conserva el estado real del anulado
+
+62/62 controles OK
+datos de la corrida: QA FRONT V2 1D87A7 · judicial 48 · original 81 · cobro 82

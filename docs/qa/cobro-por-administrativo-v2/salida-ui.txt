@@ -1,0 +1,109 @@
+OK   [escritorio] sin históricos: solo el SENTENCIA (caso 6), sin envíos
+OK   [escritorio] fila 6 dice «Sin envíos vigentes (solo historial)» o «Sin envíos registrados»
+OK   [escritorio] cobro: sin desborde horizontal
+OK   [escritorio] con históricos: casos 6, 7 y 9; nunca el 5
+OK   [escritorio] envío 1 (id 5) aparece una sola vez
+OK   [escritorio] envío retirado: «Plazo no registrado»
+OK   [escritorio] envío retirado: badge «Retirado de cobro»
+OK   [escritorio] envío retirado: sin botón Anular
+OK   [escritorio] judicial compartido muestra «También en» el original
+OK   [escritorio] caso 7 y 9 marcados «solo historial»
+OK   [escritorio] cobro con históricos: sin desborde horizontal
+OK   [escritorio] abre la entrada de Agenda del retirado
+OK   [escritorio] la entrada retirada no ofrece reabrir
+OK   [escritorio] judicial 3: no ofrece crear administrativo (ya tiene SENTENCIA)
+OK   [escritorio] judicial 3: lista el administrativo de cobro
+OK   [escritorio] judicial 3: sin badge «En cobro»
+OK   [escritorio] judicial 3: historial con el retirado y «Plazo no registrado»
+OK   [escritorio] detalle judicial: sin desborde horizontal
+OK   [escritorio] caso 7 (no SENTENCIA): muestra historial sin «Registrar envío»
+OK   [escritorio] caso 7: retirado sin Anular
+OK   [escritorio] caso 5 (original, sin envíos propios): no muestra tarjeta de cobro
+OK   [escritorio] borrador: título precargado con la carátula
+OK   [escritorio] borrador: tipo fijo SENTENCIA JUDICIAL
+OK   [escritorio] borrador: cliente precargado
+OK   [escritorio] sin fase el botón está deshabilitado
+OK   [escritorio] el judicial muestra el administrativo de cobro nuevo con el título editado
+OK   [escritorio] ya no ofrece crear otro
+OK   [escritorio] sin plazo elegido no se puede registrar
+OK   [escritorio] sin plazo elegido no se puede registrar
+OK   [escritorio] sin plazo elegido no se puede registrar
+OK   [escritorio] otra cantidad 0 muestra error
+OK   [escritorio] tres envíos vigentes independientes
+OK   [escritorio] muestra plazo «120 días judiciales»
+OK   [escritorio] muestra plazo «30 días corridos»
+OK   [escritorio] muestra plazo «45 días corridos»
+OK   [escritorio] badge «En cobro» en el judicial
+OK   [escritorio] motivo de 501 bloquea la anulación
+OK   [escritorio] quedan 2 vigentes
+OK   [escritorio] el anulado queda en el historial con motivo y auditoría
+OK   [escritorio] el anulado no ofrece Anular
+OK   [escritorio] ficha: 3 envíos (2 vigentes + 1 anulado) con «Registrar envío»
+OK   [escritorio] ficha: badge «2 vigentes»
+OK   [escritorio] ficha administrativo: sin desborde horizontal
+OK   [escritorio] una sola fila para el administrativo de cobro (el original no aparece)
+OK   [escritorio] fila: «2 envíos vigentes» y próximo vencimiento
+OK   [escritorio] fila: sin históricos oculta el anulado
+OK   [escritorio] modal de columnas de Cobro con el catálogo del servidor
+OK   [escritorio] la modal de Cobro aclara «una fila por envío»
+OK   [escritorio] descarga un XLSX válido de Cobro
+OK   [escritorio] cobro propio: sin desborde horizontal
+OK   [escritorio] /clientes: modal de columnas sigue disponible
+OK   [escritorio] /casos: modal de columnas sigue disponible
+OK   [escritorio] /expedientes: modal de columnas sigue disponible
+OK   [celular] sin históricos: solo el SENTENCIA (caso 6), sin envíos
+OK   [celular] fila 6 dice «Sin envíos vigentes (solo historial)» o «Sin envíos registrados»
+OK   [celular] cobro: sin desborde horizontal
+OK   [celular] con históricos: casos 6, 7 y 9; nunca el 5
+OK   [celular] envío 1 (id 5) aparece una sola vez
+OK   [celular] envío retirado: «Plazo no registrado»
+OK   [celular] envío retirado: badge «Retirado de cobro»
+OK   [celular] envío retirado: sin botón Anular
+OK   [celular] judicial compartido muestra «También en» el original
+OK   [celular] caso 7 y 9 marcados «solo historial»
+OK   [celular] cobro con históricos: sin desborde horizontal
+OK   [celular] abre la entrada de Agenda del retirado
+OK   [celular] la entrada retirada no ofrece reabrir
+OK   [celular] judicial 3: no ofrece crear administrativo (ya tiene SENTENCIA)
+OK   [celular] judicial 3: lista el administrativo de cobro
+OK   [celular] judicial 3: sin badge «En cobro»
+OK   [celular] judicial 3: historial con el retirado y «Plazo no registrado»
+OK   [celular] detalle judicial: sin desborde horizontal
+OK   [celular] caso 7 (no SENTENCIA): muestra historial sin «Registrar envío»
+OK   [celular] caso 7: retirado sin Anular
+OK   [celular] caso 5 (original, sin envíos propios): no muestra tarjeta de cobro
+OK   [celular] borrador: título precargado con la carátula
+OK   [celular] borrador: tipo fijo SENTENCIA JUDICIAL
+OK   [celular] borrador: cliente precargado
+OK   [celular] sin fase el botón está deshabilitado
+OK   [celular] el judicial muestra el administrativo de cobro nuevo con el título editado
+OK   [celular] ya no ofrece crear otro
+OK   [celular] sin plazo elegido no se puede registrar
+OK   [celular] sin plazo elegido no se puede registrar
+OK   [celular] sin plazo elegido no se puede registrar
+OK   [celular] otra cantidad 0 muestra error
+OK   [celular] tres envíos vigentes independientes
+OK   [celular] muestra plazo «120 días judiciales»
+OK   [celular] muestra plazo «30 días corridos»
+OK   [celular] muestra plazo «45 días corridos»
+OK   [celular] badge «En cobro» en el judicial
+OK   [celular] motivo de 501 bloquea la anulación
+OK   [celular] quedan 2 vigentes
+OK   [celular] el anulado queda en el historial con motivo y auditoría
+OK   [celular] el anulado no ofrece Anular
+OK   [celular] ficha: 3 envíos (2 vigentes + 1 anulado) con «Registrar envío»
+OK   [celular] ficha: badge «2 vigentes»
+OK   [celular] ficha administrativo: sin desborde horizontal
+OK   [celular] una sola fila para el administrativo de cobro (el original no aparece)
+OK   [celular] fila: «2 envíos vigentes» y próximo vencimiento
+OK   [celular] fila: sin históricos oculta el anulado
+OK   [celular] modal de columnas de Cobro con el catálogo del servidor
+OK   [celular] la modal de Cobro aclara «una fila por envío»
+OK   [celular] descarga un XLSX válido de Cobro
+OK   [celular] cobro propio: sin desborde horizontal
+OK   [celular] /clientes: modal de columnas sigue disponible
+OK   [celular] /casos: modal de columnas sigue disponible
+OK   [celular] /expedientes: modal de columnas sigue disponible
+
+106/106 controles OK
+errores de consola: 0

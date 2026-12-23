@@ -24,6 +24,8 @@ export class ApiError extends Error {
     public readonly status: number,
     public readonly errors: ApiErrorItem[] = [],
     public readonly vistaPrevia?: unknown,
+    // Cuerpo JSON completo de la respuesta, para datos extra del error (p. ej. casoId en un 409).
+    public readonly cuerpo?: unknown,
   ) {
     super(message);
     this.name = "ApiError";
@@ -102,7 +104,7 @@ async function solicitar(
       errorResponse?.title ||
       `La solicitud falló con estado ${response.status}.`;
 
-    throw new ApiError(message, response.status, errors, errorResponse?.vistaPrevia);
+    throw new ApiError(message, response.status, errors, errorResponse?.vistaPrevia, errorResponse);
   }
 
   return response;

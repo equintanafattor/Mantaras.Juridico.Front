@@ -1,13 +1,10 @@
-import type {
-  ClienteExpedienteCobroResponse,
-  ExpedienteCobroResponse,
-} from "../types/types";
+import type { ClienteExpedienteCobroResponse } from "../types/types";
 
 /**
  * A qué cliente lleva una fila del listado de cobro.
  * - "cliente": hay uno inequívoco; la fila navega a su ficha.
  * - "varios": hay varios sin principal inequívoco; se ofrecen enlaces individuales.
- * - "sin-cliente": el judicial no tiene clientes asociados.
+ * - "sin-cliente": el administrativo no tiene clientes asociados.
  */
 export type DestinoClienteCobro =
   | {
@@ -19,7 +16,10 @@ export type DestinoClienteCobro =
   | { tipo: "sin-cliente" };
 
 export function destinoClienteCobro(
-  expediente: Pick<ExpedienteCobroResponse, "clientes" | "clientePrincipalId">,
+  expediente: {
+    clientes?: ClienteExpedienteCobroResponse[];
+    clientePrincipalId: number | null;
+  },
 ): DestinoClienteCobro {
   const clientes = expediente.clientes ?? [];
 
@@ -56,6 +56,10 @@ export function documentoCliente(cliente: Pick<ClienteExpedienteCobroResponse, "
 
 export function rutaCliente(clienteId: number) {
   return `/clientes/${clienteId}`;
+}
+
+export function rutaCaso(casoId: number) {
+  return `/casos/${casoId}`;
 }
 
 export function rutaExpediente(expedienteId: number) {

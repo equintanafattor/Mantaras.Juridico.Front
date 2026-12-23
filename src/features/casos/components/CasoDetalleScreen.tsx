@@ -30,6 +30,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import NuevoExpedienteDialog from "@/features/expedientes/components/NuevoExpedienteDialog";
 import VincularJudicialDialog from "@/features/expedientes/components/VincularJudicialDialog";
 import HistorialObservaciones from "@/features/observaciones/components/HistorialObservaciones";
+import EnviosCobroCasoCard from "@/features/expedientes/components/EnviosCobroCasoCard";
 
 import { useActualizarCaso } from "../hooks/useActualizarCaso";
 import { useCambiarEstadoCaso } from "../hooks/useCambiarEstadoCaso";
@@ -673,6 +674,8 @@ export default function CasoDetalleScreen({ casoId }: CasoDetalleScreenProps) {
               </section>
 
               <section className="rounded-lg border bg-card p-5"><h2 className="mb-4 text-sm font-semibold">Datos administrativos</h2><DatosAdministrativosResumen datos={caso} /></section>
+
+              <EnviosCobroCasoCard caso={caso} />
 
               <HistorialObservaciones entidad="casos" propietarioId={casoId} />
 

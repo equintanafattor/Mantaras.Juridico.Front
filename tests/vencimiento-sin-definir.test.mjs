@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { describirPlazoSeguimiento, faltaVencimientoSeguimiento, seguimientoVencidoConfirmado } from '../src/features/expedientes/lib/cobro.ts';
 
 const envio = (extra = {}) => ({
-  fechaSeguimiento: '2026-11-20', fechaVencimiento: '2026-11-20', estadoSeguimiento: 'Pendiente',
+  estado: 'Vigente', fechaSeguimiento: '2026-11-20', fechaVencimiento: '2026-11-20', estadoSeguimiento: 'Pendiente',
   diasParaSeguimiento: -10, seguimientoVencido: true, ...extra,
 });
 
@@ -36,5 +36,11 @@ test('un seguimiento cerrado no muestra plazo, tenga o no vencimiento', () => {
     const cerrado = envio({ fechaVencimiento, estadoSeguimiento: 'Completada', seguimientoVencido: false });
     assert.equal(describirPlazoSeguimiento(cerrado), null);
     assert.equal(seguimientoVencidoConfirmado(cerrado), false);
+  }
+});
+
+test('un envío anulado o retirado es historial y no muestra plazo en curso', () => {
+  for (const estado of ['Anulado', 'Retirado']) {
+    assert.equal(describirPlazoSeguimiento(envio({ estado, diasParaSeguimiento: 5, seguimientoVencido: false })), null);
   }
 });

@@ -1,0 +1,234 @@
+{
+  "resultados": [
+    {
+      "vp": "escritorio",
+      "nombre": "listado carga sin el aviso de «no disponible»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "filtro «Plazo vencido» responde",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "filtro «Incluir inactivos» responde",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "cobro publicado: sin desborde horizontal",
+      "ok": true,
+      "detalle": "1440 > 1440"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "el judicial muestra el envío (Oficio, 120 días hábiles)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "ofrece «Quitar de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "back: envío atribuido al administrativo vinculado, 120 días judiciales",
+      "ok": true,
+      "detalle": "{\"cantidad\":120,\"tipoDias\":\"Judiciales\",\"descripcion\":\"120 días judiciales\"}"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "guardar el judicial sin cambios → 200, sin duplicar el envío",
+      "ok": true,
+      "detalle": "200"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "back: sigue habiendo un solo envío",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "una fila para el judicial, con Oficio",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "PATCH quitar-de-cobro → 200 con Link successor-version",
+      "ok": true,
+      "detalle": "200 </api/cobro>; rel=\"successor-version\""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "sin «Incluir retirados», el judicial sale del listado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "con «Incluir retirados» vuelve, marcado «Retirado de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "el retirado ya no ofrece «Quitar de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "cobro con retirados: sin desborde horizontal",
+      "ok": true,
+      "detalle": "1440 > 1440"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "back: el envío quedó Retirado, sin envíos nuevos",
+      "ok": true,
+      "detalle": "Retirado"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "descarga directa del archivo fijo (XLSX válido)",
+      "ok": true,
+      "detalle": "expedientes-de-cobro-2026-12-23.xlsx"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "no aparece error de exportación",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "los tres judiciales con retirados aparecen una vez cada uno",
+      "ok": true,
+      "detalle": "3,4,5"
+    },
+    {
+      "vp": "celular",
+      "nombre": "listado carga sin el aviso de «no disponible»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "filtro «Plazo vencido» responde",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "filtro «Incluir inactivos» responde",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "cobro publicado: sin desborde horizontal",
+      "ok": true,
+      "detalle": "390 > 390"
+    },
+    {
+      "vp": "celular",
+      "nombre": "el judicial muestra el envío (Oficio, 120 días hábiles)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "ofrece «Quitar de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "back: envío atribuido al administrativo vinculado, 120 días judiciales",
+      "ok": true,
+      "detalle": "{\"cantidad\":120,\"tipoDias\":\"Judiciales\",\"descripcion\":\"120 días judiciales\"}"
+    },
+    {
+      "vp": "celular",
+      "nombre": "guardar el judicial sin cambios → 200, sin duplicar el envío",
+      "ok": true,
+      "detalle": "200"
+    },
+    {
+      "vp": "celular",
+      "nombre": "back: sigue habiendo un solo envío",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "vp": "celular",
+      "nombre": "una fila para el judicial, con Oficio",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "PATCH quitar-de-cobro → 200 con Link successor-version",
+      "ok": true,
+      "detalle": "200 </api/cobro>; rel=\"successor-version\""
+    },
+    {
+      "vp": "celular",
+      "nombre": "sin «Incluir retirados», el judicial sale del listado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "con «Incluir retirados» vuelve, marcado «Retirado de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "el retirado ya no ofrece «Quitar de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "cobro con retirados: sin desborde horizontal",
+      "ok": true,
+      "detalle": "390 > 390"
+    },
+    {
+      "vp": "celular",
+      "nombre": "back: el envío quedó Retirado, sin envíos nuevos",
+      "ok": true,
+      "detalle": "Retirado"
+    },
+    {
+      "vp": "celular",
+      "nombre": "descarga directa del archivo fijo (XLSX válido)",
+      "ok": true,
+      "detalle": "expedientes-de-cobro-2026-12-23.xlsx"
+    },
+    {
+      "vp": "celular",
+      "nombre": "no aparece error de exportación",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "los tres judiciales con retirados aparecen una vez cada uno",
+      "ok": true,
+      "detalle": "3,4,5"
+    }
+  ],
+  "erroresConsola": [],
+  "respuestasError": []
+}

@@ -91,7 +91,7 @@ export function detallePosponer(entrada: EntradaPosponer, hoy: string): string[]
 }
 
 const MENSAJES_ERROR: Record<string, string> = {
-  "Agenda.SeguimientoRetiradoDeCobro": "No se puede posponer: el expediente fue retirado de cobro.",
+  "Agenda.SeguimientoRetiradoDeCobro": "No se puede posponer: el envío de cobro fue retirado o anulado.",
   "Agenda.PosponerEntradaCerrada": "No se puede posponer: la entrada ya está completada o cancelada.",
   "Agenda.PosponerPosteriorAlVencimiento": "La nueva fecha queda después de la fecha límite. Para cambiar las dos, usá Editar.",
   "Agenda.PosponerFechaFueraDeRango": "Con esa fecha, alguna de las fechas de la entrada queda fuera de rango. Elegí otra.",

@@ -168,7 +168,7 @@ test('posponer sólo se ofrece si la API lo informa', () => {
 });
 
 test('errores de posponer en lenguaje claro', () => {
-  assert.match(mensajeErrorPosponer([{ code: 'Agenda.SeguimientoRetiradoDeCobro', message: '' }]), /retirado de cobro/);
+  assert.match(mensajeErrorPosponer([{ code: 'Agenda.SeguimientoRetiradoDeCobro', message: '' }]), /retirado o anulado/);
   assert.match(mensajeErrorPosponer([{ code: 'Agenda.PosponerEntradaCerrada', message: '' }]), /completada o cancelada/);
   assert.match(mensajeErrorPosponer([{ code: 'Agenda.PosponerPosteriorAlVencimiento', message: '' }]), /fecha límite/);
   assert.match(mensajeErrorPosponer([{ code: 'Agenda.PosponerSeguimientoCobro', message: '' }]), /cobro no se posponen/);

@@ -1,0 +1,41 @@
+OK   [publicado-errores · escritorio] PUT → 400 Expedientes.EnvioCobroAdministrativoAmbiguo
+OK   [publicado-errores · escritorio] el diálogo muestra el error y pide registrar desde el administrativo
+OK   [publicado-errores · escritorio] el diálogo sigue abierto
+OK   [publicado-errores · escritorio] no se guardó nada: sin envíos y el judicial sin modificar
+OK   [publicado-errores · escritorio] la tarjeta sigue sin envío registrado
+OK   [publicado-errores · escritorio] el judicial aparece una vez en el listado publicado
+OK   [publicado-errores · escritorio] PATCH → 400 Expedientes.QuitarDeCobroVariosEnvios
+OK   [publicado-errores · escritorio] el diálogo muestra el error
+OK   [publicado-errores · escritorio] no se tocó nada: siguen 2 vigentes
+OK   [publicado-errores · escritorio] el judicial sigue en el listado sin retirar
+OK   [publicado-errores · celular] PUT → 400 Expedientes.EnvioCobroAdministrativoAmbiguo
+OK   [publicado-errores · celular] el diálogo muestra el error y pide registrar desde el administrativo
+OK   [publicado-errores · celular] el diálogo sigue abierto
+OK   [publicado-errores · celular] no se guardó nada: sin envíos y el judicial sin modificar
+OK   [publicado-errores · celular] la tarjeta sigue sin envío registrado
+OK   [publicado-errores · celular] el judicial aparece una vez en el listado publicado
+OK   [publicado-errores · celular] PATCH → 400 Expedientes.QuitarDeCobroVariosEnvios
+OK   [publicado-errores · celular] el diálogo muestra el error
+OK   [publicado-errores · celular] no se tocó nada: siguen 2 vigentes
+OK   [publicado-errores · celular] el judicial sigue en el listado sin retirar
+
+20/20 controles OK
+errores de consola (sin contar los 400 esperados): 0
+OK   [nuevo-anular · escritorio] queda 1 vigente y el anulado en el historial
+OK   [nuevo-anular · celular] queda 1 vigente y el anulado en el historial
+
+2/2 controles OK
+errores de consola (sin contar los 400 esperados): 0
+OK   [publicado-quitar · escritorio] PATCH → 200 con el envío que quedaba, ahora retirado
+OK   [publicado-quitar · escritorio] sin «Incluir retirados» sale del listado
+OK   [publicado-quitar · escritorio] con «Incluir retirados» vuelve como «Retirado de cobro»
+OK   [publicado-quitar · escritorio] envioCobro de compatibilidad = el recién retirado (120 días judiciales)
+OK   [publicado-quitar · escritorio] enviosCobro[] conserva un Anulado y un Retirado
+OK   [publicado-quitar · celular] PATCH → 200 con el envío que quedaba, ahora retirado
+OK   [publicado-quitar · celular] sin «Incluir retirados» sale del listado
+OK   [publicado-quitar · celular] con «Incluir retirados» vuelve como «Retirado de cobro»
+OK   [publicado-quitar · celular] envioCobro de compatibilidad = el recién retirado (120 días judiciales)
+OK   [publicado-quitar · celular] enviosCobro[] conserva un Anulado y un Retirado
+
+10/10 controles OK
+errores de consola (sin contar los 400 esperados): 0

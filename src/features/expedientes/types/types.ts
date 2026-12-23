@@ -1,8 +1,16 @@
 import type { DatosAdministrativos } from "@/features/catalogos/types/types";
 
-import type { CrearCasoRequest } from "@/features/casos/types/types";
+import type {
+  CasoResponse,
+  CrearCasoRequest,
+  TipoParticipacionCliente,
+} from "@/features/casos/types/types";
 import type { EstadoEntradaAgenda } from "@/features/agenda/types/types";
 import type { AdvertenciaCalculo } from "@/features/agenda/types/diasInhabiles";
+import type {
+  EstadoEnvioCobro,
+  TipoDiasPlazo,
+} from "../lib/plazoCobro";
 
 export type TipoExpediente =
   | "Principal"
@@ -26,6 +34,10 @@ export type CasoExpedienteResponse = {
   tipoBeneficioId: number | null;
   tipoBeneficioNombre: string | null;
   tipoBeneficioActivo: boolean | null;
+  // Opcionales: un backend anterior a cobro por administrativo no los informa.
+  tipoExpedienteAdministrativoId?: number | null;
+  tipoExpedienteAdministrativoNombre?: string | null;
+  esSentenciaJudicial?: boolean;
   activo: boolean;
 };
 
@@ -47,7 +59,9 @@ export type ExpedienteResponse = {
   fechaInicio: string | null;
   estadoLegal: string | null;
   tipoTramite: string | null;
-  // Opcional: un backend sin seguimiento de cobro no informa el campo.
+  // Tiene algún envío de cobro vigente.
+  enCobro?: boolean;
+  // Compatibilidad: el envío vigente más reciente o, si no hay, el más reciente. Usar enviosCobro.
   envioCobro?: EnvioCobroResponse | null;
   fechaCreacion: string;
   fechaModificacion: string | null;
@@ -66,6 +80,8 @@ export type VincularExpedienteCasoResponse = {
 export type ExpedienteDetalleResponse = ExpedienteResponse & {
   expedientePadre: ExpedienteRelacionadoResponse | null;
   expedientesDerivados: ExpedienteRelacionadoResponse[];
+  // Todos los envíos de cobro del judicial, de todos sus administrativos y en todos los estados.
+  enviosCobro?: EnvioCobroResponse[];
 };
 
 export type PagedResponse<T> = {
@@ -119,43 +135,51 @@ export type CrearCasoConExpedientePrincipalResponse = DatosAdministrativos & {
 };
 
 export type ActualizarExpedienteRequest = CrearExpedienteRequest & {
-  // null u omitido no modifica el envío registrado.
-  envioCobro?: RegistrarEnvioCobroRequest | null;
+  // Los envíos se registran desde el administrativo de cobro (POST /api/casos/{id}/envios-cobro).
+  // El back conserva por un tiempo el registro por PUT solo para el front publicado; acá nunca se manda.
+  envioCobro?: null;
 };
 
-// Seguimiento de cobro. Contratos propuestos por backend en
-// feat/agenda-entregable-2 (docs/brief-seguimiento-cobro-judicial.md),
-// pendientes de confirmación.
+// Cobro por administrativo (v2).
+// Contrato: Mantaras.Juridico.Back/docs/brief-front-cobro-por-administrativo-v2.md.
 export type TipoDocumentoCobro = "Cedula" | "Oficio";
 
-export type RegistrarEnvioCobroRequest = {
-  tipoDocumento: TipoDocumentoCobro;
-  fechaEnvio: string;
+export type PlazoEnvioCobroResponse = {
+  cantidad: number;
+  tipoDias: TipoDiasPlazo;
+  descripcion: string;
 };
 
 export type EnvioCobroResponse = {
   envioCobroExpedienteId: number;
+  casoId: number;
+  expedienteId: number;
   tipoDocumento: TipoDocumentoCobro;
   fechaEnvio: string;
+  // null: envío anterior a la migración, «Plazo no registrado».
+  plazo: PlazoEnvioCobroResponse | null;
+  estado: EstadoEnvioCobro;
   agendaGeneracionReglaId: number;
   reglaVencimientoId: number;
   entradaAgendaId: number;
   // Vencimiento guardado en la entrada. null: falta, y el estudio tiene que definirlo.
-  // Ausente sólo en una API anterior, que nunca devuelve una fecha de respaldo.
-  fechaVencimiento?: string | null;
+  fechaVencimiento: string | null;
   // Si fechaVencimiento es null, es una fecha de respaldo de Agenda, sin validar como vencimiento.
-  // diasParaSeguimiento, seguimientoVencido, el orden y los filtros también la usan.
   fechaSeguimiento: string;
   estadoSeguimiento: EstadoEntradaAgenda;
   diasParaSeguimiento: number;
   seguimientoVencido: boolean;
+  // Se calcula una vez al registrar y no se recalcula si después se importa el año.
+  advertencias: AdvertenciaCalculo[];
   fechaRegistro: string;
   usuarioRegistro: string | null;
-  retirado?: boolean;
-  fechaRetiro?: string | null;
-  usuarioRetiro?: string | null;
-  // Se calcula una vez al registrar y no se recalcula si después se importa el año.
-  advertencias?: AdvertenciaCalculo[];
+  retirado: boolean;
+  fechaRetiro: string | null;
+  usuarioRetiro: string | null;
+  anulado: boolean;
+  fechaAnulacion: string | null;
+  usuarioAnulacion: string | null;
+  motivoAnulacion: string | null;
 };
 
 export type ClienteExpedienteCobroResponse = {
@@ -167,30 +191,100 @@ export type ClienteExpedienteCobroResponse = {
   cuil: string | null;
   activo: boolean;
   esPrincipal: boolean;
+  tipoParticipacion?: TipoParticipacionCliente;
 };
 
-export type ExpedienteCobroResponse = {
+export type CasoRelacionadoCobroResponse = {
+  casoId: number;
+  titulo: string;
+  tipoExpedienteAdministrativoNombre: string | null;
+  esSentenciaJudicial: boolean;
+  activo: boolean;
+};
+
+export type JudicialCobroResponse = {
   expedienteId: number;
-  clientes: ClienteExpedienteCobroResponse[];
-  // Lo resuelve backend; null si no hay cliente o si hay varios sin un principal inequívoco.
-  clientePrincipalId: number | null;
-  casos: CasoExpedienteResponse[];
   tipoExpediente: TipoExpediente;
   numeroExpediente: string | null;
   caratula: string;
   juzgadoId: number | null;
   juzgadoNombre: string | null;
-  juzgadoActivo: boolean | null;
   estadoLegal: string | null;
   activo: boolean;
-  envioCobro: EnvioCobroResponse;
+  // false: ya no está vinculado al administrativo, pero tiene envíos suyos.
+  vinculado: boolean;
+  otrosCasos: CasoRelacionadoCobroResponse[];
+  // Solo los de este administrativo; sin incluirHistoricos, solo los vigentes.
+  envios: EnvioCobroResponse[];
 };
 
-export type BuscarExpedientesCobroParams = {
+// Una fila del listado de cobro.
+export type AdministrativoCobroResponse = {
+  casoId: number;
+  titulo: string;
+  numeroExpedienteAnses: string | null;
+  numeroBeneficio: string | null;
+  tipoExpedienteAdministrativoId: number | null;
+  tipoExpedienteAdministrativoNombre: string | null;
+  // false: administrativo de otro tipo, visible solo por sus envíos históricos.
+  esSentenciaJudicial: boolean;
+  activo: boolean;
+  clientes: ClienteExpedienteCobroResponse[];
+  // Lo resuelve backend; null si no hay cliente o si hay varios sin un principal inequívoco.
+  clientePrincipalId: number | null;
+  judiciales: JudicialCobroResponse[];
+  proximoVencimiento: string | null;
+  tieneVencidos: boolean;
+  cantidadEnviosVigentes: number;
+};
+
+export type BuscarCobroParams = {
   page: number;
   pageSize: number;
   busqueda?: string;
   soloActivos: boolean;
   seguimientoVencido?: boolean;
-  incluirRetirados: boolean;
+  incluirHistoricos: boolean;
+};
+
+export type RegistrarEnvioCobroRequest = {
+  expedienteId: number;
+  tipoDocumento: TipoDocumentoCobro;
+  fechaEnvio: string;
+  plazoCantidad: number;
+  tipoDias: TipoDiasPlazo;
+  claveSolicitud: string;
+};
+
+export type AnularEnvioCobroRequest = {
+  motivo: string | null;
+};
+
+export type BorradorClienteCobroResponse = {
+  clienteId: number;
+  nombreCompleto: string;
+  dni: string | null;
+  cuil: string | null;
+  tipoParticipacion: TipoParticipacionCliente;
+  esPrincipal: boolean;
+};
+
+export type BorradorAdministrativoCobroResponse = {
+  expedienteId: number;
+  // Si ya existe, el alta da 409: conviene abrir ese administrativo.
+  administrativoCobroExistenteId: number | null;
+  tipoExpedienteAdministrativoId: number;
+  tipoExpedienteAdministrativoNombre: string;
+  titulo: string;
+  faseInterna: string;
+  numeroExpedienteAnses: string | null;
+  numeroBeneficio: string | null;
+  tipoBeneficioId: number | null;
+  clientes: BorradorClienteCobroResponse[];
+};
+
+export type AdministrativoCobroCreadoResponse = {
+  casoId: number;
+  caso: CasoResponse;
+  expediente: ExpedienteDetalleResponse;
 };

@@ -1,5 +1,5 @@
-import ExpedientesCobroScreen from "@/features/expedientes/components/ExpedientesCobroScreen";
+import CobroScreen from "@/features/expedientes/components/CobroScreen";
 
 export default function CobroPage() {
-  return <ExpedientesCobroScreen />;
+  return <CobroScreen />;
 }

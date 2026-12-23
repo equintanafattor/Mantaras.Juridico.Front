@@ -1,40 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { BellRing, HandCoins, Send } from "lucide-react";
 import Link from "next/link";
+import { BriefcaseBusiness, HandCoins, Plus, Send } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import AdvertenciasCalculo from "@/features/agenda/components/AdvertenciasCalculo";
 import { TACTIL } from "@/lib/tactil";
 import { cn } from "@/lib/utils";
 
+import { rutaCaso } from "../lib/clienteCobro";
+import { resumenAlertaCobro } from "../lib/cobro";
 import {
-  faltaVencimientoSeguimiento,
-  formatearFechaCobro,
-  resumenAlertaCobro,
-  TIPO_DOCUMENTO_COBRO_LABELS,
-} from "../lib/cobro";
-import type { ExpedienteDetalleResponse } from "../types/types";
+  administrativosDeCobro,
+  puedeCrearAdministrativoCobro,
+} from "../lib/cobroAdministrativo";
+import { ordenarEnvios } from "../lib/plazoCobro";
+import type { EnvioCobroResponse, ExpedienteDetalleResponse } from "../types/types";
 
 import AlertaSeguimientoCobroDialog from "./AlertaSeguimientoCobroDialog";
-import QuitarDeCobroDialog from "./QuitarDeCobroDialog";
+import AnularEnvioCobroDialog from "./AnularEnvioCobroDialog";
+import CrearAdministrativoCobroDialog from "./CrearAdministrativoCobroDialog";
+import EnvioCobroItem from "./EnvioCobroItem";
 import RegistrarEnvioCobroDialog from "./RegistrarEnvioCobroDialog";
-import SeguimientoCobroEstado from "./SeguimientoCobroEstado";
-
-function formatearFechaHora(value: string) {
-  const fecha = new Date(value);
-
-  if (Number.isNaN(fecha.getTime())) {
-    return value;
-  }
-
-  return new Intl.DateTimeFormat("es-AR", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "America/Argentina/Buenos_Aires",
-  }).format(fecha);
-}
 
 export default function SeguimientoCobroCard({
   expediente,
@@ -43,29 +31,38 @@ export default function SeguimientoCobroCard({
   expediente: ExpedienteDetalleResponse;
   disabled?: boolean;
 }) {
-  const [registrarOpen, setRegistrarOpen] = useState(false);
-  const [alertaOpen, setAlertaOpen] = useState(false);
-  const [quitarOpen, setQuitarOpen] = useState(false);
+  const [crearOpen, setCrearOpen] = useState(false);
+  const [registrarEn, setRegistrarEn] = useState<{ casoId: number; titulo: string } | null>(null);
+  const [alerta, setAlerta] = useState<EnvioCobroResponse | null>(null);
+  const [anular, setAnular] = useState<EnvioCobroResponse | null>(null);
+  const [mostrarHistorial, setMostrarHistorial] = useState(false);
 
-  const envio = expediente.envioCobro ?? null;
+  const administrativos = administrativosDeCobro(expediente.casos);
+  const envios = ordenarEnvios(expediente.enviosCobro ?? []);
+  const vigentes = envios.filter((envio) => envio.estado === "Vigente");
+  const historicos = envios.filter((envio) => envio.estado !== "Vigente");
+  const visibles = mostrarHistorial ? envios : vigentes;
+  const titulos = new Map(expediente.casos.map((caso) => [caso.casoId, caso.titulo]));
+  const varios = new Set(envios.map((envio) => envio.casoId)).size > 1;
+  const judicial = [{
+    expedienteId: expediente.expedienteId,
+    caratula: expediente.caratula,
+    numeroExpediente: expediente.numeroExpediente,
+  }];
 
   return (
-    // Toma el color de Expedientes de cobro aunque se muestre dentro del
-    // detalle de un expediente judicial.
+    // Toma el color de Expedientes de cobro aunque se muestre dentro del detalle de un judicial.
     <section
       data-seccion="cobro"
-      className={cn(
-        "@container overflow-hidden rounded-lg border border-t-4 border-t-primary bg-card",
-        TACTIL,
-      )}
+      className={cn("@container overflow-hidden rounded-lg border border-t-4 border-t-primary bg-card", TACTIL)}
     >
       <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-secondary/40 px-5 py-4">
         <div className="flex items-center gap-3">
           <HandCoins className="size-4 text-primary" />
           <h2 className="text-sm font-semibold">Seguimiento de cobro</h2>
+          {expediente.enCobro && <Badge variant="outline" className="rounded-sm">En cobro</Badge>}
         </div>
-
-        {envio && (
+        {(administrativos.length > 0 || envios.length > 0) && (
           <Link
             href="/cobro"
             className="text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring pointer-coarse:py-2"
@@ -75,113 +72,101 @@ export default function SeguimientoCobroCard({
         )}
       </header>
 
-      {envio ? (
-        <div className="space-y-5 p-5">
-          <dl className="grid gap-5 @lg:grid-cols-3">
-            <div>
-              <dt className="text-xs font-medium text-muted-foreground">
-                Documento enviado
-              </dt>
-              <dd className="mt-1 text-sm leading-6">
-                {TIPO_DOCUMENTO_COBRO_LABELS[envio.tipoDocumento] ??
-                  envio.tipoDocumento}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium text-muted-foreground">
-                Fecha de envío
-              </dt>
-              <dd className="mt-1 text-sm leading-6">
-                {formatearFechaCobro(envio.fechaEnvio)}
-              </dd>
-            </div>
-
-            <div>
-              <dt className="text-xs font-medium text-muted-foreground">
-                {envio.retirado || faltaVencimientoSeguimiento(envio)
-                  ? "Seguimiento"
-                  : "Seguimiento (120 días hábiles)"}
-              </dt>
-              <dd className="mt-1">
-                <SeguimientoCobroEstado envio={envio} />
-              </dd>
-            </div>
-          </dl>
-
-          {/* Hablan de la fecha calculada: si falta el vencimiento, no corresponden. */}
-          {envio.retirado || faltaVencimientoSeguimiento(envio) ? null : (
-            <AdvertenciasCalculo advertencias={envio.advertencias} />
-          )}
-
-          {envio.retirado && envio.fechaRetiro && (
-            <p className="text-sm">
-              Retirado el {formatearFechaHora(envio.fechaRetiro)}
-              {envio.usuarioRetiro ? ` por ${envio.usuarioRetiro}` : ""}
+      <div className="space-y-5 p-5">
+        {administrativos.length === 0 ? (
+          <div className="flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
+            <p className="text-sm text-muted-foreground">
+              {expediente.activo
+                ? "Los envíos de cobro se registran en un administrativo de tipo SENTENCIA JUDICIAL vinculado a este judicial."
+                : "No se puede crear un administrativo de cobro para un judicial dado de baja."}
             </p>
-          )}
-
-          <div className="flex flex-col gap-3 border-t pt-4 @md:flex-row @md:items-center @md:justify-between">
-            <p className="text-xs text-muted-foreground">
-              Registrado el {formatearFechaHora(envio.fechaRegistro)}
-              {envio.usuarioRegistro ? ` por ${envio.usuarioRegistro}` : ""}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              <Button type="button" variant="outline" size="sm" onClick={() => setAlertaOpen(true)}>
-                <BellRing />
-                Ver seguimiento
+            {puedeCrearAdministrativoCobro(expediente) && (
+              <Button type="button" size="sm" className="shrink-0" disabled={disabled} onClick={() => setCrearOpen(true)}>
+                <Plus />
+                Crear administrativo de cobro
               </Button>
-              {!envio.retirado && (
-                <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={() => setQuitarOpen(true)}>
-                  Quitar de cobro
+            )}
+          </div>
+        ) : (
+          <ul className="space-y-2" aria-label="Administrativos de cobro">
+            {administrativos.map((caso) => (
+              <li key={caso.casoId} className="flex flex-col gap-2 rounded-md border bg-muted/20 p-3 @md:flex-row @md:items-center @md:justify-between">
+                <Link href={rutaCaso(caso.casoId)} className="inline-flex min-w-0 items-center gap-2 text-sm font-medium hover:text-primary hover:underline pointer-coarse:min-h-10">
+                  <BriefcaseBusiness className="size-4 shrink-0 text-muted-foreground" />
+                  <span className="line-clamp-2">{caso.titulo}</span>
+                  {!caso.activo && <Badge variant="outline" className="rounded-sm bg-muted text-muted-foreground">Inactivo</Badge>}
+                </Link>
+                {caso.activo && expediente.activo && (
+                  <Button type="button" size="sm" className="shrink-0" disabled={disabled}
+                    onClick={() => setRegistrarEn({ casoId: caso.casoId, titulo: caso.titulo })}>
+                    <Send />
+                    Registrar envío
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {envios.length > 0 && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                {mostrarHistorial ? "Envíos" : "Envíos vigentes"}
+              </h3>
+              {historicos.length > 0 && (
+                <Button type="button" variant="ghost" size="sm" onClick={() => setMostrarHistorial((v) => !v)}>
+                  {mostrarHistorial
+                    ? "Ocultar historial"
+                    : historicos.length === 1 ? "Ver historial (1)" : `Ver historial (${historicos.length})`}
                 </Button>
               )}
             </div>
+
+            {visibles.length === 0 ? (
+              <p className="text-sm text-muted-foreground">No hay envíos vigentes.</p>
+            ) : (
+              <div className="space-y-2">
+                {visibles.map((envio) => (
+                  <EnvioCobroItem
+                    key={envio.envioCobroExpedienteId}
+                    envio={envio}
+                    administrativo={varios || !administrativos.some((caso) => caso.casoId === envio.casoId)
+                      ? { titulo: titulos.get(envio.casoId) ?? `Administrativo #${envio.casoId}` }
+                      : undefined}
+                    disabled={disabled}
+                    onVerSeguimiento={() => setAlerta(envio)}
+                    onAnular={() => setAnular(envio)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-4 p-5 @md:flex-row @md:items-center @md:justify-between">
-          <p className="text-sm text-muted-foreground">
-            {expediente.activo
-              ? "Todavía no se registró el envío de una cédula u oficio de cobro."
-              : "Sin envío de cobro registrado. No se puede registrar en un expediente dado de baja."}
-          </p>
+        )}
+      </div>
 
-          {expediente.activo && (
-            <Button
-              type="button"
-              size="sm"
-              className="shrink-0"
-              disabled={disabled}
-              onClick={() => setRegistrarOpen(true)}
-            >
-              <Send />
-              Registrar envío
-            </Button>
-          )}
-        </div>
-      )}
-
-      {registrarOpen && (
-        <RegistrarEnvioCobroDialog
+      {crearOpen && (
+        <CrearAdministrativoCobroDialog
           expediente={expediente}
-          onClose={() => setRegistrarOpen(false)}
+          onClose={() => setCrearOpen(false)}
+          onCreado={() => setCrearOpen(false)}
         />
       )}
-
-      {alertaOpen && envio && (
+      {registrarEn && (
+        <RegistrarEnvioCobroDialog
+          casoId={registrarEn.casoId}
+          administrativoTitulo={registrarEn.titulo}
+          judiciales={judicial}
+          onClose={() => setRegistrarEn(null)}
+        />
+      )}
+      {alerta && (
         <AlertaSeguimientoCobroDialog
-          entrada={resumenAlertaCobro(envio, expediente)}
-          onClose={() => setAlertaOpen(false)}
+          entrada={resumenAlertaCobro(alerta, expediente)}
+          onClose={() => setAlerta(null)}
         />
       )}
-      {quitarOpen && (
-        <QuitarDeCobroDialog
-          expedienteId={expediente.expedienteId}
-          onClose={() => setQuitarOpen(false)}
-        />
-      )}
+      {anular && <AnularEnvioCobroDialog envio={anular} onClose={() => setAnular(null)} />}
     </section>
   );
 }

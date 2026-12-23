@@ -11,7 +11,7 @@ import {
   esCatalogoValido,
   seleccionInicial,
 } from '../src/lib/exportaciones/columnas.ts';
-import { COLUMNAS_COBRO_ACTUALES, EXPORTACION_COBRO } from '../src/lib/exportaciones/columnasCobro.ts';
+import { EXPORTACION_COBRO } from '../src/lib/exportaciones/columnasCobro.ts';
 
 const CATALOGO = [
   { clave: 'cliente', encabezado: 'Cliente', predeterminada: true },
@@ -20,18 +20,11 @@ const CATALOGO = [
   { clave: 'estado', encabezado: 'Estado', predeterminada: true },
 ];
 
-test('Clientes, Administrativos y Judiciales tienen la selección activa; Cobro sigue con descarga directa', () => {
-  for (const config of [EXPORTACION_CLIENTES, EXPORTACION_ADMINISTRATIVOS, EXPORTACION_JUDICIALES]) {
+test('los cuatro listados, Cobro incluido, usan la selección de columnas del servidor', () => {
+  assert.match(EXPORTACION_COBRO.nota, /una fila por envío/);
+  for (const config of [EXPORTACION_CLIENTES, EXPORTACION_ADMINISTRATIVOS, EXPORTACION_JUDICIALES, EXPORTACION_COBRO]) {
     assert.equal(config.seleccionEnServidor, true, config.titulo);
   }
-  assert.equal(EXPORTACION_COBRO.seleccionEnServidor, false);
-});
-
-test('Cobro documenta solo sus 13 columnas actuales', () => {
-  assert.deepEqual([...COLUMNAS_COBRO_ACTUALES], [
-    'Clientes', 'Cliente principal', 'Carátula', 'N.º expediente', 'Documento', 'Fecha de envío',
-    'Vencimiento', 'Fecha en Agenda (referencia)', 'Estado del seguimiento', 'Estado del judicial',
-    'Retirado de cobro', 'Fecha de retiro', 'Retirado por']);
 });
 
 test('todas las columnas del catálogo arrancan marcadas, incluidas las no predeterminadas', () => {

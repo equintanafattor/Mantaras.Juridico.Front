@@ -1,0 +1,226 @@
+[
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "PUT → 400 Expedientes.EnvioCobroAdministrativoAmbiguo",
+    "ok": true,
+    "detalle": "400 Expedientes.EnvioCobroAdministrativoAmbiguo"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "el diálogo muestra el error y pide registrar desde el administrativo",
+    "ok": true,
+    "detalle": "No pudimos registrar el envíoEl expediente judicial está vinculado a varios administrativos y no se puede saber a cuál corresponde el envío de cobro. Registrá e"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "el diálogo sigue abierto",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "no se guardó nada: sin envíos y el judicial sin modificar",
+    "ok": true,
+    "detalle": "0 envíos, mod null→null"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "la tarjeta sigue sin envío registrado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "el judicial aparece una vez en el listado publicado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "PATCH → 400 Expedientes.QuitarDeCobroVariosEnvios",
+    "ok": true,
+    "detalle": "400 Expedientes.QuitarDeCobroVariosEnvios"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "el diálogo muestra el error",
+    "ok": true,
+    "detalle": "El expediente judicial tiene más de un envío de cobro vigente. Gestioná cada envío desde el administrativo que corresponda."
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "no se tocó nada: siguen 2 vigentes",
+    "ok": true,
+    "detalle": "Vigente,Vigente"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "escritorio",
+    "nombre": "el judicial sigue en el listado sin retirar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "PUT → 400 Expedientes.EnvioCobroAdministrativoAmbiguo",
+    "ok": true,
+    "detalle": "400 Expedientes.EnvioCobroAdministrativoAmbiguo"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "el diálogo muestra el error y pide registrar desde el administrativo",
+    "ok": true,
+    "detalle": "No pudimos registrar el envíoEl expediente judicial está vinculado a varios administrativos y no se puede saber a cuál corresponde el envío de cobro. Registrá e"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "el diálogo sigue abierto",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "no se guardó nada: sin envíos y el judicial sin modificar",
+    "ok": true,
+    "detalle": "0 envíos, mod null→null"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "la tarjeta sigue sin envío registrado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "el judicial aparece una vez en el listado publicado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "PATCH → 400 Expedientes.QuitarDeCobroVariosEnvios",
+    "ok": true,
+    "detalle": "400 Expedientes.QuitarDeCobroVariosEnvios"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "el diálogo muestra el error",
+    "ok": true,
+    "detalle": "El expediente judicial tiene más de un envío de cobro vigente. Gestioná cada envío desde el administrativo que corresponda."
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "no se tocó nada: siguen 2 vigentes",
+    "ok": true,
+    "detalle": "Vigente,Vigente"
+  },
+  {
+    "fase": "publicado-errores",
+    "vp": "celular",
+    "nombre": "el judicial sigue en el listado sin retirar",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "nuevo-anular",
+    "vp": "escritorio",
+    "nombre": "queda 1 vigente y el anulado en el historial",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "nuevo-anular",
+    "vp": "celular",
+    "nombre": "queda 1 vigente y el anulado en el historial",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "escritorio",
+    "nombre": "PATCH → 200 con el envío que quedaba, ahora retirado",
+    "ok": true,
+    "detalle": "200 106"
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "escritorio",
+    "nombre": "sin «Incluir retirados» sale del listado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "escritorio",
+    "nombre": "con «Incluir retirados» vuelve como «Retirado de cobro»",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "escritorio",
+    "nombre": "envioCobro de compatibilidad = el recién retirado (120 días judiciales)",
+    "ok": true,
+    "detalle": "106"
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "escritorio",
+    "nombre": "enviosCobro[] conserva un Anulado y un Retirado",
+    "ok": true,
+    "detalle": "Retirado,Anulado"
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "celular",
+    "nombre": "PATCH → 200 con el envío que quedaba, ahora retirado",
+    "ok": true,
+    "detalle": "200 108"
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "celular",
+    "nombre": "sin «Incluir retirados» sale del listado",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "celular",
+    "nombre": "con «Incluir retirados» vuelve como «Retirado de cobro»",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "celular",
+    "nombre": "envioCobro de compatibilidad = el recién retirado (120 días judiciales)",
+    "ok": true,
+    "detalle": "108"
+  },
+  {
+    "fase": "publicado-quitar",
+    "vp": "celular",
+    "nombre": "enviosCobro[] conserva un Anulado y un Retirado",
+    "ok": true,
+    "detalle": "Retirado,Anulado"
+  }
+]

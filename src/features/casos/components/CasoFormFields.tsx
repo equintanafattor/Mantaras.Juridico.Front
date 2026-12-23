@@ -32,6 +32,8 @@ type CasoFormFieldsProps = {
   /** Si se indica, ofrece «Crear cliente» junto al buscador de participantes. */
   onCrearCliente?: () => void;
   crearClienteRef?: Ref<HTMLButtonElement>;
+  /** El tipo lo fija el sistema (p. ej. SENTENCIA JUDICIAL en el administrativo de cobro): se muestra sin selector. */
+  tipoAdministrativoFijo?: boolean;
 };
 
 const PARTICIPACIONES: Array<{
@@ -96,6 +98,7 @@ export default function CasoFormFields({
   onChange,
   onCrearCliente,
   crearClienteRef,
+  tipoAdministrativoFijo = false,
 }: CasoFormFieldsProps) {
   const [busquedaCliente, setBusquedaCliente] = useState("");
 
@@ -243,7 +246,15 @@ export default function CasoFormFields({
             <Input id="caso-numero-beneficio" value={form.numeroBeneficio} maxLength={100} disabled={disabled} placeholder="Opcional; conservá los ceros y separadores" onChange={(event) => actualizarCampo("numeroBeneficio", event.target.value)} />
           </div>
           <CatalogoSelect tipo="beneficios" label="Tipo de beneficio" value={form.tipoBeneficio?.id ?? null} original={form.tipoBeneficioOriginal} seleccionado={form.tipoBeneficio} disabled={disabled} onChange={(item) => actualizarCampo("tipoBeneficio", item)} />
-          <CatalogoSelect tipo="administrativos" label="Tipo de expediente administrativo" value={form.tipoAdministrativo?.id ?? null} original={form.tipoAdministrativoOriginal} seleccionado={form.tipoAdministrativo} disabled={disabled} onChange={cambiarTipoAdministrativo} />
+          {tipoAdministrativoFijo ? (
+            <div className="min-w-0 space-y-2">
+              <p className="text-sm font-medium">Tipo de expediente administrativo</p>
+              <p className="flex h-10 items-center rounded-md border border-input bg-muted/40 px-3 text-sm">{form.tipoAdministrativo?.nombre ?? "—"}</p>
+              <p className="text-xs text-muted-foreground">Lo fija el sistema para los administrativos de cobro.</p>
+            </div>
+          ) : (
+            <CatalogoSelect tipo="administrativos" label="Tipo de expediente administrativo" value={form.tipoAdministrativo?.id ?? null} original={form.tipoAdministrativoOriginal} seleccionado={form.tipoAdministrativo} disabled={disabled} onChange={cambiarTipoAdministrativo} />
+          )}
         </div>
         <p className="text-xs text-muted-foreground">Estos campos son opcionales. “Sin asignar” quita la relación al guardar; no elimina el catálogo.</p>
       </section>
