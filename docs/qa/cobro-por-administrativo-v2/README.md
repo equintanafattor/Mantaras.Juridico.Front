@@ -98,12 +98,16 @@ Verificado en [`scripts/excel-filas.mjs`](scripts/excel-filas.mjs) ([salida](sal
 **3. Solo si no hay forma de corregir hacia adelante: restaurar el backup previo al despliegue.** Eso borra **todo** lo escrito después, no solo Cobro: clientes, administrativos, judiciales, Agenda, avisos y usuarios. Para no perder esas escrituras:
 1. Detener la API o dejarla sin escrituras, para que nada cambie durante la recuperación.
 2. Tomar un backup completo de la base **en su estado actual**, antes de restaurar nada, y conservarlo hasta terminar.
-3. Identificar las escrituras posteriores al despliegue a partir de ese backup, con las fechas de alta y de modificación y la auditoría de cada tabla.
+3. Identificar las escrituras posteriores al despliegue a partir de ese backup. No hay una tabla de auditoría aparte:
+   - **Tablas con auditoría** (`FechaCreacion`, `UsuarioCreacion`, `FechaModificacion` y `UsuarioModificacion`): Casos, Expedientes, Clientes, EnviosCobroExpedientes, EntradasAgenda, RecordatoriosAgenda, AgendaGeneracionesReglas, RecurrenciasAgenda, ReglasVencimiento, Juzgados, DiasInhabiles, OpcionesCatalogo, RelacionesFamiliares y los tipos.
+   - **EnviosCobroExpedientes**, además: `FechaRetiro` y `UsuarioRetiro`, y `FechaAnulacion`, `UsuarioAnulacion` y `MotivoAnulacion`.
+   - **Tablas de vínculo, sin fechas:** se comparan completas por clave entre los dos backups. Son CasosClientes, CasosExpedientes, EntradasAgendaCasos, EntradasAgendaClientes, EntradasAgendaExpedientes y EntradasAgendaResponsables.
+   - **Bajas físicas:** solo aparecen comparando por clave.
 4. Restaurar el backup previo sobre una base **nueva**, sin pisar la actual. Validarla antes de apuntar la API.
 5. Volver a cargar las escrituras posteriores, con el sistema anterior o con un script revisado. Lo que solo existe en el modelo nuevo se tiene que convertir y decidir caso por caso, y queda registrado como cambio manual: varios envíos por judicial, anulaciones con motivo, plazos y administrativos de cobro.
 6. Comparar conteos y muestras entre los dos backups y la base resultante antes de reabrir.
 
-Este paso **no es una reversión sin pérdida**. Lo que no se pueda convertir al esquema anterior queda solo en el backup del paso 2.
+Este paso **no es una reversión sin pérdida**. Lo que no se pueda convertir al esquema anterior queda solo en el backup del paso 2. El back documenta el mismo plan en `docs/recuperacion-cobro-por-administrativo-v2.md`.
 
 ## Escenario de producción (réplica ficticia)
 
