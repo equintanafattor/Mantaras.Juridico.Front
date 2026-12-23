@@ -26,7 +26,7 @@ export function fechaHoyArgentina() {
   }).format(new Date());
 }
 
-export function seguimientoCerrado(envio: EnvioCobroResponse) {
+export function seguimientoCerrado(envio: Pick<EnvioCobroResponse, "estadoSeguimiento">) {
   return (
     envio.estadoSeguimiento === "Completada" ||
     envio.estadoSeguimiento === "Cancelada"
@@ -44,8 +44,9 @@ export function seguimientoVencidoConfirmado(envio: EnvioCobroResponse) {
 }
 
 // Los días los calcula backend (días corridos hasta la fecha de seguimiento); acá solo se redactan.
+// Un envío anulado o retirado es historial: no tiene un plazo en curso.
 export function describirPlazoSeguimiento(envio: EnvioCobroResponse) {
-  if (seguimientoCerrado(envio) || faltaVencimientoSeguimiento(envio)) {
+  if (envio.estado !== "Vigente" || seguimientoCerrado(envio) || faltaVencimientoSeguimiento(envio)) {
     return null;
   }
 
@@ -70,7 +71,7 @@ export function resumenAlertaCobro(
     expedienteId: number;
     caratula: string;
     numeroExpediente: string | null;
-    casos: CasoExpedienteResponse[];
+    casos: Pick<CasoExpedienteResponse, "casoId" | "titulo" | "numeroExpedienteAnses">[];
   },
 ): ResumenEntradaAgenda {
   return {

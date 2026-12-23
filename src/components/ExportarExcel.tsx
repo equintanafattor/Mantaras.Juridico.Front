@@ -34,7 +34,7 @@ import {
 import { EXPORTACION_COBRO } from "@/lib/exportaciones/columnasCobro";
 import { cn } from "@/lib/utils";
 
-type Listado = "clientes" | "casos" | "expedientes" | "expedientes/cobro";
+type Listado = "clientes" | "casos" | "expedientes" | "cobro";
 
 type Props = {
   listado: Listado;
@@ -46,7 +46,7 @@ const CONFIGURACIONES: Record<Listado, ConfiguracionExportacion> = {
   clientes: EXPORTACION_CLIENTES,
   casos: EXPORTACION_ADMINISTRATIVOS,
   expedientes: EXPORTACION_JUDICIALES,
-  "expedientes/cobro": EXPORTACION_COBRO,
+  cobro: EXPORTACION_COBRO,
 };
 
 // Descarga compartida por la exportación directa y por la modal de columnas.
@@ -104,7 +104,7 @@ function useDescargaExcel(listado: Listado) {
 
 export function ExportarExcel(props: Props) {
   const config = CONFIGURACIONES[props.listado];
-  // Sin selección en el servidor (Cobro, por ahora) se exporta directo su archivo fijo.
+  // Sin selección en el servidor se exporta directo un archivo fijo.
   return config.seleccionEnServidor
     ? <ExportarConColumnas {...props} config={config} />
     : <ExportarDirecto {...props} />;
@@ -180,6 +180,7 @@ function ExportarConColumnas({ listado, filtros, disabled, config }: Props & { c
           <DialogTitle className="leading-snug">Exportar {config.titulo.toLowerCase()}</DialogTitle>
           <DialogDescription>
             Se exportan todos los resultados con la búsqueda y los filtros que tenés aplicados, no solo la página visible.
+            {config.nota && <> {config.nota}</>}
           </DialogDescription>
         </DialogHeader>
 

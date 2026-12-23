@@ -11,6 +11,7 @@ import {
   seguimientoCerrado,
   seguimientoVencidoConfirmado,
 } from "../lib/cobro";
+import { ESTADO_ENVIO_LABELS } from "../lib/plazoCobro";
 import type { EnvioCobroResponse } from "../types/types";
 
 export default function SeguimientoCobroEstado({
@@ -20,8 +21,20 @@ export default function SeguimientoCobroEstado({
   envio: EnvioCobroResponse;
   compacto?: boolean;
 }) {
-  if (envio.retirado) {
-    return <Badge variant="outline" className="rounded-sm">Retirado de cobro</Badge>;
+  // Anulado o retirado: historial. Se muestra la fecha de Agenda tal cual, sin presentarla como plazo en curso.
+  if (envio.estado !== "Vigente") {
+    return (
+      <div className="min-w-0">
+        <Badge variant="outline" className="rounded-sm bg-muted text-muted-foreground">
+          {ESTADO_ENVIO_LABELS[envio.estado] ?? envio.estado}
+        </Badge>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {envio.fechaVencimiento ? "Vencimiento" : "Fecha en Agenda"}: {formatearFechaCobro(envio.fechaVencimiento ?? envio.fechaSeguimiento)}
+          {" · "}
+          {estadoVisibleAgenda(envio.estadoSeguimiento)}
+        </p>
+      </div>
+    );
   }
 
   const plazo = describirPlazoSeguimiento(envio);
@@ -53,7 +66,6 @@ export default function SeguimientoCobroEstado({
         {vencido ? (
           <Badge variant="destructive" className="rounded-sm">
             <AlertTriangle aria-hidden="true" />
-            {/* Una API anterior no envía fechaVencimiento: su fecha de seguimiento es real. */}
             {textoVencio(envio.fechaVencimiento ?? envio.fechaSeguimiento, fechaHoyArgentina())}
           </Badge>
         ) : (

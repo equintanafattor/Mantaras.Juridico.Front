@@ -1,7 +1,7 @@
 // Selección de columnas de la exportación Excel.
 // Contrato: Mantaras.Juridico.Back/docs/brief-front-excel-columnas.md.
 // El catálogo (claves, encabezados, orden) lo entrega el servidor en GET .../exportar/columnas;
-// el frontend no lo duplica. Cobro tiene su configuración aparte (columnasCobro.ts).
+// el frontend no lo duplica. Cobro tiene su configuración aparte (columnasCobro.ts), con el mismo mecanismo.
 
 export type ColumnaCatalogo = {
   clave: string;
@@ -13,6 +13,8 @@ export type ConfiguracionExportacion = {
   titulo: string;
   // true solo si el servidor admite `columnas` y responde X-Exportacion-Columnas.
   seleccionEnServidor: boolean;
+  // Aclaración opcional sobre qué representa cada fila del archivo.
+  nota?: string;
 };
 
 export const ENCABEZADO_COLUMNAS = "X-Exportacion-Columnas";

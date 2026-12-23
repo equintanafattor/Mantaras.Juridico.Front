@@ -1,0 +1,11 @@
+OK   sin históricos: 1 fila (el administrativo SENTENCIA sin envíos visibles) — 1 filas
+OK   esa fila deja vacías las columnas del envío
+OK   esa fila trae la carátula de su judicial — SINTETICO 50D6 JUDICIAL 10 c/ ANSES s/ reajuste
+OK   con históricos: 3 filas, una por envío retirado — 3 filas
+OK   los retirados dicen «Plazo no registrado» y «Retirado» — Plazo no registrado/Retirado, Plazo no registrado/Retirado, Plazo no registrado/Retirado
+OK   el envío del judicial compartido sale una sola vez
+OK   alta de administrativo SENTENCIA propio sin judicial — 201
+OK   sin judicial: 1 fila — 1 filas
+OK   sin judicial: administrativo y cliente completos; judicial y envío vacíos
+
+9/9 controles OK

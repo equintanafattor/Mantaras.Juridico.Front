@@ -1,0 +1,641 @@
+{
+  "resultados": [
+    {
+      "vp": "escritorio",
+      "nombre": "sin históricos: solo el SENTENCIA (caso 6), sin envíos",
+      "ok": true,
+      "detalle": "6"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "fila 6 dice «Sin envíos vigentes (solo historial)» o «Sin envíos registrados»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "cobro: sin desborde horizontal",
+      "ok": true,
+      "detalle": "1440 > 1440"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "con históricos: casos 6, 7 y 9; nunca el 5",
+      "ok": true,
+      "detalle": "6,7,9"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "envío 1 (id 5) aparece una sola vez",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "envío retirado: «Plazo no registrado»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "envío retirado: badge «Retirado de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "envío retirado: sin botón Anular",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "judicial compartido muestra «También en» el original",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "caso 7 y 9 marcados «solo historial»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "cobro con históricos: sin desborde horizontal",
+      "ok": true,
+      "detalle": "1440 > 1440"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "abre la entrada de Agenda del retirado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "la entrada retirada no ofrece reabrir",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "judicial 3: no ofrece crear administrativo (ya tiene SENTENCIA)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "judicial 3: lista el administrativo de cobro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "judicial 3: sin badge «En cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "judicial 3: historial con el retirado y «Plazo no registrado»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "detalle judicial: sin desborde horizontal",
+      "ok": true,
+      "detalle": "1440 > 1440"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "caso 7 (no SENTENCIA): muestra historial sin «Registrar envío»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "caso 7: retirado sin Anular",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "caso 5 (original, sin envíos propios): no muestra tarjeta de cobro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "borrador: título precargado con la carátula",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "borrador: tipo fijo SENTENCIA JUDICIAL",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "borrador: cliente precargado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "sin fase el botón está deshabilitado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "el judicial muestra el administrativo de cobro nuevo con el título editado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "ya no ofrece crear otro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "sin plazo elegido no se puede registrar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "sin plazo elegido no se puede registrar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "sin plazo elegido no se puede registrar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "otra cantidad 0 muestra error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "tres envíos vigentes independientes",
+      "ok": true,
+      "detalle": "3"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "muestra plazo «120 días judiciales»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "muestra plazo «30 días corridos»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "muestra plazo «45 días corridos»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "badge «En cobro» en el judicial",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "motivo de 501 bloquea la anulación",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "quedan 2 vigentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "el anulado queda en el historial con motivo y auditoría",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "el anulado no ofrece Anular",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "ficha: 3 envíos (2 vigentes + 1 anulado) con «Registrar envío»",
+      "ok": true,
+      "detalle": "3"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "ficha: badge «2 vigentes»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "ficha administrativo: sin desborde horizontal",
+      "ok": true,
+      "detalle": "1440 > 1440"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "una sola fila para el administrativo de cobro (el original no aparece)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "fila: «2 envíos vigentes» y próximo vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "fila: sin históricos oculta el anulado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "modal de columnas de Cobro con el catálogo del servidor",
+      "ok": true,
+      "detalle": "27"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "la modal de Cobro aclara «una fila por envío»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "descarga un XLSX válido de Cobro",
+      "ok": true,
+      "detalle": "cobro-2026-12-23.xlsx"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "cobro propio: sin desborde horizontal",
+      "ok": true,
+      "detalle": "1440 > 1440"
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "/clientes: modal de columnas sigue disponible",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "/casos: modal de columnas sigue disponible",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "escritorio",
+      "nombre": "/expedientes: modal de columnas sigue disponible",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "sin históricos: solo el SENTENCIA (caso 6), sin envíos",
+      "ok": true,
+      "detalle": "6"
+    },
+    {
+      "vp": "celular",
+      "nombre": "fila 6 dice «Sin envíos vigentes (solo historial)» o «Sin envíos registrados»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "cobro: sin desborde horizontal",
+      "ok": true,
+      "detalle": "390 > 390"
+    },
+    {
+      "vp": "celular",
+      "nombre": "con históricos: casos 6, 7 y 9; nunca el 5",
+      "ok": true,
+      "detalle": "6,7,9"
+    },
+    {
+      "vp": "celular",
+      "nombre": "envío 1 (id 5) aparece una sola vez",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "vp": "celular",
+      "nombre": "envío retirado: «Plazo no registrado»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "envío retirado: badge «Retirado de cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "envío retirado: sin botón Anular",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "judicial compartido muestra «También en» el original",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "caso 7 y 9 marcados «solo historial»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "cobro con históricos: sin desborde horizontal",
+      "ok": true,
+      "detalle": "390 > 390"
+    },
+    {
+      "vp": "celular",
+      "nombre": "abre la entrada de Agenda del retirado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "la entrada retirada no ofrece reabrir",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "judicial 3: no ofrece crear administrativo (ya tiene SENTENCIA)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "judicial 3: lista el administrativo de cobro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "judicial 3: sin badge «En cobro»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "judicial 3: historial con el retirado y «Plazo no registrado»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "detalle judicial: sin desborde horizontal",
+      "ok": true,
+      "detalle": "390 > 390"
+    },
+    {
+      "vp": "celular",
+      "nombre": "caso 7 (no SENTENCIA): muestra historial sin «Registrar envío»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "caso 7: retirado sin Anular",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "caso 5 (original, sin envíos propios): no muestra tarjeta de cobro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "borrador: título precargado con la carátula",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "borrador: tipo fijo SENTENCIA JUDICIAL",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "borrador: cliente precargado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "sin fase el botón está deshabilitado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "el judicial muestra el administrativo de cobro nuevo con el título editado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "ya no ofrece crear otro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "sin plazo elegido no se puede registrar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "sin plazo elegido no se puede registrar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "sin plazo elegido no se puede registrar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "otra cantidad 0 muestra error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "tres envíos vigentes independientes",
+      "ok": true,
+      "detalle": "3"
+    },
+    {
+      "vp": "celular",
+      "nombre": "muestra plazo «120 días judiciales»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "muestra plazo «30 días corridos»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "muestra plazo «45 días corridos»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "badge «En cobro» en el judicial",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "motivo de 501 bloquea la anulación",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "quedan 2 vigentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "el anulado queda en el historial con motivo y auditoría",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "el anulado no ofrece Anular",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "ficha: 3 envíos (2 vigentes + 1 anulado) con «Registrar envío»",
+      "ok": true,
+      "detalle": "3"
+    },
+    {
+      "vp": "celular",
+      "nombre": "ficha: badge «2 vigentes»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "ficha administrativo: sin desborde horizontal",
+      "ok": true,
+      "detalle": "390 > 390"
+    },
+    {
+      "vp": "celular",
+      "nombre": "una sola fila para el administrativo de cobro (el original no aparece)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "fila: «2 envíos vigentes» y próximo vencimiento",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "fila: sin históricos oculta el anulado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "modal de columnas de Cobro con el catálogo del servidor",
+      "ok": true,
+      "detalle": "27"
+    },
+    {
+      "vp": "celular",
+      "nombre": "la modal de Cobro aclara «una fila por envío»",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "descarga un XLSX válido de Cobro",
+      "ok": true,
+      "detalle": "cobro-2026-12-23.xlsx"
+    },
+    {
+      "vp": "celular",
+      "nombre": "cobro propio: sin desborde horizontal",
+      "ok": true,
+      "detalle": "390 > 390"
+    },
+    {
+      "vp": "celular",
+      "nombre": "/clientes: modal de columnas sigue disponible",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "/casos: modal de columnas sigue disponible",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "vp": "celular",
+      "nombre": "/expedientes: modal de columnas sigue disponible",
+      "ok": true,
+      "detalle": ""
+    }
+  ],
+  "erroresConsola": []
+}

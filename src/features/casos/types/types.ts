@@ -46,6 +46,9 @@ export type CasoResponse = DatosAdministrativos & {
   faseInterna: FaseCaso;
   tipoTramite: string | null;
   clientes: CasoClienteResponse[];
+  // Administrativo de cobro (tipo SENTENCIA JUDICIAL, por código). Opcional: un backend
+  // que no lo informa no permite registrar envíos desde la ficha.
+  esSentenciaJudicial?: boolean;
   fechaCreacion: string;
   fechaModificacion: string | null;
   activo: boolean;

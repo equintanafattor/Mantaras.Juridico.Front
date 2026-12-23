@@ -1,0 +1,42 @@
+OK   [escritorio] listado carga sin el aviso de «no disponible»
+OK   [escritorio] filtro «Plazo vencido» responde
+OK   [escritorio] filtro «Incluir inactivos» responde
+OK   [escritorio] cobro publicado: sin desborde horizontal
+OK   [escritorio] el judicial muestra el envío (Oficio, 120 días hábiles)
+OK   [escritorio] ofrece «Quitar de cobro»
+OK   [escritorio] back: envío atribuido al administrativo vinculado, 120 días judiciales
+OK   [escritorio] guardar el judicial sin cambios → 200, sin duplicar el envío
+OK   [escritorio] back: sigue habiendo un solo envío
+OK   [escritorio] una fila para el judicial, con Oficio
+OK   [escritorio] PATCH quitar-de-cobro → 200 con Link successor-version
+OK   [escritorio] sin «Incluir retirados», el judicial sale del listado
+OK   [escritorio] con «Incluir retirados» vuelve, marcado «Retirado de cobro»
+OK   [escritorio] el retirado ya no ofrece «Quitar de cobro»
+OK   [escritorio] cobro con retirados: sin desborde horizontal
+OK   [escritorio] back: el envío quedó Retirado, sin envíos nuevos
+OK   [escritorio] descarga directa del archivo fijo (XLSX válido)
+OK   [escritorio] no aparece error de exportación
+OK   [escritorio] los tres judiciales con retirados aparecen una vez cada uno
+OK   [celular] listado carga sin el aviso de «no disponible»
+OK   [celular] filtro «Plazo vencido» responde
+OK   [celular] filtro «Incluir inactivos» responde
+OK   [celular] cobro publicado: sin desborde horizontal
+OK   [celular] el judicial muestra el envío (Oficio, 120 días hábiles)
+OK   [celular] ofrece «Quitar de cobro»
+OK   [celular] back: envío atribuido al administrativo vinculado, 120 días judiciales
+OK   [celular] guardar el judicial sin cambios → 200, sin duplicar el envío
+OK   [celular] back: sigue habiendo un solo envío
+OK   [celular] una fila para el judicial, con Oficio
+OK   [celular] PATCH quitar-de-cobro → 200 con Link successor-version
+OK   [celular] sin «Incluir retirados», el judicial sale del listado
+OK   [celular] con «Incluir retirados» vuelve, marcado «Retirado de cobro»
+OK   [celular] el retirado ya no ofrece «Quitar de cobro»
+OK   [celular] cobro con retirados: sin desborde horizontal
+OK   [celular] back: el envío quedó Retirado, sin envíos nuevos
+OK   [celular] descarga directa del archivo fijo (XLSX válido)
+OK   [celular] no aparece error de exportación
+OK   [celular] los tres judiciales con retirados aparecen una vez cada uno
+
+38/38 controles OK
+errores de consola: 0
+respuestas de la API con error: 0
